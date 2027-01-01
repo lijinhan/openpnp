@@ -35,6 +35,7 @@ import org.openpnp.machine.reference.driver.wizards.ReferenceAdvancedMotionPlann
 import org.openpnp.machine.reference.driver.wizards.ReferenceAdvancedMotionPlannerDiagnosticsWizard;
 import org.openpnp.model.AbstractMotionPath;
 import org.openpnp.model.AxesLocation;
+import org.openpnp.model.IssueText;
 import org.openpnp.model.LengthUnit;
 import org.openpnp.model.Location;
 import org.openpnp.model.Motion;
@@ -835,8 +836,9 @@ public class ReferenceAdvancedMotionPlanner extends AbstractMotionPlanner {
         if (!isAllowContinuousMotion()) {
             solutions.add(new Solutions.Issue(
                     this, 
-                    "Use continuous motion. OpenPnP will only wait for the machine when really needed.", 
-                    "Enable Continuous Motion.", 
+                    IssueText.of("Motion.Continuous.issue",
+                            "Use continuous motion. OpenPnP will only wait for the machine when really needed."),
+                    IssueText.of("Motion.Continuous.solution", "Enable Continuous Motion."),
                     Severity.Suggestion.Suggestion,
                     "https://github.com/openpnp/openpnp/wiki/Motion-Planner#motion-planner") {
 

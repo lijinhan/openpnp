@@ -42,6 +42,7 @@ import org.openpnp.machine.reference.camera.OpenPnpCaptureCamera.CaptureProperty
 import org.openpnp.machine.reference.camera.ReferenceCamera;
 import org.openpnp.machine.reference.camera.SwitcherCamera;
 import org.openpnp.model.Configuration;
+import org.openpnp.model.IssueText;
 import org.openpnp.model.LengthUnit;
 import org.openpnp.model.Location;
 import org.openpnp.model.Solutions;
@@ -95,8 +96,8 @@ public class CameraSolutions implements Solutions.Subject  {
             if (previewFps > 15) {
                 solutions.add(new Solutions.Issue(
                         camera, 
-                        "A high Preview FPS value might create undue CPU load.", 
-                        "Set to 5 FPS.", 
+                        IssueText.of("Camera.HighFps.Issue", "A high Preview FPS value might create undue CPU load."),
+                        IssueText.of("Camera.HighFps.Solution", "Set to 5 FPS."),
                         Severity.Suggestion,
                         "https://github.com/openpnp/openpnp/wiki/Setup-and-Calibration_General-Camera-Setup#general-configuration") {
 
@@ -111,9 +112,12 @@ public class CameraSolutions implements Solutions.Subject  {
             if (! camera.isSuspendPreviewInTasks()) {
                 solutions.add(new Solutions.Issue(
                         camera, 
-                        ((camera instanceof SwitcherCamera) ? "For a SwitcherCamera it is mandatory" : "It is recommended")
-                        +" to suspend camera preview during machine tasks / Jobs.", 
-                        "Enable Suspend during tasks.", 
+                        camera instanceof SwitcherCamera
+                                ? IssueText.of("Camera.Suspend.Required",
+                                        "For a SwitcherCamera it is mandatory to suspend camera preview during machine tasks / Jobs.")
+                                : IssueText.of("Camera.Suspend.Recommended",
+                                        "It is recommended to suspend camera preview during machine tasks / Jobs."),
+                        IssueText.of("Camera.Suspend.Solution", "Enable Suspend during tasks."),
                         ((camera instanceof SwitcherCamera) ? Severity.Error : Severity.Suggestion),
                         "https://github.com/openpnp/openpnp/wiki/Setup-and-Calibration_General-Camera-Setup#general-configuration") {
 
@@ -127,8 +131,9 @@ public class CameraSolutions implements Solutions.Subject  {
             if (! camera.isAutoVisible()) {
                 solutions.add(new Solutions.Issue(
                         camera, 
-                        "In single camera preview OpenPnP can automatically switch the camera for you.", 
-                        "Enable Auto Camera View.", 
+                        IssueText.of("Camera.AutoView.Issue",
+                                "In single camera preview OpenPnP can automatically switch the camera for you."),
+                        IssueText.of("Camera.AutoView.Solution", "Enable Auto Camera View."),
                         Severity.Suggestion,
                         "https://github.com/openpnp/openpnp/wiki/Setup-and-Calibration_General-Camera-Setup#general-configuration") {
 
@@ -146,8 +151,9 @@ public class CameraSolutions implements Solutions.Subject  {
                 if (renderingQuality.ordinal() < RenderingQuality.High.ordinal()) {
                     solutions.add(new Solutions.Issue(
                             camera, 
-                            "The preview rendering quality can be improved.", 
-                            "Set to Rendering Quality to High (right click the Camera View to see other options).", 
+                            IssueText.of("Camera.Rendering.Issue", "The preview rendering quality can be improved."),
+                            IssueText.of("Camera.Rendering.Solution",
+                                    "Set to Rendering Quality to High (right click the Camera View to see other options)."),
                             Severity.Suggestion,
                             "https://github.com/openpnp/openpnp/wiki/Setup-and-Calibration_General-Camera-Setup#camera-view-configuration") {
 
@@ -189,8 +195,9 @@ public class CameraSolutions implements Solutions.Subject  {
                     if (oldSettleMethod == SettleMethod.FixedTime) {
                         solutions.add(new Solutions.Issue(
                                 camera, 
-                                "Use an adaptive camera settling method.", 
-                                "Set a suitable camera settling method automatically.", 
+                                IssueText.of("Camera.Settling.Issue", "Use an adaptive camera settling method."),
+                                IssueText.of("Camera.Settling.Solution",
+                                        "Set a suitable camera settling method automatically."),
                                 Severity.Fundamental,
                                 "https://github.com/openpnp/openpnp/wiki/Camera-Settling") {
 
@@ -203,32 +210,34 @@ public class CameraSolutions implements Solutions.Subject  {
                             @Override 
                             public String getExtendedDescription() {
                                 return "<html>"
-                                        + "<p>For precision in computer vision it is very important that the camera image has settled down "
-                                        + "after the machine has moved the camera or the subject. Some cameras exhibit a slight lag, where the "
-                                        + "frames might still show the camera in motion. Motion might also cause vibration that must "
-                                        + "abate sufficently before computer vision is performed.</p><br/>"
-                                        + "<p>The simple solution is just to wait for a fixed amount of time. However, this is wasteful if there "
-                                        + "was no motion in the first place. Using an adaptive settling method can reduce the wait time in these "
-                                        + "cases, i.e. one does not need to set a large worst case settle wait time.</p><br/>"
+                                        + IssueText.ui("Camera.Settling.Details",
+                                                "<p>For precision in computer vision it is very important that the camera image has settled down "
+                                                    + "after the machine has moved the camera or the subject. Some cameras exhibit a slight lag, where "
+                                                    + "the frames might still show the camera in motion. Motion might also cause vibration that must "
+                                                    + "abate sufficently before computer vision is performed.</p><br/><p>The simple solution is just to "
+                                                    + "wait for a fixed amount of time. However, this is wasteful if there was no motion in the first "
+                                                    + "place. Using an adaptive settling method can reduce the wait time in these cases, i.e. one does "
+                                                    + "not need to set a large worst case settle wait time.</p><br/>")
                                         + (movable == camera ? 
-                                                "<p><strong color=\"red\">CAUTION</strong>: The camera "+camera.getName()+" will move over the primary fiducial "
-                                                + "and then perform a camera settling test pattern.</p><br/>"
+                                                IssueText.ui("Camera.Settling.MoveCamera",
+                                                        "<p><strong color=\"red\">CAUTION</strong>: The camera %s will move over the primary fiducial and "
+                                                            + "then perform a camera settling test pattern.</p><br/>", camera.getName())
                                                 : (movable != null ? 
-                                                        "<p><strong color=\"red\">CAUTION</strong>: The "+movable.getClass().getSimpleName()+" "+movable.getName()
-                                                        +" will move to the camera "+camera.getName()+" "+ "and then perform a camera settling test pattern.</p><br/>"
+                                                        IssueText.ui("Camera.Settling.MoveTool",
+                                                                "<p><strong color=\"red\">CAUTION</strong>: The %s %s will move to the camera %s and then perform a "
+                                                                    + "camera settling test pattern.</p><br/>", movable.getClass().getSimpleName(), movable.getName(), camera.getName())
                                                         : ""))
-                                        + "<p>When ready, press Accept.</p>"
+                                        + IssueText.ui("Camera.Settling.Ready", "<p>When ready, press Accept.</p>")
                                         + (getState() == State.Solved  ? 
-                                                "<br/><h4>Results</h4>"
-                                                + "<table>"
-                                                + "<tr><td>Selected method:</td><td>"+camera.getSettleMethod()+"</td></tr>"
-                                                + "<tr><td>Compute time:</td><td>"+camera.getRecordedComputeMilliseconds()+" ms per frame</td></tr>"
-                                                + "<tr><td>Settle time:</td><td>"+camera.getRecordedSettleMilliseconds()+" ms</td></tr>"
-                                                + "</table><br/>"
+                                                IssueText.ui("Camera.Settling.Results",
+                                                        "<br/><h4>Results</h4><table><tr><td>Selected method:</td><td>%s</td></tr><tr><td>Compute "
+                                                            + "time:</td><td>%s ms per frame</td></tr><tr><td>Settle time:</td><td>%s ms</td></tr></table><br/>", camera.getSettleMethod(), camera.getRecordedComputeMilliseconds(), camera.getRecordedSettleMilliseconds())
                                                 + (camera.getRecordedSettleMilliseconds() > camera.getSettleTimeoutMs()/2 ?
-                                                        "<p>The settle time is rather large, perhaps due to excessive machine vibration. "
-                                                        + "Try setting stricter X/Y axes acceleration or jerk limits (if supported).</p><br/>" : "")
-                                                + "<p>More information on the Camera Settling tab of camera "+camera.getName()+".</p>"
+                                                        IssueText.ui("Camera.Settling.Slow",
+                                                                "<p>The settle time is rather large, perhaps due to excessive machine vibration. Try setting "
+                                                                    + "stricter X/Y axes acceleration or jerk limits (if supported).</p><br/>") : "")
+                                                + IssueText.ui("Camera.Settling.More",
+                                                        "<p>More information on the Camera Settling tab of camera %s.</p>", camera.getName())
                                                 : "")
                                         + "</html>";
                             }
@@ -264,32 +273,33 @@ public class CameraSolutions implements Solutions.Subject  {
                 OpenPnpCaptureCamera pnpCamera = (OpenPnpCaptureCamera) camera;
                 // Some properties just need to be set to best values.
                 propertiesOK = addCapturePropertyValueSolution(solutions, 
-                        "brightness", pnpCamera.getBrightness(), 
-                        "revert to the default setting", null, 
+                        IssueText.of("Camera.Property.Brightness", "brightness"), pnpCamera.getBrightness(),
+                        IssueText.of("Camera.Property.Default", "revert to the default setting"), null,
                         "https://github.com/openpnp/openpnp/wiki/OpenPnpCaptureCamera#camera-properties")
                         && propertiesOK;
                 propertiesOK = addCapturePropertyValueSolution(solutions, 
-                        "contrast", pnpCamera.getContrast(), 
-                        "revert to the default setting", null, 
+                        IssueText.of("Camera.Property.Contrast", "contrast"), pnpCamera.getContrast(),
+                        IssueText.of("Camera.Property.Default", "revert to the default setting"), null,
                         "https://github.com/openpnp/openpnp/wiki/OpenPnpCaptureCamera#camera-properties")
                         && propertiesOK;
                 propertiesOK = addCapturePropertyValueSolution(solutions, 
-                        "gamma", pnpCamera.getGamma(), 
-                        "revert to the default setting", null, 
+                        IssueText.of("Camera.Property.Gamma", "gamma"), pnpCamera.getGamma(),
+                        IssueText.of("Camera.Property.Default", "revert to the default setting"), null,
                         "https://github.com/openpnp/openpnp/wiki/OpenPnpCaptureCamera#camera-properties")
                         && propertiesOK;
                 propertiesOK = addCapturePropertyValueSolution(solutions, 
-                        "gain", pnpCamera.getGain(), 
-                        "revert to the default setting", null, 
+                        IssueText.of("Camera.Property.Gain", "gain"), pnpCamera.getGain(),
+                        IssueText.of("Camera.Property.Default", "revert to the default setting"), null,
                         "https://github.com/openpnp/openpnp/wiki/OpenPnpCaptureCamera#camera-properties")
                         && propertiesOK;
 
                 // Exposure needs special logic.
                 final CapturePropertyHolder exposureProperty = pnpCamera.getExposure();
                 propertiesOK = addCapturePropertyAutoSolution(solutions, 
-                        "exposure", exposureProperty, 
-                        "set to a static exposure value that will be calibrated with this solution. "
-                        + "The camera should look at a representative, rather bright subject when you press Accept",
+                        IssueText.of("Camera.Property.Exposure", "exposure"), exposureProperty,
+                        IssueText.of("Camera.Property.ExposureFixed",
+                                "set to a static exposure value that will be calibrated with this solution. The camera should look "
+                                    + "at a representative, rather bright subject when you press Accept"),
                         (Solutions.Issue issue) -> {
                             final State oldState = issue.getState();
                             UiUtils.submitUiMachineTask(() -> {
@@ -310,22 +320,24 @@ public class CameraSolutions implements Solutions.Subject  {
                         && propertiesOK;
                 // More regular props.
                 addCapturePropertyValueSolution(solutions, 
-                        "sharpness", pnpCamera.getSharpness(), 
-                        "set to the minimum", pnpCamera.getSharpness().getMin(), 
+                        IssueText.of("Camera.Property.Sharpness", "sharpness"), pnpCamera.getSharpness(),
+                        IssueText.of("Camera.Property.Minimum", "set to the minimum"), pnpCamera.getSharpness().getMin(),
                         "https://github.com/openpnp/openpnp/wiki/OpenPnpCaptureCamera#camera-properties");
                 propertiesOK = addCapturePropertyValueSolution(solutions, 
-                        "hue", pnpCamera.getHue(), 
-                        "revert to the default setting", null, 
+                        IssueText.of("Camera.Property.Hue", "hue"), pnpCamera.getHue(),
+                        IssueText.of("Camera.Property.Default", "revert to the default setting"), null,
                         "https://github.com/openpnp/openpnp/wiki/OpenPnpCaptureCamera#camera-properties")
                         && propertiesOK;
                 propertiesOK = addCapturePropertyValueSolution(solutions, 
-                        "saturation", pnpCamera.getSaturation(), 
-                        "revert to the default setting", null, 
+                        IssueText.of("Camera.Property.Saturation", "saturation"), pnpCamera.getSaturation(),
+                        IssueText.of("Camera.Property.Default", "revert to the default setting"), null,
                         "https://github.com/openpnp/openpnp/wiki/OpenPnpCaptureCamera#camera-properties")
                         && propertiesOK;
                 propertiesOK = addCapturePropertyValueSolution(solutions, 
-                        "white balance", pnpCamera.getWhiteBalance(), 
-                        "revert to the default setting. Issues & Solutions will propose calibrating static white balance instead", null, 
+                        IssueText.of("Camera.Property.WhiteBalance", "white balance"), pnpCamera.getWhiteBalance(),
+                        IssueText.of("Camera.Property.WhiteBalanceDefault",
+                                "revert to the default setting. Issues & Solutions will propose calibrating static white balance "
+                                    + "instead"), null,
                         "https://github.com/openpnp/openpnp/wiki/Camera-White-Balance#problems-with-device-white-balance")
                         && propertiesOK;
             }
@@ -338,8 +350,10 @@ public class CameraSolutions implements Solutions.Subject  {
                     final boolean _propertiesOK = propertiesOK;
                     solutions.add(new Solutions.Issue(
                             camera, 
-                            "Calibrate static white balance for camera "+camera.getName()+".", 
-                            "For best results with color-keyed computer vision, it is recommended to use static white balance.", 
+                            IssueText.of("Camera.WhiteBalance.Issue",
+                                    "Calibrate static white balance for camera %s.", camera.getName()),
+                            IssueText.of("Camera.WhiteBalance.Solution",
+                                    "For best results with color-keyed computer vision, it is recommended to use static white balance."),
                             Severity.Suggestion,
                             "https://github.com/openpnp/openpnp/wiki/Camera-White-Balance") {
 
@@ -352,19 +366,22 @@ public class CameraSolutions implements Solutions.Subject  {
                         @Override 
                         public String getExtendedDescription() {
                             return "<html>"
-                                    + (_propertiesOK ? "" : "<p><strong color=\"red\">WARNING:</strong> make sure the device properties are set as recommended "
-                                            + "by Issues & Solutions. Press <strong>Find Issues & Solutions</strong> to check for the latest status. "
-                                            + "Proceed only when you are sure the properties are OK, white balance must be computed as the last step.</p><br/>")
-                                    + "<p>Color-keyed computer vision needs stable, and accurate colors. Neither the unstable Auto white balance, "
-                                    + "nor the device manual white balance is suitable (typically merely a red-blue-shift)."
-                                    + "Therefore OpenPnP offers its own elaborate and static white balance. You can automatically calibrate it now.</p><br/>"
-                                    + "<p>Make sure a suitable white balance calibration object is visible in the camera view. "
-                                    + "Brushed metal and paper are recommended. The camera should see all brightness levels, i.e., "
-                                    + "an assortment of metal objects with holes, bevels, shadows etc. usually provides good gradients."
-                                    + "Conversely, make sure there are no colored objects visible. Lighting conditions must be as in operation.<p><br/>"
-                                    + "<p>Alternatively, you can perform white balance on camera "+camera.getName()+"'s <strong>White Balance</strong> tab.</p><br>"
-                                    + "<p>Press the blue info button (below) for more information.</p><br>"
-                                    + "<p>When ready, press Accept.</p>"
+                                    + (_propertiesOK ? "" : IssueText.ui("Camera.WhiteBalance.Warning",
+                                            "<p><strong color=\"red\">WARNING:</strong> make sure the device properties are set as recommended "
+                                                + "by Issues & Solutions. Press <strong>Find Issues & Solutions</strong> to check for the latest "
+                                                + "status. Proceed only when you are sure the properties are OK, white balance must be computed as "
+                                                + "the last step.</p><br/>"))
+                                    + IssueText.ui("Camera.WhiteBalance.Details",
+                                            "<p>Color-keyed computer vision needs stable, and accurate colors. Neither the unstable Auto white "
+                                                + "balance, nor the device manual white balance is suitable (typically merely a "
+                                                + "red-blue-shift).Therefore OpenPnP offers its own elaborate and static white balance. You can "
+                                                + "automatically calibrate it now.</p><br/><p>Make sure a suitable white balance calibration object "
+                                                + "is visible in the camera view. Brushed metal and paper are recommended. The camera should see all "
+                                                + "brightness levels, i.e., an assortment of metal objects with holes, bevels, shadows etc. usually "
+                                                + "provides good gradients.Conversely, make sure there are no colored objects visible. Lighting "
+                                                + "conditions must be as in operation.<p><br/><p>Alternatively, you can perform white balance on "
+                                                + "camera %s's <strong>White Balance</strong> tab.</p><br><p>Press the blue info button (below) for "
+                                                + "more information.</p><br><p>When ready, press Accept.</p>", camera.getName())
                                     + "</html>";
                         }
 
@@ -394,7 +411,8 @@ public class CameraSolutions implements Solutions.Subject  {
             Thread.sleep(adaptMilliseconds);
         }
         BufferedImage frame0 = camera.lightSettleAndCapture();
-        SwingUtilities.invokeLater(() -> cameraView.showFilteredImage(frame0, "Auto Exposure", adaptMilliseconds*3));
+        SwingUtilities.invokeLater(() -> cameraView.showFilteredImage(frame0, IssueText.ui("Camera.Exposure.Auto",
+                "Auto Exposure"), adaptMilliseconds*3));
         long [][] autoHistogram = VisionUtils.computeImageHistogramHsv(frame0);
         // Switch off Auto, and increase the manual value, until it best matches the Auto exposed.
         exposureProperty.setAuto(false);
@@ -411,7 +429,8 @@ public class CameraSolutions implements Solutions.Subject  {
             exposureProperty.setValue(value);
             Thread.sleep(adaptMilliseconds);
             BufferedImage frame = camera.lightSettleAndCapture();
-            final String msg = "Exposure "+value+" (probe "+(step+1)+"/"+(steps+1)+")";
+            final String msg = IssueText.ui("Camera.Exposure.Probe",
+                    "Exposure %s (probe %s/%s)", value, (step+1), (steps+1));
             SwingUtilities.invokeLater(() -> cameraView.showFilteredImage(frame, msg, adaptMilliseconds*2));
             long [][] histogram = VisionUtils.computeImageHistogramHsv(frame);
             long diff = 0;
@@ -426,7 +445,7 @@ public class CameraSolutions implements Solutions.Subject  {
         exposureProperty.setValue(bestValue);
         Thread.sleep(adaptMilliseconds);
         BufferedImage frame1 = camera.lightSettleAndCapture();
-        final String msg = "Exposure "+bestValue+" (set)";
+        final String msg = IssueText.ui("Camera.Exposure.Set", "Exposure %s (set)", bestValue);
         SwingUtilities.invokeLater(() -> cameraView.showFilteredImage(frame1, msg, 4000));
     }
 
@@ -434,13 +453,23 @@ public class CameraSolutions implements Solutions.Subject  {
             String propertyName, CapturePropertyHolder property, 
             String valueName, Function<Solutions.Issue, Boolean> valueSetter, 
             String uri) {
+        return addCapturePropertyAutoSolution(solutions, IssueText.literal(propertyName), property,
+                IssueText.literal(valueName), valueSetter, uri);
+    }
+
+    private boolean addCapturePropertyAutoSolution(Solutions solutions,
+            IssueText propertyName, CapturePropertyHolder property,
+            IssueText valueName, Function<Solutions.Issue, Boolean> valueSetter,
+            String uri) {
         if (property.isAuto()) {
             final int oldValue = property.getValue();
             solutions.add(new Solutions.Issue(
                     camera, 
-                    "The "+propertyName+" of camera "+camera.getName()+" should not be set to Auto.", 
-                    "Computer vision can only be robust and repeatable if the effect of "+propertyName+" is stable. "
-                            + "Switch off the Auto "+propertyName+" and "+valueName+".", 
+                    IssueText.of("Camera.Automatic.Issue",
+                            "The %s of camera %s should not be set to Auto.", propertyName, camera.getName()),
+                    IssueText.of("Camera.Automatic.Solution",
+                            "Computer vision can only be robust and repeatable if the effect of %s is stable. Switch off the "
+                                + "Auto %s and %s.", propertyName, propertyName, valueName),
                             Severity.Suggestion,
                             uri) {
 
@@ -485,16 +514,30 @@ public class CameraSolutions implements Solutions.Subject  {
             String propertyName, CapturePropertyHolder property, 
             String valueName, Integer suggestedValue, 
             String uri) {
+        return addCapturePropertyValueSolution(solutions, IssueText.literal(propertyName), property,
+                IssueText.literal(valueName), suggestedValue, uri);
+    }
+
+    private boolean addCapturePropertyValueSolution(Solutions solutions,
+            IssueText propertyName, CapturePropertyHolder property,
+            IssueText valueName, Integer suggestedValue,
+            String uri) {
         final int wantedValue = (suggestedValue != null ? suggestedValue : property.getDefault());
         if (property.getValue() != wantedValue || property.isAuto()) {
             final boolean oldAuto = property.isAuto();
             final int oldValue = property.getValue();
             solutions.add(new Solutions.Issue(
                     camera, 
-                    "The "+propertyName+" of camera "+camera.getName()+" should be set to "+wantedValue+".", 
-                    "Computer vision works best with raw information from the camera sensor, "
-                            + "even if the images look less appealing to humans. "
-                            + (oldAuto ? "Switch off the Auto "+propertyName+" and " : "Therefore, ")+valueName+".", 
+                    IssueText.of("Camera.Manual.Issue",
+                            "The %s of camera %s should be set to %s.", propertyName, camera.getName(), wantedValue),
+                    oldAuto
+                            ? IssueText.of("Camera.Manual.Disable",
+                                    "Computer vision works best with raw information from the camera sensor, "
+                                    + "even if the images look less appealing to humans. "
+                                    + "Switch off the Auto %s and %s.", propertyName, valueName)
+                            : IssueText.of("Camera.Manual.Solution",
+                                    "Computer vision works best with raw information from the camera sensor, "
+                                    + "even if the images look less appealing to humans. Therefore, %s.", valueName),
                             Severity.Suggestion,
                             uri) {
 

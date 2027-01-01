@@ -33,6 +33,7 @@ import org.openpnp.gui.components.ThemeSettingsPanel;
 import org.openpnp.logging.ConsoleWriter;
 import org.openpnp.logging.SystemLogger;
 import org.openpnp.model.Configuration;
+import org.openpnp.util.StartupTiming;
 import org.pmw.tinylog.Configurator;
 import org.pmw.tinylog.Level;
 import org.pmw.tinylog.Logger;
@@ -152,7 +153,9 @@ public class Main {
     }
 
     public static void main(String[] args) {
+        StartupTiming.begin();
         monkeyPatchBeansBinding();
+        StartupTiming.mark("app.beansBinding");
         
         for (String s : args) {
             if (s.equals("--version")) {
@@ -165,6 +168,7 @@ public class Main {
         System.setProperty("apple.laf.useScreenMenuBar", "true");
         try {
             UIManager.setLookAndFeel(UIManager.getSystemLookAndFeelClassName());
+            StartupTiming.mark("app.systemLookAndFeel");
         }
         catch (Exception e) {
             throw new Error(e);
@@ -178,27 +182,38 @@ public class Main {
         }
 
         configurationDirectory.mkdirs();
+        StartupTiming.mark("app.configDirectory");
 
         configureLogging(configurationDirectory);
+        StartupTiming.mark("app.logging");
 
         Configuration.initialize(configurationDirectory);
+        StartupTiming.mark("app.configuration");
         final Configuration configuration = Configuration.get();
         Locale.setDefault(Configuration.get().getLocale());
+        StartupTiming.mark("app.locale");
 
         ThemeInfo theme = configuration.getThemeInfo();
         new ThemeSettingsPanel().setTheme(theme, configuration.getFontSize(), configuration.isAlternateRows());
         ThemeDialog.getInstance().setOldTheme(theme);
         ToolTipManager.sharedInstance().setDismissDelay(60000);
+        StartupTiming.mark("app.theme");
 
         EventQueue.invokeLater(new Runnable() {
             public void run() {
                 try {
+                    StartupTiming.mark("app.edtEntered");
                     MainFrame frame = new MainFrame(configuration);
+                    StartupTiming.mark("app.frameBuilt");
                     frame.setVisible(true);
+                    StartupTiming.mark("app.setVisible");
                     Logger.info(String.format("Bienvenue, Bienvenido, Willkommen, Hello, Namaskar, Welkom, Bonjour to OpenPnP version %s.", Main.getVersion()));
+                    StartupTiming.mark("app.welcomeLog");
                     configuration.getScripting().on("Startup", null);
+                    StartupTiming.scriptComplete();
                 }
                 catch (Exception e) {
+                    StartupTiming.failed();
                     e.printStackTrace();
                 }
             }

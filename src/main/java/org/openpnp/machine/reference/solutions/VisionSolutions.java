@@ -51,6 +51,7 @@ import org.openpnp.model.Configuration;
 import org.openpnp.model.Configuration.TablesLinked;
 import org.openpnp.model.Footprint;
 import org.openpnp.model.Footprint.Pad;
+import org.openpnp.model.IssueText;
 import org.openpnp.model.Length;
 import org.openpnp.model.LengthUnit;
 import org.openpnp.model.Location;
@@ -212,11 +213,13 @@ public class VisionSolutions implements Solutions.Subject {
             if (Configuration.get().getTablesLinked() == TablesLinked.Unlinked) {
                 solutions.add(new Solutions.Issue(
                         machine, 
-                        "Link the Placements/Parts/Packages/Vision Settings/Feeders tables between tabs.", 
-                        "When a table row is selected on one tab, automatically select the corresponding ones on the other tabs. "
-                        + "For instance, if a placement is selected, the corresponding part will be selected on the Parts tab, "
-                        + "the package on the Packages tab, the vision settings on the Vision tab, and the feeder on "
-                        + "the Feeders tab, if one is present for the part.", 
+                        IssueText.of("Vision.LinkTables.Issue",
+                                "Link the Placements/Parts/Packages/Vision Settings/Feeders tables between tabs."),
+                        IssueText.of("Vision.LinkTables.Solution",
+                                "When a table row is selected on one tab, automatically select the corresponding ones on the other "
+                                    + "tabs. For instance, if a placement is selected, the corresponding part will be selected on the "
+                                    + "Parts tab, the package on the Packages tab, the vision settings on the Vision tab, and the feeder "
+                                    + "on the Feeders tab, if one is present for the part."),
                         Severity.Suggestion,
                         "https://github.com/openpnp/openpnp/wiki/User-Manual#the-tabs") {
 
@@ -292,6 +295,16 @@ public class VisionSolutions implements Solutions.Subject {
 
         public VisionFeatureIssue(Subject subject, ReferenceCamera camera, Length featureDiameterIfKnown, String issue, String solution, Severity severity, String uri) {
             super(subject, issue, solution, severity, uri);
+            initializeFeature(camera, featureDiameterIfKnown);
+        }
+
+        public VisionFeatureIssue(Subject subject, ReferenceCamera camera, Length featureDiameterIfKnown,
+                IssueText issue, IssueText solution, Severity severity, String uri) {
+            super(subject, issue, solution, severity, uri);
+            initializeFeature(camera, featureDiameterIfKnown);
+        }
+
+        private void initializeFeature(ReferenceCamera camera, Length featureDiameterIfKnown) {
             this.camera = camera;
             featureDiameter = 20;
             if (camera.getUnitsPerPixelPrimary().getX() != 0
@@ -315,8 +328,9 @@ public class VisionSolutions implements Solutions.Subject {
             int maxDiameter = (int)(Math.min(camera.getWidth(), camera.getHeight())*maxCameraRelativeSubjectDiameter);
             return new Solutions.Issue.CustomProperty[] {
                     new Solutions.Issue.IntegerProperty(
-                            "Feature diameter",
-                            "Adjust the feature diameter that should be detected.",
+                            IssueText.ui("Vision.Feature.Label", "Feature diameter"),
+                            IssueText.ui("Vision.Feature.Tooltip",
+                                    "Adjust the feature diameter that should be detected."),
                             3, maxDiameter) {
                         @Override
                         public int get() {
@@ -331,7 +345,8 @@ public class VisionSolutions implements Solutions.Subject {
                                     try {
                                         // This show a diagnostic detection image in the camera view.
                                         getSubjectPixelLocation(camera, null, new Circle(0, 0, value), 0.05, 
-                                                "Diameter "+(int)value+" px - Score {score} ", null, true);
+                                                IssueText.ui("Vision.Feature.Score",
+                                                        "Diameter %s px - Score {score} ", (int)value), null, true);
                                     }
                                     catch (Exception e) {
                                         Toolkit.getDefaultToolkit().beep();
@@ -344,10 +359,10 @@ public class VisionSolutions implements Solutions.Subject {
                         }
                     },
                     new Solutions.Issue.ActionProperty( 
-                            "", "Cycle to the next auto-detected contour") {
+                            "", IssueText.ui("Vision.Feature.Next.Tooltip", "Cycle to the next auto-detected contour")) {
                         @Override
                         public Action get() {
-                            return new AbstractAction("Auto-Detect Next", Icons.rotateCounterclockwise) {
+                            return new AbstractAction(IssueText.ui("Vision.Feature.Next", "Auto-Detect Next"), Icons.rotateCounterclockwise) {
                                 @Override
                                 public void actionPerformed(ActionEvent e) {
                                     new Thread(() -> {
@@ -359,7 +374,8 @@ public class VisionSolutions implements Solutions.Subject {
                                                     try {
                                                         ScoreRange scoreRange = new ScoreRange();
                                                         Circle result = getSubjectPixelLocation(camera, null, new Circle(0, 0, (int)diameter), 0.05,
-                                                                "Diameter "+(int)diameter+" px - Score {score} ", scoreRange, true);
+                                                                IssueText.ui("Vision.Feature.Score",
+                                                                        "Diameter %s px - Score {score} ", (int)diameter), scoreRange, true);
                                                         results.put((int) Math.round(diameter), scoreRange.finalScore);
                                                     }
                                                     catch (Exception e1) {
@@ -394,7 +410,8 @@ public class VisionSolutions implements Solutions.Subject {
                                                 try {
                                                     Circle result = getSubjectPixelLocation(camera, null, new Circle(0, 0, (int)featureDiameter), 0.05, null, null, false);
                                                     featureDiameter = (int) Math.round(result.diameter);
-                                                    getSubjectPixelLocation(camera, null, new Circle(0, 0, (int)featureDiameter), 0.05, "Best Diameter "+(int)featureDiameter+" px", null, false);
+                                                    getSubjectPixelLocation(camera, null, new Circle(0, 0, (int)featureDiameter), 0.05, IssueText.ui("Vision.Feature.Best",
+                                                            "Best Diameter %s px", (int)featureDiameter), null, false);
                                                     Logger.debug("Next best feature diameter auto-detected at "+featureDiameter+"px");
                                                 }
                                                 catch (Exception e1) {
@@ -418,14 +435,13 @@ public class VisionSolutions implements Solutions.Subject {
             if (camera.getLooking() == Looking.Up) {
                 return new Solutions.Issue.Choice[]{
                     new Solutions.Issue.Choice(true,  
-                                      "<html><h3>Use Auto-Focus</h3>" 
-                                    + "<p>This is the recommended setting.</p>"
-                                    + "</html>", 
+                                      IssueText.ui("Vision.Feature.AutoFocus",
+                                              "<html><h3>Use Auto-Focus</h3><p>This is the recommended setting.</p></html>"),
                                     null), 
                     new Solutions.Issue.Choice(false,  
-                                      "<html><h3>Use nozzle Z location</h3>" 
-                                    + "<p><span style=\"color:red;\">CAUTION:</span> This will invalidate part height auto detection using auto focus.</p>" 
-                                    + "</html>", 
+                                      IssueText.ui("Vision.Feature.NozzleZ",
+                                              "<html><h3>Use nozzle Z location</h3><p><span style=\"color:red;\">CAUTION:</span> This will "
+                                                  + "invalidate part height auto detection using auto focus.</p></html>"),
                                     null), 
                 };
             } else {
@@ -445,8 +461,10 @@ public class VisionSolutions implements Solutions.Subject {
                     camera, 
                     camera,
                     oldFiducialDiameter,
-                    "Primary calibration fiducial position and initial camera calibration.", 
-                    "Move the camera over the primary calibration fiducial and capture its position.", 
+                    IssueText.of("Vision.Primary.Issue",
+                            "Primary calibration fiducial position and initial camera calibration."),
+                    IssueText.of("Vision.Primary.Solution",
+                            "Move the camera over the primary calibration fiducial and capture its position."),
                     Solutions.Severity.Fundamental,
                     "https://github.com/openpnp/openpnp/wiki/Vision-Solutions#calibration-primary-fiducial") {
 
@@ -458,23 +476,18 @@ public class VisionSolutions implements Solutions.Subject {
 
                 @Override 
                 public String getExtendedDescription() {
-                    return "<html>"
-                            + "<p>Camera calibration can be performed automatically by looking at fiducials while moving the "
-                            + "camera around in a certain pattern. This solution determines the X, Y position of the primary "
-                            + "fiducial and it performs preliminary camera calibration.</p><br/>"
-                            + "<p>Instructions for how to create and position the primary fiducial must be obtained in the OpenPnP "
-                            + "Wiki. <strong>There are very important rules that must be observed!</strong> Press the "
-                            + "blue Info button (below) to open the Wiki.</p><br/>"
-                            + "<p>Once you have prepared the calibration primary fiducial you can capture its position "
-                            + "in X, Y.</p><br/>"
-                            + "<p>Jog camera " + camera.getName()
-                            + " over the privary fiducial. Target it roughly with the cross-hairs.</p><br/>"
-                            + "<p>Adjust the <strong>Feature diameter</strong> up and down and see if it is detected right in the "
-                            + "camera view. A green circle and cross-hairs should appear and hug the fiducial contour. "
-                            + "Zoom the camera using the scroll-wheel.</p><br/>"
-                            + "<p>Then press Accept to capture the position. The camera will perform a small calibration movement "
-                            + "pattern</p>"
-                            + "</html>";
+                    return IssueText.ui("Vision.Primary.Details",
+                            "<html><p>Camera calibration can be performed automatically by looking at fiducials while moving "
+                                + "the camera around in a certain pattern. This solution determines the X, Y position of the primary "
+                                + "fiducial and it performs preliminary camera calibration.</p><br/><p>Instructions for how to create "
+                                + "and position the primary fiducial must be obtained in the OpenPnP Wiki. <strong>There are very "
+                                + "important rules that must be observed!</strong> Press the blue Info button (below) to open the "
+                                + "Wiki.</p><br/><p>Once you have prepared the calibration primary fiducial you can capture its "
+                                + "position in X, Y.</p><br/><p>Jog camera %s over the privary fiducial. Target it roughly with the "
+                                + "cross-hairs.</p><br/><p>Adjust the <strong>Feature diameter</strong> up and down and see if it is "
+                                + "detected right in the camera view. A green circle and cross-hairs should appear and hug the "
+                                + "fiducial contour. Zoom the camera using the scroll-wheel.</p><br/><p>Then press Accept to capture "
+                                + "the position. The camera will perform a small calibration movement pattern</p></html>", camera.getName());
                 }
 
                 @Override
@@ -490,9 +503,11 @@ public class VisionSolutions implements Solutions.Subject {
                         UiUtils.submitUiMachineTask(
                                 () -> {
                                     // Perform preliminary camera calibration. 
-                                    Length fiducialDiameter = autoCalibrateCamera(camera, camera, (double) featureDiameter, "Primary Fiducial & Camera Calibration", false, false);
+                                    Length fiducialDiameter = autoCalibrateCamera(camera, camera, (double) featureDiameter, IssueText.ui("Vision.Primary.Progress",
+                                            "Primary Fiducial & Camera Calibration"), false, false);
                                     // Get the precise fiducial location.
-                                    Location fiducialLocation = centerInOnSubjectLocation(camera, camera, fiducialDiameter, "Primary Fiducial & Camera Calibration", false);
+                                    Location fiducialLocation = centerInOnSubjectLocation(camera, camera, fiducialDiameter, IssueText.ui("Vision.Primary.Progress",
+                                            "Primary Fiducial & Camera Calibration"), false);
                                     // Store it.
                                     head.setCalibrationPrimaryFiducialLocation(fiducialLocation);
                                     head.setCalibrationPrimaryFiducialDiameter(fiducialDiameter);
@@ -528,8 +543,9 @@ public class VisionSolutions implements Solutions.Subject {
                     camera, 
                     camera,
                     oldSecondaryFiducialDiameter,
-                    "Secondary calibration fiducial position.", 
-                    "Move the camera over the secondary calibration fiducial and capture its position.", 
+                    IssueText.of("Vision.Secondary.Issue", "Secondary calibration fiducial position."),
+                    IssueText.of("Vision.Secondary.Solution",
+                            "Move the camera over the secondary calibration fiducial and capture its position."),
                     Solutions.Severity.Fundamental,
                     "https://github.com/openpnp/openpnp/wiki/Vision-Solutions#calibration-secondary-fiducial") {
 
@@ -541,22 +557,18 @@ public class VisionSolutions implements Solutions.Subject {
 
                 @Override 
                 public String getExtendedDescription() {
-                    return "<html>"
-                            + "<p>Camera calibration also requires looking at a secondary fiducial at different "
-                            + "Z level. This will provide the calibration algorithm with the needed 3D/spacial information to "
-                            + "determine the true focal length of the lens and the optical position of the camera in space.</p><br/>"
-                            + "<p>Instructions for how to create and position the secondary fiducial must be obtained in the OpenPnP "
-                            + "Wiki. There are very important rules that must be observed, so don't miss it! Press the "
-                            + "blue Info button (below) to open the Wiki.</p><br/>"
-                            + "<p>Once you have prepared the calibration secondary fiducial you can capture its position "
-                            + "in X, Y.</p><br/>"
-                            + "<p>Jog camera " + camera.getName()
-                            + " over the secondary fiducial. Target it roughly with the cross-hairs.</p><br/>"
-                            + "<p>Adjust the <strong>Feature diameter</strong> up and down and see if it is detected right in the "
-                            + "camera view. A green circle and cross-hairs should appear and hug the fiducial contour. "
-                            + "Zoom the camera using the scroll-wheel.</p><br/>"
-                            + "<p>Then press Accept to capture the position.</p>"
-                            + "</html>";
+                    return IssueText.ui("Vision.Secondary.Details",
+                            "<html><p>Camera calibration also requires looking at a secondary fiducial at different Z level. "
+                                + "This will provide the calibration algorithm with the needed 3D/spacial information to determine "
+                                + "the true focal length of the lens and the optical position of the camera in "
+                                + "space.</p><br/><p>Instructions for how to create and position the secondary fiducial must be "
+                                + "obtained in the OpenPnP Wiki. There are very important rules that must be observed, so don't miss "
+                                + "it! Press the blue Info button (below) to open the Wiki.</p><br/><p>Once you have prepared the "
+                                + "calibration secondary fiducial you can capture its position in X, Y.</p><br/><p>Jog camera %s over "
+                                + "the secondary fiducial. Target it roughly with the cross-hairs.</p><br/><p>Adjust the "
+                                + "<strong>Feature diameter</strong> up and down and see if it is detected right in the camera view. "
+                                + "A green circle and cross-hairs should appear and hug the fiducial contour. Zoom the camera using "
+                                + "the scroll-wheel.</p><br/><p>Then press Accept to capture the position.</p></html>", camera.getName());
                 }
 
                 @Override
@@ -572,10 +584,12 @@ public class VisionSolutions implements Solutions.Subject {
                         UiUtils.submitUiMachineTask(
                                 () -> {
                                     // Perform preliminary 3D camera calibration. 
-                                    Length fiducialDiameter = autoCalibrateCamera(camera, camera, (double) featureDiameter, "Secondary Fiducial Calibration", true, false);
+                                    Length fiducialDiameter = autoCalibrateCamera(camera, camera, (double) featureDiameter, IssueText.ui("Vision.Secondary.Progress",
+                                            "Secondary Fiducial Calibration"), true, false);
                                     // Set location as fiducial location.
                                     Location fiducialLocation = centerInOnSubjectLocation(camera, camera, 
-                                            fiducialDiameter, "Secondary Fiducial Calibration", true);
+                                            fiducialDiameter, IssueText.ui("Vision.Secondary.Progress",
+                                                    "Secondary Fiducial Calibration"), true);
                                     head.setCalibrationSecondaryFiducialLocation(fiducialLocation);
                                     head.setCalibrationSecondaryFiducialDiameter(fiducialDiameter);
                                     return true;
@@ -612,8 +626,9 @@ public class VisionSolutions implements Solutions.Subject {
                     camera, 
                     camera,
                     head.getCalibrationPrimaryFiducialDiameter(),
-                    "Determine the camera head offsets.", 
-                    "Move the camera "+camera.getName()+" over the secondary calibration fiducial and capture its offsets.", 
+                    IssueText.of("Vision.HeadOffsets.Issue", "Determine the camera head offsets."),
+                    IssueText.of("Vision.HeadOffsets.Solution",
+                            "Move the camera %s over the secondary calibration fiducial and capture its offsets.", camera.getName()),
                     Solutions.Severity.Fundamental,
                     "https://github.com/openpnp/openpnp/wiki/Vision-Solutions#down-looking-camera-offsets") {
 
@@ -625,16 +640,13 @@ public class VisionSolutions implements Solutions.Subject {
 
                 @Override 
                 public String getExtendedDescription() {
-                    return "<html>"
-                            + "<p>Once the calibration primary fiducial is captured you can use it to capture the camera head "
-                            + "offsets (first approximation).</p><br/>"
-                            + "<p>Jog camera " + camera.getName()
-                            + " over the primary fiducial. Target it with the cross-hairs.</p><br/>"
-                            + "<p>Adjust the <strong>Feature diameter</strong> up and down and see if it is detected right in the "
-                            + "camera view. A green circle and cross-hairs should appear and hug the fiducial contour. "
-                            + "Zoom the camera using the scroll-wheel.</p><br/>"
-                            + "<p>Then press Accept to capture the offsets. The camera will perform a small calibration movement "
-                            + "</html>";
+                    return IssueText.ui("Vision.HeadOffsets.Details",
+                            "<html><p>Once the calibration primary fiducial is captured you can use it to capture the camera "
+                                + "head offsets (first approximation).</p><br/><p>Jog camera %s over the primary fiducial. Target it "
+                                + "with the cross-hairs.</p><br/><p>Adjust the <strong>Feature diameter</strong> up and down and see "
+                                + "if it is detected right in the camera view. A green circle and cross-hairs should appear and hug "
+                                + "the fiducial contour. Zoom the camera using the scroll-wheel.</p><br/><p>Then press Accept to "
+                                + "capture the offsets. The camera will perform a small calibration movement </html>", camera.getName());
                 }
 
                 @Override
@@ -647,17 +659,20 @@ public class VisionSolutions implements Solutions.Subject {
                 public void setState(Solutions.State state) throws Exception {
                     if (state == State.Solved) {
                         if (! isSolvedPrimaryXY(head)) {
-                            throw new Exception("The head "+head.getName()+" primary fiducial location X and Y must be set first.");
+                            throw new Exception(IssueText.ui("Vision.MissingPrimaryXY",
+                                    "The head %s primary fiducial location X and Y must be set first.", head.getName()));
                         }
 
                         final State oldState = getState();
                         UiUtils.submitUiMachineTask(
                                 () -> {
                                     // Perform preliminary camera calibration. 
-                                    autoCalibrateCamera(camera, camera, (double) featureDiameter, "Camera Positional Calibration", false, false);
+                                    autoCalibrateCamera(camera, camera, (double) featureDiameter, IssueText.ui("Vision.HeadOffsets.Progress",
+                                            "Camera Positional Calibration"), false, false);
                                     // Get the precise fiducial location.
                                     Location fiducialLocation = centerInOnSubjectLocation(camera, camera, 
-                                            head.getCalibrationPrimaryFiducialDiameter(), "Camera Positional Calibration", false);
+                                            head.getCalibrationPrimaryFiducialDiameter(), IssueText.ui("Vision.HeadOffsets.Progress",
+                                                    "Camera Positional Calibration"), false);
                                     // Determine the camera head offset (remember, we reset the head offset to zero above, so 
                                     // the camera now shows the true offset).
                                     Location headOffsets = camera.getHeadOffsets().add(head.getCalibrationPrimaryFiducialLocation().subtract(fiducialLocation));
@@ -705,8 +720,10 @@ public class VisionSolutions implements Solutions.Subject {
                     camera, 
                     camera,
                     oldVisionDiameter,
-                    "Determine the up-looking camera "+camera.getName()+" position and initial calibration.", 
-                    "Move the nozzle "+defaultNozzle.getName()+" over the up-looking camera "+camera.getName()+" and capture the position.", 
+                    IssueText.of("Vision.UpCamera.Issue",
+                            "Determine the up-looking camera %s position and initial calibration.", camera.getName()),
+                    IssueText.of("Vision.UpCamera.Solution",
+                            "Move the nozzle %s over the up-looking camera %s and capture the position.", defaultNozzle.getName(), camera.getName()),
                     Solutions.Severity.Fundamental,
                     "https://github.com/openpnp/openpnp/wiki/Vision-Solutions#up-looking-camera-offsets") {
 
@@ -718,24 +735,21 @@ public class VisionSolutions implements Solutions.Subject {
 
                 @Override 
                 public String getExtendedDescription() {
-                    return "<html>"
-                            + "<p>Up-looking camera calibration can be performed automatically by looking at a nozzle tip while moving the "
-                            + "nozzle around in a certain pattern. This solution determines the X, Y position of the camera "
-                            + "and it performs preliminary camera calibration.</p><br/>"
-                            + "<p>Load nozzle "+ defaultNozzle.getName() + " with the smallest nozzle tip that you can reliably detect "
-                            + "(it may take some trial and error).</p><br/>"
-                            + "<p>Jog nozzle " + defaultNozzle.getName()
-                            + " over the camera "+camera.getName()+". Target it with the cross-hairs.</p><br/>"
-                            + "<p>Jog the nozzle tip point down in Z so it is in focus. This should be more or less on the same Z level "
-                            + "as the PCB surface. If not, consider adjusting the camera focus to make it so.</p><br/>"
-                            + "<p>If enabled, auto-focus will be used to detect the precise Z location.</p><br/>"
-                            + "<p>Adjust the <strong>Feature diameter</strong> up and down and see if it is detected right in the "
-                            + "camera view. A green circle and cross-hairs should appear and hug the wanted contour. "
-                            + "Zoom the camera using the scroll-wheel.</p><br/>"
-                            + "<p>Make sure to target a circular edge that can be detected consistently even when seen from the side. "
-                            + "This means it has to be a rather sharp-angled edge. Typically, the air bore contour is targeted.</p><br/>"
-                            + "<p>Then press Accept to capture the camera position.</p>"
-                            + "</html>";
+                    return IssueText.ui("Vision.UpCamera.Details",
+                            "<html><p>Up-looking camera calibration can be performed automatically by looking at a nozzle tip "
+                                + "while moving the nozzle around in a certain pattern. This solution determines the X, Y position of "
+                                + "the camera and it performs preliminary camera calibration.</p><br/><p>Load nozzle %s with the "
+                                + "smallest nozzle tip that you can reliably detect (it may take some trial and "
+                                + "error).</p><br/><p>Jog nozzle %s over the camera %s. Target it with the "
+                                + "cross-hairs.</p><br/><p>Jog the nozzle tip point down in Z so it is in focus. This should be more "
+                                + "or less on the same Z level as the PCB surface. If not, consider adjusting the camera focus to "
+                                + "make it so.</p><br/><p>If enabled, auto-focus will be used to detect the precise Z "
+                                + "location.</p><br/><p>Adjust the <strong>Feature diameter</strong> up and down and see if it is "
+                                + "detected right in the camera view. A green circle and cross-hairs should appear and hug the wanted "
+                                + "contour. Zoom the camera using the scroll-wheel.</p><br/><p>Make sure to target a circular edge "
+                                + "that can be detected consistently even when seen from the side. This means it has to be a rather "
+                                + "sharp-angled edge. Typically, the air bore contour is targeted.</p><br/><p>Then press Accept to "
+                                + "capture the camera position.</p></html>", defaultNozzle.getName(), defaultNozzle.getName(), camera.getName());
                 }
 
                 @Override
@@ -752,15 +766,17 @@ public class VisionSolutions implements Solutions.Subject {
                 public void setState(Solutions.State state) throws Exception {
                     if (state == State.Solved) {
                         if (! (defaultNozzle.getHeadOffsets().isInitialized() || camera instanceof SimulatedUpCamera)) {
-                            throw new Exception("The nozzle "+defaultNozzle.getName()+" head offsets are not yet set. "
-                                    + "You need to perform the \"Nozzle "+defaultNozzle.getName()+" offsets for the primary fiducial\" calibration first.");
+                            throw new Exception(IssueText.ui("Vision.UpCamera.NoOffsets",
+                                    "The nozzle %s head offsets are not yet set. You need to perform the \"Nozzle %s offsets for the "
+                                        + "primary fiducial\" calibration first.", defaultNozzle.getName(), defaultNozzle.getName()));
                         }
                         // Re-evaluate the loaded nozzle tip, the user might have unloaded/loaded since the last findIssues().
                         // Note the referenceNozzleTip and oldVisionDiameter still need to be stored as members, to support undo.
                         referenceNozzleTip = (defaultNozzle.getNozzleTip() instanceof ReferenceNozzleTip) ?
                                 (ReferenceNozzleTip)defaultNozzle.getNozzleTip() : null;
                         if (referenceNozzleTip == null) {
-                            throw new Exception("The nozzle "+defaultNozzle.getName()+" has no nozzle tip loaded.");
+                            throw new Exception(IssueText.ui("Vision.UpCamera.NoTip",
+                                    "The nozzle %s has no nozzle tip loaded.", defaultNozzle.getName()));
                         }
                         oldVisionDiameter = referenceNozzleTip.getCalibration().getCalibrationTipDiameter();
                         final State oldState = getState();
@@ -768,9 +784,11 @@ public class VisionSolutions implements Solutions.Subject {
                         UiUtils.submitUiMachineTask(
                                 () -> {
                                     // Perform preliminary camera calibration. 
-                                    Length visionDiameter = autoCalibrateCamera(camera, defaultNozzle, Double.valueOf(featureDiameter), "Camera Positional Calibration", false, autoFocus);
+                                    Length visionDiameter = autoCalibrateCamera(camera, defaultNozzle, Double.valueOf(featureDiameter), IssueText.ui("Vision.HeadOffsets.Progress",
+                                            "Camera Positional Calibration"), false, autoFocus);
                                     // Get the nozzle location.
-                                    Location nozzleLocation = centerInOnSubjectLocation(camera, defaultNozzle, visionDiameter, "Camera Positional Calibration", false);
+                                    Location nozzleLocation = centerInOnSubjectLocation(camera, defaultNozzle, visionDiameter, IssueText.ui("Vision.HeadOffsets.Progress",
+                                            "Camera Positional Calibration"), false);
                                     // Determine the camera offsets, the nozzle now shows the true offset.
                                     Location headOffsets = nozzleLocation;
                                     camera.setHeadOffsets(nozzleLocation);
@@ -830,15 +848,19 @@ public class VisionSolutions implements Solutions.Subject {
                             .convertToUnits(LengthUnit.Millimeters).getValue()) < fiducialsMinimumZOffsetMm) {
                 solutions.add(new Solutions.PlainIssue(
                         head, 
-                        "Primary/secondary calibration fiducial Z too close together.", 
-                        "Head "+head.getName()+" primary and secondary calibration fiducial Z coordinates must be at least "
-                                +fiducialsMinimumZOffsetMm+"\u00A0mm apart.", 
+                        IssueText.of("Vision.Spacing.Issue",
+                                "Primary/secondary calibration fiducial Z too close together."),
+                        IssueText.of("Vision.Spacing.Solution",
+                                "Head %s primary and secondary calibration fiducial Z coordinates must be at least %s\u00A0mm apart.", head.getName(), fiducialsMinimumZOffsetMm),
                                 Solutions.Severity.Error,
                         "https://github.com/openpnp/openpnp/wiki/Vision-Solutions#nozzle-offsets"));
             }
 
             for (boolean primary : (nozzle == defaultNozzle && isSolvedSecondaryXY(head)) ? new boolean [] {true, false} : new boolean [] {true} ) {
-                String qualifier = primary ? "primary" : "secondary";
+                IssueText qualifier = primary
+                        ? IssueText.of("Vision.Main", "primary")
+                        : IssueText.of("Vision.Second",
+                        "secondary");
                 Location oldLocation = primary ? oldPrimaryFiducialLocation : oldSecondaryFiducialLocation;
                 boolean isNonZeroReferenceZOffset = (primary 
                         && nozzle == defaultNozzle 
@@ -849,16 +871,20 @@ public class VisionSolutions implements Solutions.Subject {
                         && oldLocation.getLengthZ().compareTo(nozzle.getSafeZ()) >= 0) {
                     solutions.add(new Solutions.PlainIssue(
                             nozzle, 
-                            "Safe Z of Nozzle "+nozzle.getName()+" lower than "+qualifier+" fiducial Z.", 
-                            "Safe Z of Nozzle "+nozzle.getName()+" is lower than the calibration "+qualifier+" fiducial Z. "
-                                    + "Please change the calibration rig "+qualifier+" height or adjust Safe Z.", 
+                            IssueText.of("Vision.SafeZ.Issue",
+                                    "Safe Z of Nozzle %s lower than %s fiducial Z.", nozzle.getName(), qualifier),
+                            IssueText.of("Vision.SafeZ.Solution",
+                                    "Safe Z of Nozzle %s is lower than the calibration %s fiducial Z. Please change the calibration rig "
+                                        + "%s height or adjust Safe Z.", nozzle.getName(), qualifier, qualifier),
                             Solutions.Severity.Error,
                             "https://github.com/openpnp/openpnp/wiki/Vision-Solutions#nozzle-offsets"));
                 }
                 solutions.add(new Solutions.Issue(
                         nozzle, 
-                        "Nozzle "+nozzle.getName()+" offsets for the "+qualifier+" fiducial.", 
-                        "Move the nozzle "+nozzle.getName()+" to the "+qualifier+" calibration fiducial and capture its offsets.", 
+                        IssueText.of("Vision.NozzleOffsets.Issue",
+                                "Nozzle %s offsets for the %s fiducial.", nozzle.getName(), qualifier),
+                        IssueText.of("Vision.NozzleOffsets.Solution",
+                                "Move the nozzle %s to the %s calibration fiducial and capture its offsets.", nozzle.getName(), qualifier),
                         Solutions.Severity.Fundamental,
                         "https://github.com/openpnp/openpnp/wiki/Vision-Solutions#nozzle-offsets") {
 
@@ -870,24 +896,27 @@ public class VisionSolutions implements Solutions.Subject {
                     @Override 
                     public String getExtendedDescription() {
                         return "<html>"
-                                + "<p>Once the calibration "+qualifier+" fiducial is captured in X, Y you can use it to capture the nozzle head "
-                                + "offsets (first approximation).</p><br/>"
+                                + IssueText.ui("Vision.NozzleOffsets.Intro",
+                                        "<p>Once the calibration %s fiducial is captured in X, Y you can use it to capture the nozzle head "
+                                            + "offsets (first approximation).</p><br/>", qualifier)
                                 + ((nozzle == defaultNozzle) ? 
-                                        "<p>This will also capture the calibration "+qualifier+" fiducial Z coordinate.</p><br/>" : 
-                                            "<p>This will also equalize Z of nozzle "+nozzle.getName()+" to Z of the default nozzle "+defaultNozzle.getName()+".</p><br/>")
+                                        IssueText.ui("Vision.NozzleOffsets.CaptureZ",
+                                                "<p>This will also capture the calibration %s fiducial Z coordinate.</p><br/>", qualifier) :
+                                            IssueText.ui("Vision.NozzleOffsets.AlignZ",
+                                                    "<p>This will also equalize Z of nozzle %s to Z of the default nozzle %s.</p><br/>", nozzle.getName(), defaultNozzle.getName()))
                                 + (isNonZeroReferenceZOffset ?
-                                        "<p><strong color=\"red\">CAUTION:</strong> A non-zero head offsets Z has been detected on "
-                                        + "default nozzle "+nozzle.getName()+". "
-                                        + "Accepting this solution will reset it to zero, creating the new reference in Z. "
-                                        + "This will change the meaning of Z coordinates that have already been captured. "
-                                        + "Do not accept this solution, unless you are confident this is OK. "
-                                        + "In the worst case, this may lead to machine collisions! "
-                                        + "<strong color=\"red\">You have been warned!</strong></p><br/>" : 
+                                        IssueText.ui("Vision.NozzleOffsets.Warning",
+                                                "<p><strong color=\"red\">CAUTION:</strong> A non-zero head offsets Z has been detected on default "
+                                                    + "nozzle %s. Accepting this solution will reset it to zero, creating the new reference in Z. This "
+                                                    + "will change the meaning of Z coordinates that have already been captured. Do not accept this "
+                                                    + "solution, unless you are confident this is OK. In the worst case, this may lead to machine "
+                                                    + "collisions! <strong color=\"red\">You have been warned!</strong></p><br/>", nozzle.getName()) :
                                         "")
-                                + "<p>Jog nozzle " + nozzle.getName()
-                                + " over the "+qualifier+" fiducial. Lower the nozzle tip down until it touches the fiducial.</p><br/>"
-                                        + "<p><strong style=\"color:red;\">CAUTION:</strong> this is a very important Z coordinate, please capture it with care.</p><br/>"
-                                        + "<p>Then press Accept to capture the nozzle head offsets.</p>"
+                                + IssueText.ui("Vision.NozzleOffsets.Capture",
+                                        "<p>Jog nozzle %s over the %s fiducial. Lower the nozzle tip down until it touches the "
+                                            + "fiducial.</p><br/><p><strong style=\"color:red;\">CAUTION:</strong> this is a very important Z "
+                                            + "coordinate, please capture it with care.</p><br/><p>Then press Accept to capture the nozzle head "
+                                            + "offsets.</p>", nozzle.getName(), qualifier)
                                 + "</html>";
                     }
 
@@ -910,17 +939,21 @@ public class VisionSolutions implements Solutions.Subject {
                         if (state == State.Solved) {
                             // Check pre-conditions.
                             if (nozzle.getSafeZ() == null) {
-                                throw new Exception("The nozzle "+nozzle.getName()+" Z axis Safe Z Zone must be set first.");
+                                throw new Exception(IssueText.ui("Vision.MissingSafeZ",
+                                        "The nozzle %s Z axis Safe Z Zone must be set first.", nozzle.getName()));
                             }
                             if (! isSolvedPrimaryXY(head)) {
-                                throw new Exception("The head "+head.getName()+" primary fiducial location X and Y must be set first.");
+                                throw new Exception(IssueText.ui("Vision.MissingPrimaryXY",
+                                        "The head %s primary fiducial location X and Y must be set first.", head.getName()));
                             }
                             if (! (defaultNozzle == nozzle || isSolvedPrimaryZ(head))) {
-                                throw new Exception("The head "+head.getName()+" primary fiducial location Z must be set first.");
+                                throw new Exception(IssueText.ui("Vision.MissingPrimaryZ",
+                                        "The head %s primary fiducial location Z must be set first.", head.getName()));
                             }
                             if (!primary) {
                                 if (! isSolvedSecondaryXY(head)) {
-                                    throw new Exception("The head "+head.getName()+" secondary fiducial location X and Y must be set first.");
+                                    throw new Exception(IssueText.ui("Vision.MissingSecondaryXY",
+                                            "The head %s secondary fiducial location X and Y must be set first.", head.getName()));
                                 }
                             }
                             final State oldState = getState();
@@ -936,14 +969,15 @@ public class VisionSolutions implements Solutions.Subject {
                                         if (nozzle == defaultNozzle) {
                                             // This is the reference nozzle, set the Z of the fiducial.
                                             if (nozzle.getSafeZ().compareTo(nozzleLocation.getLengthZ()) <= 0) {
-                                                throw new Exception("The calibration "+qualifier+" fidcuial Z must be lower than Safe Z.");
+                                                throw new Exception(IssueText.ui("Vision.UnsafeZ",
+                                                        "The calibration %s fidcuial Z must be lower than Safe Z.", qualifier));
                                             }
                                             else if (!primary
                                                     && Math.abs(head.getCalibrationPrimaryFiducialLocation().getLengthZ()
                                                     .subtract(nozzleLocation.getLengthZ())
                                                     .convertToUnits(LengthUnit.Millimeters).getValue()) < fiducialsMinimumZOffsetMm) {
-                                                throw new Exception("Primary and secondary calibration fidcuial Z must be more than "
-                                                        +fiducialsMinimumZOffsetMm+"\u00A0mm apart.");
+                                                throw new Exception(IssueText.ui("Vision.Spacing.Error",
+                                                        "Primary and secondary calibration fidcuial Z must be more than %s\u00A0mm apart.", fiducialsMinimumZOffsetMm));
                                             }
                                             if (primary) {
                                                 head.setCalibrationPrimaryFiducialLocation(head.getCalibrationPrimaryFiducialLocation()
@@ -1053,8 +1087,9 @@ public class VisionSolutions implements Solutions.Subject {
                     head, 
                     defaultCamera,
                     oldFiducialDiameter,
-                    "Enable Visual Homing.", 
-                    "Mount a permanent fiducial to your machine and use it for repeatable precision X/Y homing.", 
+                    IssueText.of("Vision.Home.Issue", "Enable Visual Homing."),
+                    IssueText.of("Vision.Home.Solution",
+                            "Mount a permanent fiducial to your machine and use it for repeatable precision X/Y homing."),
                     Solutions.Severity.Suggestion,
                     "https://github.com/openpnp/openpnp/wiki/Visual-Homing") {
 
@@ -1066,22 +1101,21 @@ public class VisionSolutions implements Solutions.Subject {
 
                 @Override 
                 public String getExtendedDescription() {
-                    return "<html>"
-                            + "<p>Mount a permanent fiducial to your machine table. Choose a mounting point that is mechanically coupled to the "
-                            + "most important parts of your machine table. Make sure it is very unlikely you will ever need to change this new "
-                            + "frame of reference. The fiducial must be at the same Z level as the PCB surface. More information is avaible "
-                            + "online, please press the blue Info button (below).</p><br/>"
-                            + "<p>Home the machine by means of your controller/manually. The controller must presently work in the wanted "
-                            + "coordinate system.</p><br/>"
-                            + "<p>Jog camera "+defaultCamera.getName()+" over the fiducial. Target it roughly with the cross-hairs.</p><br/>"
-                            + "<p>Adjust the <strong>Feature diameter</strong> up and down and see if it is detected right in the "
-                            + "camera view. A green circle and cross-hairs should appear and hug the fiducial contour. "
-                            + "Zoom the camera using the scroll-wheel.</p><br/>"
-                            + "<p>Then press Accept to detect the precise position of the fiducial and set it up for visual homing.</p><br/>"
-                            + "<p>Note: This will not change your present machine coordinate system, but rather pin it down to the fiducial. "
-                            + "If the mechanics were to change slightly in the future (e.g. a homing end-switch slightly moved), the "
-                            + "homing fiducial will still be able to precisely preserve the frame of reference in X and Y.</p>"
-                            + "</html>";
+                    return IssueText.ui("Vision.Home.Details",
+                            "<html><p>Mount a permanent fiducial to your machine table. Choose a mounting point that is "
+                                + "mechanically coupled to the most important parts of your machine table. Make sure it is very "
+                                + "unlikely you will ever need to change this new frame of reference. The fiducial must be at the "
+                                + "same Z level as the PCB surface. More information is avaible online, please press the blue Info "
+                                + "button (below).</p><br/><p>Home the machine by means of your controller/manually. The controller "
+                                + "must presently work in the wanted coordinate system.</p><br/><p>Jog camera %s over the fiducial. "
+                                + "Target it roughly with the cross-hairs.</p><br/><p>Adjust the <strong>Feature diameter</strong> up "
+                                + "and down and see if it is detected right in the camera view. A green circle and cross-hairs should "
+                                + "appear and hug the fiducial contour. Zoom the camera using the scroll-wheel.</p><br/><p>Then press "
+                                + "Accept to detect the precise position of the fiducial and set it up for visual "
+                                + "homing.</p><br/><p>Note: This will not change your present machine coordinate system, but rather "
+                                + "pin it down to the fiducial. If the mechanics were to change slightly in the future (e.g. a homing "
+                                + "end-switch slightly moved), the homing fiducial will still be able to precisely preserve the frame "
+                                + "of reference in X and Y.</p></html>", defaultCamera.getName());
                 }
 
                 @Override
@@ -1093,8 +1127,9 @@ public class VisionSolutions implements Solutions.Subject {
                 public void setState(Solutions.State state) throws Exception {
                     if (state == State.Solved) {
                         if (! defaultCamera.getUnitsPerPixelPrimary().isInitialized()) {
-                            throw new Exception("The camera "+defaultCamera.getName()+" has no initial calibration. "
-                                    + "Use the \"Primary calibration fiducial position and initial camera calibration\".");
+                            throw new Exception(IssueText.ui("Vision.Home.MissingCalibration",
+                                    "The camera %s has no initial calibration. Use the \"Primary calibration fiducial position and "
+                                        + "initial camera calibration\".", defaultCamera.getName()));
                         }
                         final State oldState = getState();
                         UiUtils.submitUiMachineTask(
@@ -1165,8 +1200,9 @@ public class VisionSolutions implements Solutions.Subject {
     public Length autoCalibrateCamera(ReferenceCamera camera, HeadMountable movable, Double expectedDiameter, String diagnostics, boolean secondary, boolean autoFocus) 
             throws Exception {
         if (camera.getAdvancedCalibration().isOverridingOldTransformsAndDistortionCorrectionSettings()) {
-            throw new Exception("Preliminary camera "+camera.getName()+" calibration cannot be performed, "
-                    + "because the Advanced Camera Calibration is already active.");
+            throw new Exception(IssueText.ui("Vision.AlreadyAdvanced",
+                    "Preliminary camera %s calibration cannot be performed, because the Advanced Camera Calibration is "
+                        + "already active.", camera.getName()));
         }
         Location initialLocation = movable.getLocation();
         // Temporarily set very conservative settling (calibration can happen before or after Camera Settling has been configured).
@@ -1334,7 +1370,8 @@ public class VisionSolutions implements Solutions.Subject {
 
                 if (pass > 0) {
                     if (!confirmed) {
-                        throw new Exception("The camera rotation/mirroring detected earlier was not confirmed.");
+                        throw new Exception(IssueText.ui("Vision.Orientation",
+                                "The camera rotation/mirroring detected earlier was not confirmed."));
                     }
                     // Fine-adjust rotation
                     double angle = Math.toDegrees(Math.atan2(dyX, dxX));
@@ -1534,7 +1571,7 @@ public class VisionSolutions implements Solutions.Subject {
             });
         }
         if (results.size() < 1) {
-            throw new Exception("Subject not found.");
+            throw new Exception(IssueText.ui("Vision.NotFound", "Subject not found."));
         }
         Circle result = results.get(0);
         return result;
@@ -1660,7 +1697,8 @@ public class VisionSolutions implements Solutions.Subject {
         // Perform homing to it, but don't reset machine position. 
         // Note, we do not use the "official" head.visualHome(machine, false), as this is not yet a good thing to do with no backlash calibration.
         // Instead we use our own method with "built-in" worst case backlash compensation. 
-        homingFiducialLocation = centerInOnSubjectLocation(defaultCamera, defaultCamera, fiducialDiameter, "Visual Homing", false);
+        homingFiducialLocation = centerInOnSubjectLocation(defaultCamera, defaultCamera, fiducialDiameter, IssueText.ui("Vision.Home.Progress",
+                "Visual Homing"), false);
         // With the precise location, set the homing fiducial again.
         head.setHomingFiducialLocation(homingFiducialLocation);
     }

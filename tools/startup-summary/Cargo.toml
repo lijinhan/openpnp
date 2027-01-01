@@ -1,0 +1,10 @@
+[package]
+name = "startup-summary"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.70"
+publish = false
+license = "GPL-3.0-or-later"
+description = "Offline summary of OpenPnP startup checkpoints and sampling reports"
+
+[dependencies]

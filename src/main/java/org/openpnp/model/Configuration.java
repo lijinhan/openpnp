@@ -55,6 +55,7 @@ import org.openpnp.model.Abstract2DLocatable.Side;
 import org.openpnp.scripting.Scripting;
 import org.openpnp.spi.Machine;
 import org.openpnp.util.NanosecondTime;
+import org.openpnp.util.StartupTiming;
 import org.pmw.tinylog.Logger;
 import org.simpleframework.xml.Element;
 import org.simpleframework.xml.ElementList;
@@ -439,6 +440,7 @@ public class Configuration extends AbstractModelObject {
     }
 
     public synchronized void load() throws Exception {
+        StartupTiming.mark("config.begin");
         boolean forceSave = false;
         boolean overrideUserConfig = Boolean.getBoolean("overrideUserConfig");
 
@@ -451,6 +453,7 @@ public class Configuration extends AbstractModelObject {
                 forceSave = true;
             }
             loadPackages(file);
+            StartupTiming.mark("config.packages");
         }
         catch (Exception e) {
             String message = e.getMessage();
@@ -470,6 +473,7 @@ public class Configuration extends AbstractModelObject {
                 forceSave = true;
             }
             loadParts(file);
+            StartupTiming.mark("config.parts");
         }
         catch (Exception e) {
             String message = e.getMessage();
@@ -488,6 +492,7 @@ public class Configuration extends AbstractModelObject {
                 forceSave = true;
             }
             loadBoards(file);
+            StartupTiming.mark("config.boards");
         }
         catch (Exception e) {
             String message = e.getMessage();
@@ -506,6 +511,7 @@ public class Configuration extends AbstractModelObject {
                 forceSave = true;
             }
             loadPanels(file);
+            StartupTiming.mark("config.panels");
         }
         catch (Exception e) {
             String message = e.getMessage();
@@ -524,6 +530,7 @@ public class Configuration extends AbstractModelObject {
                 forceSave = true;
             }
             loadVisionSettings(file);
+            StartupTiming.mark("config.visionSettings");
         }
         catch (Exception e) {
             String message = e.getMessage();
@@ -543,6 +550,7 @@ public class Configuration extends AbstractModelObject {
                 forceSave = true;
             }
             loadMachine(file);
+            StartupTiming.mark("config.machine");
         }
         catch (Exception e) {
             String message = e.getMessage();
@@ -561,6 +569,7 @@ public class Configuration extends AbstractModelObject {
                 forceSave = true;
             }
             loadScriptState(file);
+            StartupTiming.mark("config.scriptState");
         }
         catch (Exception e) {
             String message = e.getMessage();
@@ -577,16 +586,19 @@ public class Configuration extends AbstractModelObject {
         for (ConfigurationListener listener : new ArrayList<>(listeners)) {
             listener.configurationLoaded(this);
         }
+        StartupTiming.mark("config.loadedListeners");
 
         if (forceSave) {
             Logger.info("Defaults were loaded. Saving to configuration directory.");
             configurationDirectory.mkdirs();
             save();
+            StartupTiming.mark("config.saveDefaults");
         }
 
         for (ConfigurationListener listener : listeners) {
             listener.configurationComplete(this);
         }
+        StartupTiming.mark("config.completeListeners");
     }
 
     public synchronized void save() throws Exception {

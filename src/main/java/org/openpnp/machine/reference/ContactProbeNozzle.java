@@ -40,6 +40,7 @@ import org.openpnp.model.Length;
 import org.openpnp.model.LengthUnit;
 import org.openpnp.model.Location;
 import org.openpnp.model.Part;
+import org.openpnp.model.IssueText;
 import org.openpnp.model.Solutions;
 import org.openpnp.model.Solutions.Milestone;
 import org.openpnp.model.Solutions.Severity;
@@ -812,8 +813,12 @@ public class ContactProbeNozzle extends ReferenceNozzle {
                     && getContactProbeActuator() == null) {
                     solutions.add(new Solutions.PlainIssue(
                             this, 
-                            "ContactProbeNozzle "+getName()+" has no contact probing actuator.", 
-                            "Create a contact probing actuator and assign it to the nozzle "+getName()+".", 
+                            IssueText.of("ContactProbe.MissingActuator.Issue",
+                                    "ContactProbeNozzle %s has no contact probing actuator.",
+                                    getName()),
+                            IssueText.of("ContactProbe.MissingActuator.Solution",
+                                    "Create a contact probing actuator and assign it to the nozzle %s.",
+                                    getName()),
                             Severity.Error,
                             "https://github.com/openpnp/openpnp/wiki/Contact-Probing-Nozzle#contact-sense-method"));
                 }
@@ -822,8 +827,10 @@ public class ContactProbeNozzle extends ReferenceNozzle {
                     if (contactProbeActuator.getCoordinatedAfterActuateEnum() != ActuatorCoordinationEnumType.WaitForUnconditionalCoordination) {
                         solutions.add(new Solutions.Issue(
                                 contactProbeActuator, 
-                                "Contact probe actuator needs unconditional machine coordination after actuation.", 
-                                "Set After Actuation machine coordination to WaitForUnconditionalCoordination.", 
+                                IssueText.of("ContactProbe.Coordination.Issue",
+                                        "Contact probe actuator needs unconditional machine coordination after actuation."),
+                                IssueText.of("ContactProbe.Coordination.Solution",
+                                        "Set After Actuation machine coordination to WaitForUnconditionalCoordination."),
                                 Severity.Error,
                                 "https://github.com/openpnp/openpnp/wiki/Motion-Planner#actuator-machine-coordination") {
 
@@ -842,9 +849,12 @@ public class ContactProbeNozzle extends ReferenceNozzle {
                         if (driver != null && driver != oldDriver) {
                             solutions.add(new Solutions.Issue(
                                     this, 
-                                    "Z driver "+driver.getName()+" not same as actuator "+contactProbeActuator.getName()+" driver "+
-                                            (oldDriver == null ? "(unassigned)" : oldDriver.getName())+".", 
-                                            "Assign driver "+driver.getName()+" to actuator "+contactProbeActuator.getName()+".", 
+                                    IssueText.of("ContactProbe.Driver.Issue",
+                                            "Z driver %1$s not same as actuator %2$s driver %3$s.",
+                                            driver.getName(), contactProbeActuator.getName(),
+                                            oldDriver == null ? IssueText.of("ContactProbe.Unassigned", "(unassigned)") : oldDriver.getName()),
+                                    IssueText.of("ContactProbe.Driver.Solution", "Assign driver %1$s to actuator %2$s.",
+                                            driver.getName(), contactProbeActuator.getName()),
                                             Severity.Error,
                                     "https://github.com/openpnp/openpnp/wiki/Setup-and-Calibration%3A-Actuators#adding-actuators") {
 
@@ -860,8 +870,10 @@ public class ContactProbeNozzle extends ReferenceNozzle {
                             if (!((GcodeAsyncDriver) driver).isReportedLocationConfirmation()) { 
                                 solutions.add(new Solutions.Issue(
                                         this, 
-                                        "Z driver "+driver.getName()+" must use Location Confirmation for the probe actuator to work.", 
-                                        "Enable Location Confirmation.", 
+                                        IssueText.of("ContactProbe.Confirmation.Issue",
+                                                "Z driver %s must use Location Confirmation for the probe actuator to work.",
+                                                driver.getName()),
+                                        IssueText.of("ContactProbe.Confirmation.Solution", "Enable Location Confirmation."),
                                         Severity.Error,
                                         "https://github.com/openpnp/openpnp/wiki/GcodeAsyncDriver#advanced-settings") {
 
@@ -876,8 +888,11 @@ public class ContactProbeNozzle extends ReferenceNozzle {
                         else {
                             solutions.add(new Solutions.PlainIssue(
                                     this, 
-                                    "Z driver "+driver.getName()+" must support Location Confirmation for the Z probe actuator to work.", 
-                                    "Only the GcodeAsyncDriver currently supports it. Advanced milestone required.", 
+                                    IssueText.of("ContactProbe.Support.Issue",
+                                            "Z driver %s must support Location Confirmation for the Z probe actuator to work.",
+                                            driver.getName()),
+                                    IssueText.of("ContactProbe.Support.Solution",
+                                            "Only the GcodeAsyncDriver currently supports it. Advanced milestone required."),
                                     Severity.Error,
                                     "https://github.com/openpnp/openpnp/wiki/GcodeAsyncDriver#advanced-settings"));
                         }
@@ -938,9 +953,12 @@ public class ContactProbeNozzle extends ReferenceNozzle {
                             if (currentCommand == null || currentCommand.isEmpty()) {
                                 solutions.add(new Solutions.PlainIssue(
                                         this, 
-                                        "Missing ACTUATE_BOOLEAN_COMMAND for actuator "+contactProbeActuator.getName()+" on driver "+gcodeDriver.getName()
-                                        +" (no suggestion available for detected firmware).", 
-                                        "Please add the command manually.",
+                                        IssueText.of("ContactProbe.MissingCommand.Issue",
+                                                "Missing ACTUATE_BOOLEAN_COMMAND for actuator %1$s on driver %2$s (no suggestion "
+                                                + "available for detected firmware).",
+                                                contactProbeActuator.getName(), gcodeDriver.getName()),
+                                        IssueText.of("ContactProbe.MissingCommand.Solution",
+                                                "Please add the command manually."),
                                         Severity.Error,
                                         "https://github.com/openpnp/openpnp/wiki/Contact-Probing-Nozzle#setting-up-the-g-code"));
                             }
@@ -959,8 +977,10 @@ public class ContactProbeNozzle extends ReferenceNozzle {
             if (! (nozzle instanceof ContactProbeNozzle)) {
                 solutions.add(new Solutions.Issue(
                         nozzle, 
-                        "The nozzle can be replaced with a ContactProbeNozzle to support various probing features.", 
-                        "Replace with ContactProbeNozzle.", 
+                        IssueText.of("ContactProbe.Convert.Issue",
+                                "The nozzle can be replaced with a ContactProbeNozzle to support various probing "
+                                + "features."),
+                        IssueText.of("ContactProbe.Convert.Solution", "Replace with ContactProbeNozzle."),
                         Severity.Fundamental,
                         "https://github.com/openpnp/openpnp/wiki/Contact-Probing-Nozzle") {
 
@@ -984,8 +1004,10 @@ public class ContactProbeNozzle extends ReferenceNozzle {
             if (nozzle instanceof ContactProbeNozzle) {
                 solutions.add(new Solutions.Issue(
                         nozzle, 
-                        "Converting the ContactProbeNozzle back to a plain ReferenceNozzle may simplify the machine setup.", 
-                        "Replace with ReferenceNozzle.", 
+                        IssueText.of("ContactProbe.Revert.Issue",
+                                "Converting the ContactProbeNozzle back to a plain ReferenceNozzle may simplify the "
+                                + "machine setup."),
+                        IssueText.of("ContactProbe.Revert.Solution", "Replace with ReferenceNozzle."),
                         Severity.Information,
                         "https://github.com/openpnp/openpnp/wiki/Contact-Probing-Nozzle") {
 
@@ -997,9 +1019,11 @@ public class ContactProbeNozzle extends ReferenceNozzle {
 
                     @Override 
                     public String getExtendedDescription() {
-                        return "<html><span color=\"red\">CAUTION:</span> This is a troubleshooting option offered to remove the ContactProbeNozzle "
-                                + "if it causes problems, or if you don't want it after all. Going back to the plain ReferenceNozzle will lose you all the "
-                                + "configuration for contact and Z probing and calibration.</html>";
+                        return IssueText.ui("ContactProbe.Revert.Details",
+                                "<html><span color=\"red\">CAUTION:</span> This is a troubleshooting option offered to "
+                                + "remove the ContactProbeNozzle if it causes problems, or if you don't want it after "
+                                + "all. Going back to the plain ReferenceNozzle will lose you all the configuration for "
+                                + "contact and Z probing and calibration.</html>");
                     }
 
                     @Override

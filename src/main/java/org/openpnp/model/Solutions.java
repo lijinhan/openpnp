@@ -274,7 +274,8 @@ public class Solutions extends AbstractTableModel {
 
     public boolean confirm(String message, boolean warning) {
         int result = JOptionPane.showConfirmDialog(MainFrame.get(),
-                message, warning ? "Warning" : "Question", 
+                message, warning ? IssueText.ui("Dialog.Warning", "Warning")
+                        : IssueText.ui("Dialog.Question", "Question"),
                         JOptionPane.YES_NO_OPTION, 
                         warning ? JOptionPane.WARNING_MESSAGE : JOptionPane.QUESTION_MESSAGE);
         return (result == JOptionPane.YES_OPTION);
@@ -284,19 +285,28 @@ public class Solutions extends AbstractTableModel {
         final Subject subject;
         final String issue;
         final String solution;
+        private final String displayIssue;
+        private final String displaySolution;
         final Severity severity;
         final String uri;
         private State state;
         private Object choice;
 
         public Issue(Subject subject, String issue, String solution, Severity severity, String uri) {
+            this(subject, IssueText.literal(issue), IssueText.literal(solution), severity, uri);
+        }
+
+        public Issue(Subject subject, IssueText issue, IssueText solution, Severity severity, String uri) {
             super();
-            this.subject = subject; 
-            this.issue = issue;
-            this.solution = solution;
+            this.subject = subject;
+            // Original text is used for the existing solved/dismissed IDs, never UI translations.
+            this.issue = issue.original();
+            this.solution = solution.original();
+            this.displayIssue = issue.text();
+            this.displaySolution = solution.text();
             this.severity = severity;
             this.uri = uri;
-            if (solution.isEmpty()) {
+            if (this.solution.isEmpty()) {
                 state = State.Dismissed;
             }
             else {
@@ -307,10 +317,10 @@ public class Solutions extends AbstractTableModel {
             return subject;
         }
         public String getIssue() {
-            return issue;
+            return displayIssue;
         }
         public String getSolution() {
-            return solution;
+            return displaySolution;
         }
         public Severity getSeverity() {
             return severity;
@@ -510,6 +520,11 @@ public class Solutions extends AbstractTableModel {
 
     public static class PlainIssue extends Issue {
 
+        public PlainIssue(Subject subject, IssueText issue, IssueText solution, Severity severity,
+                String uri) {
+            super(subject, issue, solution, severity, uri);
+        }
+
         public PlainIssue(Subject subject, String issue, String solution, Severity severity,
                 String uri) {
             super(subject, issue, solution, severity, uri);
@@ -613,7 +628,7 @@ public class Solutions extends AbstractTableModel {
                         pendingIssues = null;
                         if (!ok) {
                             if (confirm(String.format(Translations.getString("Solutions.Issue.CompleteMilestone.Confirm"
-                                    ), targetMilestone, str.toString()),
+                                    ), targetMilestone.getName(), str.toString()),
                                     true)) {
                                 ok = true;
                             }
@@ -825,7 +840,7 @@ public class Solutions extends AbstractTableModel {
             Severity severity = (Severity) value; 
             setForeground(Color.black);
             setBackground(severity.color);
-            setText(severity.toString());
+            setText(IssueText.ui("Severity." + severity.name(), severity.toString()));
             setBorder(new LineBorder(getBackground()));
         }
     }
@@ -838,7 +853,7 @@ public class Solutions extends AbstractTableModel {
             State state = (State) value; 
             setForeground(Color.black);
             setBackground(state.color);
-            setText(state.toString());
+            setText(IssueText.ui("State." + state.name(), state.toString()));
             setBorder(new LineBorder(getBackground()));
         }
     }

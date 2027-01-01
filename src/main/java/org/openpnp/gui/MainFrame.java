@@ -21,6 +21,10 @@ package org.openpnp.gui;
 
 import java.awt.AWTEvent;
 import java.awt.BorderLayout;
+import org.openpnp.gui.twin.StudioBridge;
+import org.openpnp.gui.twin.StudioStyle;
+import org.openpnp.util.StartupTiming;
+
 import java.awt.Color;
 import java.awt.Component;
 import java.awt.Dimension;
@@ -291,7 +295,27 @@ public class MainFrame extends JFrame {
         return isShiftDown;
     }
 
+    private StudioBridge studio;
+
+    private void showStudio() {
+        if (studio == null) {
+            studio = new StudioBridge(this, configuration);
+        }
+        studio.show(this);
+    }
+
+    @Override
+    public void paint(java.awt.Graphics graphics) {
+        super.paint(graphics);
+        if (isShowing()) {
+            StartupTiming.firstPaint();
+        }
+    }
+
     public MainFrame(Configuration configuration) {
+        if (Boolean.getBoolean("openpnp.studio")) {
+            StudioStyle.install();
+        }
         mainFrame = this;
         this.configuration = configuration;
         LengthCellValue.setConfiguration(configuration);
@@ -349,6 +373,7 @@ public class MainFrame extends JFrame {
         issuesAndSolutionsPanel = new IssuesAndSolutionsPanel(configuration, this);
         visionSettingsPanel = new VisionSettingsPanel(this);
 
+        StartupTiming.mark("frame.panels");
         menuBar = new JMenuBar();
         setJMenuBar(menuBar);
 
@@ -553,6 +578,10 @@ public class MainFrame extends JFrame {
             mnHelp.add(new JMenuItem(checkForUpdatesAction));
         }
 
+        JMenuItem workspace = new JMenuItem("3D · LumenPnP 4.1");
+        workspace.addActionListener(event -> showStudio());
+        mnWindows.add(workspace);
+        StartupTiming.mark("frame.menus");
         contentPane = new JPanel();
         contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
         setContentPane(contentPane);
@@ -730,6 +759,7 @@ public class MainFrame extends JFrame {
                     }
                 });
 
+        StartupTiming.mark("frame.controls");
         tabs.addTab(Translations.getString("MainFrame.RightComponent.tabs.Job"), //$NON-NLS-1$
                 null, jobPanel, null);
         tabs.addTab(Translations.getString("MainFrame.RightComponent.tabs.Panels"), //$NON-NLS-1$
@@ -812,11 +842,13 @@ public class MainFrame extends JFrame {
 
         addComponentListener(mainFrameListener);
         
+        StartupTiming.mark("frame.layout");
         boolean configurationLoaded = false;
         while (!configurationLoaded) {
 	        try {
 	            configuration.load();
-	            scriptFileWatcher = new ScriptFileWatcher(configuration.getScripting());
+                StartupTiming.mark("frame.config");
+                scriptFileWatcher = new ScriptFileWatcher(configuration.getScripting());
 	            scriptFileWatcher.setMenu(mnScripts);
 	            
 	            if (Configuration.get().getMachine().getProperty("Welcome2_0_Dialog_Shown") == null) {
@@ -844,6 +876,10 @@ public class MainFrame extends JFrame {
 	        }
 	    }
         splitWindows();
+        if (Boolean.getBoolean("openpnp.studio")) {
+            showStudio();
+        }
+        StartupTiming.mark("frame.ready");
     }
 
     // 20161222 - ldpgh/lutz_dd

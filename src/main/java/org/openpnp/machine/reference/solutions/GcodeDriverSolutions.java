@@ -42,6 +42,7 @@ import org.openpnp.machine.reference.driver.NullDriver;
 import org.openpnp.machine.reference.driver.SerialPortCommunications.FlowControl;
 import org.openpnp.model.AxesLocation;
 import org.openpnp.model.Configuration;
+import org.openpnp.model.IssueText;
 import org.openpnp.model.LengthUnit;
 import org.openpnp.model.Solutions;
 import org.openpnp.model.Solutions.Milestone;
@@ -110,8 +111,9 @@ public class GcodeDriverSolutions implements Solutions.Subject {
             if (!(gcodeDriver instanceof GcodeAsyncDriver)) {
                 Solutions.Issue issue = new Solutions.Issue(
                         gcodeDriver, 
-                        "Use the GcodeAsyncDriver for advanced features. Accept or Dismiss to continue.", 
-                        "Convert to GcodeAsyncDriver.", 
+                        IssueText.of("Driver.Async.issue",
+                                "Use the GcodeAsyncDriver for advanced features. Accept or Dismiss to continue."),
+                        IssueText.of("Driver.Async.solution", "Convert to GcodeAsyncDriver."),
                         Severity.Fundamental,
                         "https://github.com/openpnp/openpnp/wiki/GcodeAsyncDriver") {
 
@@ -138,8 +140,9 @@ public class GcodeDriverSolutions implements Solutions.Subject {
             if (gcodeDriver instanceof GcodeAsyncDriver) {
                 Solutions.Issue issue = new Solutions.Issue(
                         gcodeDriver, 
-                        "Use the GcodeDriver for simpler setup. Accept or Dismiss to continue.", 
-                        "Convert to GcodeDriver.", 
+                        IssueText.of("Driver.Sync.issue",
+                                "Use the GcodeDriver for simpler setup. Accept or Dismiss to continue."),
+                        IssueText.of("Driver.Sync.solution", "Convert to GcodeDriver."),
                         Severity.Information,
                         "https://github.com/openpnp/openpnp/wiki/GcodeAsyncDriver") {
 
@@ -151,9 +154,10 @@ public class GcodeDriverSolutions implements Solutions.Subject {
 
                     @Override 
                     public String getExtendedDescription() {
-                        return "<html><span color=\"red\">CAUTION:</span>  This is a troubleshooting option offered to remove the GcodeAsyncDriver "
-                                + "if it causes problems, or if you don't want it after all. Going back to the plain GcodeDriver will lose you all the "
-                                + "advanced configuration.</html>";
+                        return IssueText.ui("Driver.Sync.warning",
+                                "<html><span color=\"red\">CAUTION:</span>  This is a troubleshooting option offered to remove "
+                                        + "the GcodeAsyncDriver if it causes problems, or if you don't want it after all. Going back to"
+                                        + " the plain GcodeDriver will lose you all the advanced configuration.</html>");
                     }
 
                     @Override
@@ -176,8 +180,9 @@ public class GcodeDriverSolutions implements Solutions.Subject {
                     && gcodeDriver.getIpAddress().contentEquals("GcodeServer")) {
                 solutions.add(new Solutions.PlainIssue(
                         gcodeDriver, 
-                        "Connect the driver to your controller.", 
-                        "Choose the right communications type and port/address settings.", 
+                        IssueText.of("Driver.Connect.issue", "Connect the driver to your controller."),
+                        IssueText.of("Driver.Connect.solution",
+                                "Choose the right communications type and port/address settings."),
                         Severity.Fundamental,
                         "https://github.com/openpnp/openpnp/wiki/GcodeDriver#connection"));
             }
@@ -199,11 +204,16 @@ public class GcodeDriverSolutions implements Solutions.Subject {
             if (gcodeDriver.getDetectedFirmware() == null) {
                 solutions.add(new Solutions.Issue(
                         gcodeDriver, 
-                        "Firmware was not detected ("+
-                                (machine.isEnabled() ? 
-                                        (gcodeDriver.isSpeakingGcode() ? "failure, check log" : "controller may not speak Gcode") 
-                                        : "machine is disabled")+"). Only if the firmware is know, can Issues & Solutions generate suggested G-code for your machine configuration.", 
-                                "Retry the detection by connecting to the controller or assume a generic controller.", 
+                        IssueText.of("Driver.Detect.issue",
+                                "Firmware was not detected (%s). Only if the firmware is know, can Issues & Solutions "
+                                        + "generate suggested G-code for your machine configuration.",
+                                machine.isEnabled()
+                                ? gcodeDriver.isSpeakingGcode()
+                                          ? IssueText.of("Driver.Detect.failure", "failure, check log")
+                                          : IssueText.of("Driver.Detect.protocol", "controller may not speak Gcode")
+                                : IssueText.of("Driver.Detect.disabled", "machine is disabled")),
+                        IssueText.of("Driver.Detect.solution",
+                                "Retry the detection by connecting to the controller or assume a generic controller."),
                                 Severity.Fundamental,
                         "https://www.reprap.org/wiki/G-code#M115:_Get_Firmware_Version_and_Capabilities") {
 
@@ -211,20 +221,19 @@ public class GcodeDriverSolutions implements Solutions.Subject {
                     public Solutions.Issue.Choice[] getChoices() {
                         return new Solutions.Issue.Choice[] {
                                 new Solutions.Issue.Choice(true, 
-                                        "<html><h3>Detect the firmware automatically</h3>"
-                                                + "<p>The M115 command must be supported by the firmware. Make sure the controller "
-                                                + "is connected to the computer and accept the solution to perform the detection.</p><br/>"
-                                                + "<p>This might take a while!</p><br/>"
-                                                + "<p>If the firmware is known by OpenPnP, it will be able to automatically generate G-code "
-                                                + "configuration for you."
-                                                + "</html>",
+                                        IssueText.ui("Driver.Detect.automatic",
+                                                "<html><h3>Detect the firmware automatically</h3><p>The M115 command must be supported by the"
+                                                        + " firmware. Make sure the controller is connected to the computer and accept the solution to "
+                                                        + "perform the detection.</p><br/><p>This might take a while!</p><br/><p>If the firmware is "
+                                                        + "known by OpenPnP, it will be able to automatically generate G-code configuration for "
+                                                        + "you.</html>"),
                                                 Icons.powerOn),
                                 new Solutions.Issue.Choice(false, 
-                                        "<html><h3>Assume a generic G-code controller</h3>"
-                                                + "<p>When the M115 command is not supported by your controller you can let "
-                                                + "OpenPnP propose a generic G-code configuration.</p><br/>"
-                                                + "<p>You will likely need to hand-tune the G-code configuration to work with your controller.</p>"
-                                                + "</html>",
+                                        IssueText.ui("Driver.Detect.generic",
+                                                "<html><h3>Assume a generic G-code controller</h3><p>When the M115 command is not supported "
+                                                        + "by your controller you can let OpenPnP propose a generic G-code "
+                                                        + "configuration.</p><br/><p>You will likely need to hand-tune the G-code configuration to work"
+                                                        + " with your controller.</p></html>"),
                                                 Icons.powerOff),
                         };
                     }
@@ -275,8 +284,10 @@ public class GcodeDriverSolutions implements Solutions.Subject {
                     else {
                         solutions.add(new Solutions.PlainIssue(
                                 gcodeDriver, 
-                                "There is a better Smoothieware firmware available. "+gcodeDriver.getDetectedFirmware(), 
-                                "Please upgrade to the special PnP version. See info link.", 
+                                IssueText.of("Driver.Smoothie.issue",
+                                        "There is a better Smoothieware firmware available. %s", gcodeDriver.getDetectedFirmware()),
+                                IssueText.of("Driver.Smoothie.solution",
+                                        "Please upgrade to the special PnP version. See info link."),
                                 Severity.Error, 
                                 "https://github.com/openpnp/openpnp/wiki/Motion-Controller-Firmwares#smoothieware"));
                     }
@@ -284,8 +295,12 @@ public class GcodeDriverSolutions implements Solutions.Subject {
                             && firmwarePrimaryAxesCount != firmwareAxesCount) {
                         solutions.add(new Solutions.PlainIssue(
                                 gcodeDriver, 
-                                "Smoothieware firmware should be built with the PAXIS="+firmwareAxesCount+" option.", 
-                                "Download up-to-date firmware optimized for OpenPnP, or if you build the firmware yourself, please use the `make AXIS="+firmwareAxesCount+" PAXIS="+firmwareAxesCount+"` command. See info link.", 
+                                IssueText.of("Driver.SmoothieAxes.issue",
+                                        "Smoothieware firmware should be built with the PAXIS=%s option.", firmwareAxesCount),
+                                IssueText.of("Driver.SmoothieAxes.solution",
+                                        "Download up-to-date firmware optimized for OpenPnP, or if you build the firmware yourself, "
+                                                + "please use the `make AXIS=%s PAXIS=%s` command. See info link.",
+                                        firmwareAxesCount, firmwareAxesCount),
                                 Severity.Warning, 
                                 "https://github.com/openpnp/openpnp/wiki/Motion-Controller-Firmwares#smoothieware"));
                     }
@@ -309,8 +324,12 @@ public class GcodeDriverSolutions implements Solutions.Subject {
                             || major < 3 || (major == 3 && minor < 3)) {
                         solutions.add(new Solutions.PlainIssue(
                                 gcodeDriver,
-                                "RepRapFirmware was improved for OpenPnP, please use version 3.3beta or newer. Current version is "+firmwareVersion,
-                                "Get the new version through the linked web page.",
+                                IssueText.of("Driver.RepRapVersion.issue",
+                                        "RepRapFirmware was improved for OpenPnP, please use version 3.3beta or newer. Current "
+                                                + "version is %s",
+                                        firmwareVersion),
+                                IssueText.of("Driver.RepRapVersion.solution",
+                                        "Get the new version through the linked web page."),
                                 Severity.Error,
                                 "https://github.com/openpnp/openpnp/wiki/Motion-Controller-Firmwares#duet"));
                     }
@@ -327,8 +346,10 @@ public class GcodeDriverSolutions implements Solutions.Subject {
                         if (gcodeDriver.getConfiguredAxes().contains("(r)")) {
                             solutions.add(new Solutions.PlainIssue(
                                     gcodeDriver,
-                                    "Axes should be configured as linear in feedrate calculations on the RepRapFirmware controller. See the linked web page.",
-                                    "Use the M584 S0 option in your config.g file.",
+                                    IssueText.of("Driver.RepRapAxes.issue",
+                                            "Axes should be configured as linear in feedrate calculations on the RepRapFirmware "
+                                                    + "controller. See the linked web page."),
+                                    IssueText.of("Driver.RepRapAxes.solution", "Use the M584 S0 option in your config.g file."),
                                     Severity.Error,
                                     "https://duet3d.dozuki.com/Wiki/Gcode#Section_M584_Set_drive_mapping"));
                         }
@@ -346,8 +367,11 @@ public class GcodeDriverSolutions implements Solutions.Subject {
                     else {
                         solutions.add(new Solutions.PlainIssue(
                                 gcodeDriver, 
-                                "Marlin firmware is not reporting support for rotation axes (A B C). "+gcodeDriver.getDetectedFirmware(), 
-                                "Please upgrade the firmware and/or axis configuration. See the info link.", 
+                                IssueText.of("Driver.MarlinAxes.issue",
+                                        "Marlin firmware is not reporting support for rotation axes (A B C). %s",
+                                        gcodeDriver.getDetectedFirmware()),
+                                IssueText.of("Driver.MarlinAxes.solution",
+                                        "Please upgrade the firmware and/or axis configuration. See the info link."),
                                 Severity.Error, 
                                 "https://github.com/openpnp/openpnp/wiki/Motion-Controller-Firmwares#marlin-20"));
                     }
@@ -365,8 +389,9 @@ public class GcodeDriverSolutions implements Solutions.Subject {
                 else { 
                     solutions.add(new Solutions.PlainIssue(
                             gcodeDriver, 
-                            "Unknown firmware. "+gcodeDriver.getDetectedFirmware(), 
-                            "Check out firmwares known to be well supported. See info link.", 
+                            IssueText.of("Driver.Unknown.issue", "Unknown firmware. %s", gcodeDriver.getDetectedFirmware()),
+                            IssueText.of("Driver.Unknown.solution",
+                                    "Check out firmwares known to be well supported. See info link."),
                             Severity.Warning, 
                             "https://github.com/openpnp/openpnp/wiki/Motion-Controller-Firmwares"));
                 }
@@ -378,10 +403,13 @@ public class GcodeDriverSolutions implements Solutions.Subject {
                     if (oldFlowControl != newFlowControl) {
                         solutions.add(new Solutions.Issue(
                                 gcodeDriver, 
-                                "Change of serial port Flow Control recommended.",
-                                "Set Flow Control to "+newFlowControl.name()+" on serial port."
-                                +(newFlowControl == FlowControl.Off ? " The detected "+firmware+" controller is known to not "
-                                + "(reliably) support serial flow-control." : ""),
+                                IssueText.of("Driver.Flow.issue", "Change of serial port Flow Control recommended."),
+                                IssueText.of("Driver.Flow.solution",
+                                        "Set Flow Control to %s on serial port.%s",
+                                        newFlowControl.name(), newFlowControl == FlowControl.Off
+                                        ? IssueText.of("Driver.Flow.unsupported",
+                                                  " The detected %s controller is known to not (reliably) support serial flow-control.", firmware)
+                                        : ""),
                                 newFlowControl == FlowControl.Off ? Severity.Warning : Severity.Suggestion,
                                 "https://en.wikipedia.org/wiki/Flow_control_(data)#Hardware_flow_control") {
 
@@ -398,8 +426,9 @@ public class GcodeDriverSolutions implements Solutions.Subject {
             if (gcodeDriver.isConnectionKeepAlive()) {
                 solutions.add(new Solutions.Issue(
                         gcodeDriver, 
-                        "Use Keep-Alive only when necessary. It may cause hard to diagnose problems.", 
-                        "Disable Connection Keep-Alive.", 
+                        IssueText.of("Driver.KeepAlive.issue",
+                                "Use Keep-Alive only when necessary. It may cause hard to diagnose problems."),
+                        IssueText.of("Driver.KeepAlive.solution", "Disable Connection Keep-Alive."),
                         Severity.Warning,
                         null) {
 
@@ -419,14 +448,22 @@ public class GcodeDriverSolutions implements Solutions.Subject {
                     if (locationConfirmationRecommended != locationConfirmation) {
                         solutions.add(new Solutions.Issue(
                                 gcodeDriver, 
-                                (locationConfirmationRecommended
-                                        ? (confirmationFlowControl
-                                                ? "Location Confirmation recommended for extra features in homing, contact probing, etc."
-                                                        : "Location Confirmation required when Confirmation Flow Control is off. "
-                                                                + "Supports extra features in homing, contact probing, etc.")
-                                                : ( !hasAxes ? "Location Confirmation usually not available when no axes present."
-                                                             : "Marlin sends location-like responses to other commands so Location Confirmation is not reliable")),
-                                (locationConfirmationRecommended ? "Enable Location Confirmation" : "Disable Location Confirmation"),
+                                locationConfirmationRecommended
+                                        ? confirmationFlowControl
+                                                  ? IssueText.of("Driver.Location.recommended",
+                                                            "Location Confirmation recommended for extra features in homing, contact probing, etc.")
+                                                  : IssueText.of("Driver.Location.required",
+                                                            "Location Confirmation required when Confirmation Flow Control is off. Supports extra "
+                                                                    + "features in homing, contact probing, etc.")
+                                        : !hasAxes
+                                                  ? IssueText.of("Driver.Location.noAxes",
+                                                            "Location Confirmation usually not available when no axes present.")
+                                                  : IssueText.of("Driver.Location.marlin",
+                                                            "Marlin sends location-like responses to other commands so Location Confirmation is not "
+                                                                    + "reliable"),
+                                locationConfirmationRecommended
+                                        ? IssueText.of("Driver.Location.enable", "Enable Location Confirmation")
+                                        : IssueText.of("Driver.Location.disable", "Disable Location Confirmation"),
                                 (confirmationFlowControl ? Severity.Suggestion : Severity.Error),
                                 "https://github.com/openpnp/openpnp/wiki/GcodeAsyncDriver#advanced-settings") {
 
@@ -446,13 +483,16 @@ public class GcodeDriverSolutions implements Solutions.Subject {
                     if (confirmationFlowControlRecommended != confirmationFlowControl) {
                         solutions.add(new Solutions.Issue(
                                 gcodeDriver,
-                                (confirmationFlowControl ?
-                                        "Disable Confirmation Flow Control for full asynchronous operation."
-                                        : "Enable Confirmation Flow Control" + (hasAxes ? "" : ", controller has no axes") 
-                                        + (serialFlowControlOff ? ", serial flow control is not available" : "") + "."),
-                                (confirmationFlowControl ?
-                                        "Disable Confirmation Flow Control."
-                                        :"Enable Confirmation Flow Control."),
+                                confirmationFlowControl
+                                        ? IssueText.of("Driver.Confirm.async",
+                                                  "Disable Confirmation Flow Control for full asynchronous operation.")
+                                        : IssueText.of("Driver.Confirm.recommended",
+                                                  "Enable Confirmation Flow Control%s%s.",
+                                                  hasAxes ? "" : IssueText.of("Driver.Confirm.noAxes", ", controller has no axes"),
+                                                  serialFlowControlOff ? IssueText.of("Driver.Confirm.noSerial", ", serial flow control is not available") : ""),
+                                confirmationFlowControl
+                                        ? IssueText.of("Driver.Confirm.disable", "Disable Confirmation Flow Control.")
+                                        : IssueText.of("Driver.Confirm.enable", "Enable Confirmation Flow Control."),
                                 confirmationFlowControl ? Severity.Suggestion : Severity.Error,
                                 "https://github.com/openpnp/openpnp/wiki/GcodeAsyncDriver#advanced-settings") {
 
@@ -470,8 +510,10 @@ public class GcodeDriverSolutions implements Solutions.Subject {
                     if (gcodeDriver.isSupportingPreMove()) {
                         solutions.add(new Solutions.Issue(
                                 gcodeDriver, 
-                                "Disallow Pre-Move Commands for automatic G-code setup and other advanced features. Accept or Dismiss to continue.", 
-                                "Disable Allow Letter Pre-Move Commands.", 
+                                IssueText.of("Driver.PreMove.issue",
+                                        "Disallow Pre-Move Commands for automatic G-code setup and other advanced features. Accept or"
+                                                + " Dismiss to continue."),
+                                IssueText.of("Driver.PreMove.solution", "Disable Allow Letter Pre-Move Commands."),
                                 Severity.Fundamental,
                                 "https://github.com/openpnp/openpnp/wiki/Advanced-Motion-Control#migration-from-a-previous-version") {
 
@@ -485,8 +527,10 @@ public class GcodeDriverSolutions implements Solutions.Subject {
                     else if (!gcodeDriver.isUsingLetterVariables()) {
                         solutions.add(new Solutions.Issue(
                                 gcodeDriver, 
-                                "Use Axis Letter Variables for simpler use, automatic G-code setup, and other advanced features.", 
-                                "Enable Letter Variables.", 
+                                IssueText.of("Driver.LetterVariables.issue",
+                                        "Use Axis Letter Variables for simpler use, automatic G-code setup, and other advanced "
+                                                + "features."),
+                                IssueText.of("Driver.LetterVariables.solution", "Enable Letter Variables."),
                                 Severity.Fundamental,
                                 "https://github.com/openpnp/openpnp/wiki/Advanced-Motion-Control#migration-from-a-previous-version") {
 
@@ -506,9 +550,12 @@ public class GcodeDriverSolutions implements Solutions.Subject {
                                 || ((firmware == FirmwareType.TinyG) && newMotionControlType != oldMotionControlType)) {
                             solutions.add(new Solutions.Issue(
                                     gcodeDriver, 
-                                    ((firmware == FirmwareType.TinyG) ? "Choose "+newMotionControlType.name()+" for proper TinyG operation." :
-                                            "Choose an advanced Motion Control Type for your controller type."), 
-                                    "Set to "+newMotionControlType.name()+".", 
+                                    firmware == FirmwareType.TinyG
+                                            ? IssueText.of("Driver.Advanced.tinyG",
+                                                      "Choose %s for proper TinyG operation.", newMotionControlType.name())
+                                            : IssueText.of("Driver.Advanced.issue",
+                                                      "Choose an advanced Motion Control Type for your controller type."),
+                                    IssueText.of("Driver.Advanced.solution", "Set to %s.", newMotionControlType.name()),
                                     ((firmware == FirmwareType.TinyG) ? Severity.Error : Severity.Suggestion),
                                     "https://github.com/openpnp/openpnp/wiki/GcodeAsyncDriver#gcodedriver-new-settings") {
 
@@ -523,8 +570,9 @@ public class GcodeDriverSolutions implements Solutions.Subject {
                         else if (gcodeDriver.getMaxFeedRate() > 0) {
                             solutions.add(new Solutions.Issue(
                                     gcodeDriver, 
-                                    "Axis velocity limited by driver Maximum Feed Rate. ", 
-                                    "Remove driver Maximum Feed Rate.", 
+                                    IssueText.of("Driver.MaximumFeed.issue",
+                                            "Axis velocity limited by driver Maximum Feed Rate. "),
+                                    IssueText.of("Driver.MaximumFeed.solution", "Remove driver Maximum Feed Rate."),
                                     Severity.Suggestion,
                                     "https://github.com/openpnp/openpnp/wiki/GcodeAsyncDriver#gcodedriver-new-settings") {
                                 final int oldMaxFeedRate = gcodeDriver.getMaxFeedRate();
@@ -544,8 +592,9 @@ public class GcodeDriverSolutions implements Solutions.Subject {
                         if (oldMotionControlType != newMotionControlType) {
                             solutions.add(new Solutions.Issue(
                                     gcodeDriver, 
-                                    "Choose the simplest Motion Control Type for the first basic setup.", 
-                                    "Set to "+newMotionControlType.name()+".", 
+                                    IssueText.of("Driver.Basic.issue",
+                                            "Choose the simplest Motion Control Type for the first basic setup."),
+                                    IssueText.of("Driver.Basic.solution", "Set to %s.", newMotionControlType.name()),
                                     Severity.Information,
                                     "https://github.com/openpnp/openpnp/wiki/GcodeAsyncDriver#gcodedriver-new-settings") {
 
@@ -557,9 +606,10 @@ public class GcodeDriverSolutions implements Solutions.Subject {
 
                                 @Override 
                                 public String getExtendedDescription() {
-                                    return "<html><span color=\"red\">CAUTION:</span> This is a troubleshooting option, you should only choose "
-                                            + newMotionControlType.name()+" if the current "+oldMotionControlType.name()+" causes problems and you "
-                                            + "want to try a simpler setting.</html>";
+                                    return IssueText.ui("Driver.Basic.warning",
+                                            "<html><span color=\"red\">CAUTION:</span> This is a troubleshooting option, you should only "
+                                                    + "choose %s if the current %s causes problems and you want to try a simpler setting.</html>",
+                                            newMotionControlType.name(), oldMotionControlType.name());
                                 }
 
                                 @Override
@@ -578,8 +628,8 @@ public class GcodeDriverSolutions implements Solutions.Subject {
                         if (!gcodeDriver.isCompressGcode()) {
                             solutions.add(new Solutions.Issue(
                                     gcodeDriver, 
-                                    "Compress Gcode for superior communications speed.", 
-                                    "Enable Compress Gcode.", 
+                                    IssueText.of("Driver.Compress.issue", "Compress Gcode for superior communications speed."),
+                                    IssueText.of("Driver.Compress.solution", "Enable Compress Gcode."),
                                     Severity.Suggestion,
                                     "https://github.com/openpnp/openpnp/wiki/GcodeAsyncDriver#gcodedriver-new-settings") {
 
@@ -593,8 +643,9 @@ public class GcodeDriverSolutions implements Solutions.Subject {
                         if (!gcodeDriver.isRemoveComments()) {
                             solutions.add(new Solutions.Issue(
                                     gcodeDriver, 
-                                    "Remove Gcode comments for superior communications speed.", 
-                                    "Enable Remove Comments.", 
+                                    IssueText.of("Driver.RemoveComments.issue",
+                                            "Remove Gcode comments for superior communications speed."),
+                                    IssueText.of("Driver.RemoveComments.solution", "Enable Remove Comments."),
                                     Severity.Suggestion,
                                     "https://github.com/openpnp/openpnp/wiki/GcodeAsyncDriver#gcodedriver-new-settings") {
 
@@ -611,8 +662,9 @@ public class GcodeDriverSolutions implements Solutions.Subject {
                         if (gcodeDriver.isCompressGcode()) {
                             solutions.add(new Solutions.Issue(
                                     gcodeDriver, 
-                                    "Disable G-code compression for trouble-free operation with incompatible controllers.", 
-                                    "Disable Compress G-code.", 
+                                    IssueText.of("Driver.NoCompression.issue",
+                                            "Disable G-code compression for trouble-free operation with incompatible controllers."),
+                                    IssueText.of("Driver.NoCompression.solution", "Disable Compress G-code."),
                                     Severity.Information,
                                     "https://github.com/openpnp/openpnp/wiki/GcodeAsyncDriver#gcodedriver-new-settings") {
 
@@ -624,8 +676,9 @@ public class GcodeDriverSolutions implements Solutions.Subject {
 
                                 @Override 
                                 public String getExtendedDescription() {
-                                    return "<html><span color=\"red\">CAUTION:</span> This is a troubleshooting option, you should "
-                                            + "only disable G-code compression if it causes problems.</html>";
+                                    return IssueText.ui("Driver.NoCompression.warning",
+                                            "<html><span color=\"red\">CAUTION:</span> This is a troubleshooting option, you should only "
+                                                    + "disable G-code compression if it causes problems.</html>");
                                 }
 
                                 @Override
@@ -638,8 +691,8 @@ public class GcodeDriverSolutions implements Solutions.Subject {
                         if (gcodeDriver.isRemoveComments()) {
                             solutions.add(new Solutions.Issue(
                                     gcodeDriver, 
-                                    "Keep G-code comments for better debugging.", 
-                                    "Disable Remove Comments.", 
+                                    IssueText.of("Driver.KeepComments.issue", "Keep G-code comments for better debugging."),
+                                    IssueText.of("Driver.KeepComments.solution", "Disable Remove Comments."),
                                     Severity.Information,
                                     "https://github.com/openpnp/openpnp/wiki/GcodeAsyncDriver#gcodedriver-new-settings") {
 
@@ -651,8 +704,9 @@ public class GcodeDriverSolutions implements Solutions.Subject {
 
                                 @Override 
                                 public String getExtendedDescription() {
-                                    return "<html><span color=\"red\">CAUTION:</span> This is a troubleshooting option, you should "
-                                            + "only keep G-code comments if removing them causes problems.</html>";
+                                    return IssueText.ui("Driver.KeepComments.warning",
+                                            "<html><span color=\"red\">CAUTION:</span> This is a troubleshooting option, you should only "
+                                                    + "keep G-code comments if removing them causes problems.</html>");
                                 }
 
                                 @Override
@@ -682,8 +736,11 @@ public class GcodeDriverSolutions implements Solutions.Subject {
                                 final boolean oldInvertLinearRotational = ((ReferenceControllerAxis) axis).isInvertLinearRotational();
                                 solutions.add(new Solutions.Issue(
                                         axis, 
-                                        "Axis should be treated as a linear for detected firmware (all-primary axes mode).", 
-                                        (oldInvertLinearRotational ? "Disable" : "Enable")+" Switch Linear ↔ Rotational.", 
+                                        IssueText.of("Driver.Linear.issue",
+                                                "Axis should be treated as a linear for detected firmware (all-primary axes mode)."),
+                                        oldInvertLinearRotational
+                                                ? IssueText.of("Driver.AxisType.disable", "Disable Switch Linear ↔ Rotational.")
+                                                : IssueText.of("Driver.AxisType.enable", "Enable Switch Linear ↔ Rotational."),
                                         Severity.Error,
                                         "https://github.com/openpnp/openpnp/wiki/Machine-Axes#controller-settings") {
 
@@ -702,8 +759,14 @@ public class GcodeDriverSolutions implements Solutions.Subject {
                                 final boolean oldInvertLinearRotational = ((ReferenceControllerAxis) axis).isInvertLinearRotational();
                                 solutions.add(new Solutions.Issue(
                                         axis, 
-                                        "Axis should be treated as "+(rotational ? "rotational" : "linear")+" according to its letter.", 
-                                        (oldInvertLinearRotational ? "Disable" : "Enable")+" Switch Linear ↔ Rotational.", 
+                                        rotational
+                                                ? IssueText.of("Driver.AxisType.rotation",
+                                                          "Axis should be treated as rotational according to its letter.")
+                                                : IssueText.of("Driver.AxisType.linear",
+                                                          "Axis should be treated as linear according to its letter."),
+                                        oldInvertLinearRotational
+                                                ? IssueText.of("Driver.AxisType.disable", "Disable Switch Linear ↔ Rotational.")
+                                                : IssueText.of("Driver.AxisType.enable", "Enable Switch Linear ↔ Rotational."),
                                         Severity.Warning,
                                         "https://github.com/openpnp/openpnp/wiki/Machine-Axes#controller-settings-rotational-axis") {
 
@@ -736,20 +799,23 @@ public class GcodeDriverSolutions implements Solutions.Subject {
                         continue;
                     }
 
-                    String headMountable;
+                    IssueText headMountable;
                     if (command.headMountableId == null) {
-                        headMountable = "the default head mountable";
+                        headMountable = IssueText.of("Driver.Mount.default", "the default head mountable");
                     } else if (command.headMountableId.equals("*")) {
-                        headMountable = "the catch all head mountable";
+                        headMountable = IssueText.of("Driver.Mount.all", "the catch all head mountable");
                     } else {
-                        headMountable = "head mountable id " + command.headMountableId;
+                        headMountable = IssueText.of("Driver.Mount.id", "head mountable id %s", command.headMountableId);
                     }
                     solutions.add(new Solutions.Issue(
                             gcodeDriver,
-                            "Both ACTUATOR_READ_COMMAND and ACTUATOR_READ_WITH_DOUBLE_COMMAND are set for " +
-                                    headMountable +
-                                    " but the latter is deprecated",
-                                    "Accept to replace ACTUATOR_READ_COMMAND with ACTUATOR_READ_WITH_DOUBLE_COMMAND. Dismiss to remove read with double.",
+                            IssueText.of("Driver.DeprecatedRead.issue",
+                                    "Both ACTUATOR_READ_COMMAND and ACTUATOR_READ_WITH_DOUBLE_COMMAND are set for %s but the "
+                                            + "latter is deprecated",
+                                    headMountable),
+                            IssueText.of("Driver.DeprecatedRead.solution",
+                                    "Accept to replace ACTUATOR_READ_COMMAND with ACTUATOR_READ_WITH_DOUBLE_COMMAND. Dismiss to "
+                                            + "remove read with double."),
                                     Severity.Suggestion,
                                     "https://github.com/openpnp/openpnp/wiki/GcodeDriver%3A-Command-Reference#actuator_read_command"
                             ) {
@@ -801,27 +867,27 @@ public class GcodeDriverSolutions implements Solutions.Subject {
                     else {
                         if (gcodeDriver.getUnits() == LengthUnit.Millimeters) {
                             if (command.contains("G20 ")) {
-                                rationale += "Replace G20 (inches) with G21 (millimeters). ";
+                                rationale += IssueText.ui("Driver.Units.toMillimeters", "Replace G20 (inches) with G21 (millimeters). ");
                                 commandBuilt = command
                                         .replace("G20 ", "G21 ")
                                         .replace("inches", "millimeters");
                             }
                             else if (! command.contains("G21 "))
                             {
-                                rationale += "Explicitly set millimeters mode. ";
+                                rationale += IssueText.ui("Driver.Units.millimeters", "Explicitly set millimeters mode. ");
                                 commandBuilt = "G21 ; Set millimeters mode \n" + command;
                             }
                         }
                         else if (gcodeDriver.getUnits() == LengthUnit.Inches) {
                             if (command.contains("G21 ")) {
-                                rationale += "Replace G21 (millimeters) with G20 (inches). ";
+                                rationale += IssueText.ui("Driver.Units.toInches", "Replace G21 (millimeters) with G20 (inches). ");
                                 commandBuilt = command
                                         .replace("G21 ", "G20 ")
                                         .replace("millimeters", "inches");
                             }
                             else if (! command.contains("G20 "))
                             {
-                                rationale += "Explicitly set inches mode. ";
+                                rationale += IssueText.ui("Driver.Units.inches", "Explicitly set inches mode. ");
                                 commandBuilt = "G20 ; Set inches mode \n" + command;
                             }
                         }
@@ -1029,9 +1095,15 @@ public class GcodeDriverSolutions implements Solutions.Subject {
                                     && !gcodeDriver.getReportedAxes().matches(commandBuilt)) {
                                 solutions.add(new Solutions.PlainIssue(
                                         gcodeDriver, 
-                                        "The driver does not report axes in the expected "+pattern+" pattern: "+gcodeDriver.getReportedAxes(), 
-                                        (dialect.isSmoothie() ? "Check axis letters and make sure use a proper 6-axis configuration without extruders."
-                                                : "Check axis letters and make sure the controller is capable to use extra axes (i.e. not extruders)."), 
+                                        IssueText.of("Driver.ReportAxes.issue",
+                                                "The driver does not report axes in the expected %s pattern: %s",
+                                                pattern, gcodeDriver.getReportedAxes()),
+                                        dialect.isSmoothie()
+                                                ? IssueText.of("Driver.ReportAxes.smoothie",
+                                                          "Check axis letters and make sure use a proper 6-axis configuration without extruders.")
+                                                : IssueText.of("Driver.ReportAxes.solution",
+                                                          "Check axis letters and make sure the controller is capable to use extra axes (i.e. not "
+                                                                  + "extruders)."),
                                         Severity.Error,
                                         (dialect.isSmoothie() ? "https://github.com/openpnp/openpnp/wiki/Motion-Controller-Firmwares#axes-vs-extruder-configuration"
                                                 : "https://github.com/openpnp/openpnp/wiki/Motion-Controller-Firmwares")));
@@ -1090,18 +1162,25 @@ public class GcodeDriverSolutions implements Solutions.Subject {
             boolean disallowHeadMountables, String rationale) {
         String currentCommand = gcodeDriver.getCommand(headMountable, commandType);
         if (suggestedCommand != null && !suggestedCommand.equals(currentCommand)) {
-            String solution = "";
+            IssueText issue;
+            IssueText solution;
+            IssueText notice = gcodeDriver.isSpeakingGcode()
+                    ? IssueText.literal("")
+                    : IssueText.of("Driver.Command.verify", " Accept if this is a true Gcode controller.");
             if (suggestedCommand.isEmpty()) {
-                solution = "Delete it.";
+                issue = IssueText.of("Driver.Command.obsolete", "%s obsolete.%s", commandType.name(), notice);
+                solution = IssueText.of("Driver.Command.delete", "Delete it.");
             } else if (commandModified) {
-                solution = "Modify it.";
+                issue = IssueText.of("Driver.Command.modifyIssue",
+                    "%s modification suggested.%s", commandType.name(), notice);
+                solution = IssueText.of("Driver.Command.modify", "Modify it.");
             } else {
-                solution = "Change it.";
+                issue = IssueText.of("Driver.Command.suggest", "%s suggested.%s", commandType.name(), notice);
+                solution = IssueText.of("Driver.Command.change", "Change it.");
             }
             solutions.add(new Solutions.Issue(
                     (headMountable != null ? headMountable : gcodeDriver),
-                    commandType.name()+(suggestedCommand.isEmpty() ? " obsolete." : (commandModified ? " modification suggested." : " suggested."))
-                    + (gcodeDriver.isSpeakingGcode() ? "" : " Accept if this is a true Gcode controller."),
+                    issue,
                     solution,
                     suggestedCommand.isEmpty() ? Severity.Warning
                             : (gcodeDriver.isSpeakingGcode() ? Severity.Suggestion : Severity.Fundamental),
@@ -1119,13 +1198,14 @@ public class GcodeDriverSolutions implements Solutions.Subject {
                         r += "<p><strong>"+rationale+"</strong></p>\n";
                     }
                     if (suggestedCommand.isEmpty()) {
-                        r += "<p>Delete it.</p>\n";
+                        r += IssueText.ui("Driver.Command.deleteDetails", "<p>Delete it.</p>\n");
                     } else {
-                        r += "<p>Suggested gcode is:</p><pre>"+suggestedCommand+"</pre>\n";
+                        r += IssueText.ui("Driver.Command.suggestionDetails",
+                                "<p>Suggested gcode is:</p><pre>%s</pre>\n", suggestedCommand);
                     }
                     String prev = gcodeDriver.getCommand(headMountable, commandType);
                     if(prev != null && !prev.isEmpty()) {
-                        r += "<p>Current gcode is:</p><pre>"+prev+"</pre>\n";
+                        r += IssueText.ui("Driver.Command.currentDetails", "<p>Current gcode is:</p><pre>%s</pre>\n", prev);
                     }
                     r += "</html>";
                     return r;
@@ -1139,8 +1219,9 @@ public class GcodeDriverSolutions implements Solutions.Subject {
                     if (commandHeadMountable != null) {
                         solutions.add(new Solutions.Issue(
                                 gcodeDriver,
-                                hm.getClass().getSimpleName()+" "+hm.getName()+" "+commandType+" obsolete with Letter Variables.",
-                                "Remove the command.",
+                                IssueText.of("Driver.Obsolete.issue",
+                                        "%s %s %s obsolete with Letter Variables.", hm.getClass().getSimpleName(), hm.getName(), commandType),
+                                IssueText.of("Driver.Obsolete.solution", "Remove the command."),
                                 Severity.Error,
                                 "https://github.com/openpnp/openpnp/wiki/Advanced-Motion-Control#migration-from-a-previous-version") {
 

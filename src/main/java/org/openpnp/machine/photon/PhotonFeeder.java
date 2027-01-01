@@ -17,6 +17,7 @@ import org.openpnp.machine.reference.ReferenceFeeder;
 import org.openpnp.machine.reference.driver.GcodeDriver;
 import org.openpnp.model.Configuration;
 import org.openpnp.model.Location;
+import org.openpnp.model.IssueText;
 import org.openpnp.model.Solutions;
 import org.openpnp.spi.*;
 import org.openpnp.util.MovableUtils;
@@ -141,8 +142,9 @@ public class PhotonFeeder extends ReferenceFeeder {
         if (slotAddress != null && getSlot().getLocation() == null) {
             solutions.add(new Solutions.PlainIssue(
                     this,
-                    "Feeder slot has no configured location",
-                    "Select the feeder in the Feeders tab and make sure the slot has a set location",
+                    IssueText.of("PhotonFeeder.Slot.Issue", "Feeder slot has no configured location"),
+                    IssueText.of("PhotonFeeder.Slot.Solution",
+                            "Select the feeder in the Feeders tab and make sure the slot has a set location"),
                     Solutions.Severity.Error,
                     "https://github.com/openpnp/openpnp/wiki/Photon-Feeder#slots-and-feeder-locations"
             ));
@@ -151,8 +153,10 @@ public class PhotonFeeder extends ReferenceFeeder {
         if (offset == null) {
             solutions.add(new Solutions.PlainIssue(
                     this,
-                    "Feeder has no configured offset",
-                    "Select the feeder in the Feeders tab and make sure the feeder has an offset location from the slot",
+                    IssueText.of("PhotonFeeder.Offset.Issue", "Feeder has no configured offset"),
+                    IssueText.of("PhotonFeeder.Offset.Solution",
+                            "Select the feeder in the Feeders tab and make sure the feeder has an offset location "
+                            + "from the slot"),
                     Solutions.Severity.Error,
                     "https://github.com/openpnp/openpnp/wiki/Photon-Feeder#slots-and-feeder-locations"
             ));

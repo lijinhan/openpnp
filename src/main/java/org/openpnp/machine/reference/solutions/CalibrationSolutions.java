@@ -41,6 +41,7 @@ import org.openpnp.machine.reference.camera.calibration.AdvancedCalibration;
 import org.openpnp.machine.reference.feeder.ReferenceTubeFeeder;
 import org.openpnp.model.AxesLocation;
 import org.openpnp.model.Configuration;
+import org.openpnp.model.IssueText;
 import org.openpnp.model.Length;
 import org.openpnp.model.LengthUnit;
 import org.openpnp.model.Location;
@@ -203,8 +204,10 @@ public class CalibrationSolutions implements Solutions.Subject {
 
                         solutions.add(new Solutions.Issue(
                                 camera, 
-                                "Calibrate backlash compensation for axis "+axis.getName()+".", 
-                                "Automatically calibrates the backlash compensation for "+axis.getName()+" using the primary calibration fiducial.", 
+                                IssueText.of("Calibration.Backlash.Issue",
+                                        "Calibrate backlash compensation for axis %s.", axis.getName()),
+                                IssueText.of("Calibration.Backlash.Solution",
+                                        "Automatically calibrates the backlash compensation for %s using the primary calibration fiducial.", axis.getName()),
                                 Solutions.Severity.Fundamental,
                                 "https://github.com/openpnp/openpnp/wiki/Calibration-Solutions#calibrating-backlash-compensation") {
 
@@ -222,31 +225,30 @@ public class CalibrationSolutions implements Solutions.Subject {
 
                             @Override 
                             public String getExtendedDescription() {
-                                return "<html>"
-                                        + "<p>Backlash compensation is used to avoid the effects of any looseness or play in the mechanical "
-                                        + "linkages of machine axes. More information can be found in the Wiki (press the blue Info button below).</p><br/>"
-                                        + "<p>Set the acceptable <strong>Tolerance ±</strong> as high as possible to allow for a more efficient backlash "
-                                        + "compensation method, avoiding extra moves and direction changes.</p><br/>"
-                                        + "<p><strong color=\"red\">CAUTION 1</strong>: The camera "+camera.getName()+" will move over the primary fiducial "
-                                        + "and then perform a calibration motion pattern, moving the axis "+axis.getName()+" over its full soft-limit range.</p><br/>"
-                                        + "<p><strong color=\"red\">CAUTION 2</strong>: The machine will also perform a visual homing cycle, once the new backlash "
-                                        + "compensation method is established. This is done to recalibrate the coordinate system that might be affected by the "
-                                        + "new method.</p><br/>"
-                                        + "<p>When ready, press Accept.</p>"
+                                return IssueText.ui("Calibration.Backlash.Details",
+                                        "<html><p>Backlash compensation is used to avoid the effects of any looseness or play in the "
+                                            + "mechanical linkages of machine axes. More information can be found in the Wiki (press the blue "
+                                            + "Info button below).</p><br/><p>Set the acceptable <strong>Tolerance ±</strong> as high as possible "
+                                            + "to allow for a more efficient backlash compensation method, avoiding extra moves and direction "
+                                            + "changes.</p><br/><p><strong color=\"red\">CAUTION 1</strong>: The camera %s will move over the "
+                                            + "primary fiducial and then perform a calibration motion pattern, moving the axis %s over its full "
+                                            + "soft-limit range.</p><br/><p><strong color=\"red\">CAUTION 2</strong>: The machine will also "
+                                            + "perform a visual homing cycle, once the new backlash compensation method is established. This is "
+                                            + "done to recalibrate the coordinate system that might be affected by the new "
+                                            + "method.</p><br/><p>When ready, press Accept.</p>", camera.getName(), axis.getName())
                                         + (getState() == State.Solved ? 
-                                                "<br/><h4>Results:</h4>"
-                                                + "<table>"
-                                                + "<tr><td align=\"right\">Detected Backlash:</td>"
-                                                + "<td>"+axis.getBacklashOffset()+"</td></tr>"
-                                                + "<tr><td align=\"right\">Selected Method:</td>"
-                                                + "<td>"+axis.getBacklashCompensationMethod().toString()+"</td></tr>"
-                                                + "<tr><td align=\"right\">Sneak-up Distance:</td>"
-                                                + "<td>"+axis.getSneakUpOffset()+"</td></tr>"
-                                                + "<tr><td align=\"right\">Speed Factor:</td>"
-                                                + "<td>"+axis.getBacklashSpeedFactor()+"</td></tr>"
-                                                + "<tr><td align=\"right\">Applicable Resolution:</td>"
-                                                + "<td>"+String.format("%.4f", getAxisCalibrationTolerance(camera, axis, true))+" mm</td></tr>"
-                                                + "</table>" 
+                                                IssueText.ui("Calibration.Backlash.Results",
+                                                        "<br/><h4>Results:</h4>"
+                                                        + "<table>"
+                                                        + "<tr><td align=\"right\">Detected Backlash:</td><td>%s</td></tr>"
+                                                        + "<tr><td align=\"right\">Selected Method:</td><td>%s</td></tr>"
+                                                        + "<tr><td align=\"right\">Sneak-up Distance:</td><td>%s</td></tr>"
+                                                        + "<tr><td align=\"right\">Speed Factor:</td><td>%s</td></tr>"
+                                                        + "<tr><td align=\"right\">Applicable Resolution:</td><td>%s mm</td></tr>"
+                                                        + "</table>",
+                                                        axis.getBacklashOffset(), axis.getBacklashCompensationMethod().toString(),
+                                                        axis.getSneakUpOffset(), axis.getBacklashSpeedFactor(),
+                                                        String.format("%.4f", getAxisCalibrationTolerance(camera, axis, true)))
                                                 : "")
                                         + "</html>";
                             }
@@ -255,8 +257,10 @@ public class CalibrationSolutions implements Solutions.Subject {
                             public Solutions.Issue.CustomProperty[] getProperties() {
                                 return new Solutions.Issue.CustomProperty[] {
                                         new Solutions.Issue.LengthProperty(
-                                                "Tolerance ±",
-                                                "Set the targe tolerance. By granting a larger tolerance, a more efficient backlash compensation method may be eligible.") {
+                                                IssueText.ui("Calibration.Tolerance.Label", "Tolerance ±"),
+                                                IssueText.ui("Calibration.Tolerance.Tooltip",
+                                                        "Set the targe tolerance. By granting a larger tolerance, a more efficient backlash compensation "
+                                                            + "method may be eligible.")) {
                                             @Override
                                             public Length get() {
                                                 return tolerance;
@@ -273,7 +277,8 @@ public class CalibrationSolutions implements Solutions.Subject {
                             public void setState(Solutions.State state) throws Exception {
                                 if (state == State.Solved) {
                                     if (! visionSolutions.isSolvedPrimaryXY(head)) {
-                                        throw new Exception("The head "+head.getName()+" primary fiducial location X and Y must be set first.");
+                                        throw new Exception(IssueText.ui("Vision.MissingPrimaryXY",
+                                                "The head %s primary fiducial location X and Y must be set first.", head.getName()));
                                     }
 
                                     final State oldState = getState();
@@ -315,8 +320,9 @@ public class CalibrationSolutions implements Solutions.Subject {
                     && !camera.getAdvancedCalibration().isOverridingOldTransformsAndDistortionCorrectionSettings()) {
                 solutions.add(new Solutions.Issue(
                         camera, 
-                        "Advanced camera "+camera.getName()+" calibration.", 
-                        "Automatically calibrates the camera "+camera.getName()+" using the primary and secondary calibration fiducials.", 
+                        IssueText.of("Calibration.Advanced.Issue", "Advanced camera %s calibration.", camera.getName()),
+                        IssueText.of("Calibration.Advanced.DownSolution",
+                                "Automatically calibrates the camera %s using the primary and secondary calibration fiducials.", camera.getName()),
                         Solutions.Severity.Suggestion,
                         "https://github.com/openpnp/openpnp/wiki/Calibration-Solutions#advanced-camera-calibration") {
 
@@ -328,19 +334,18 @@ public class CalibrationSolutions implements Solutions.Subject {
 
                     @Override 
                     public String getExtendedDescription() {
-                        return "<html>"
-                                + "<p>You already performed the preliminary camera calibration earlier, now it is time for the "
-                                + "<strong>Advanced Camera Calibration</strong> that includes compensating lens distortion and camera mounting tilt. "
-                                + "A more profound and precise 3D Units per Pixel calibration is also applied.</p><br/>"
-                                + "<p>More information can be found in the Wiki (press the blue Info button below).</p><br/>"
-                                + "<p>The calibration must be performed with the same calibration rig, that you used for the "
-                                + "preliminary calibration. Make sure it is ready, and locations (including Z) are still valid.</p><br/>"
-                                + "<p>If not, please revisit the <strong>Primary calibration fiducial position</strong> and "
-                                + "<strong>Secondary calibration fiducial position</strong> steps first (Enable the "
-                                + "<strong>Include Solved?</strong> checkbox above, to see revisitable solutions).</p><br/>"
-                                + "<p><strong color=\"red\">CAUTION</strong>: The camera "+camera.getName()+" will move over the "
-                                + "calibration rig and perform a length calibration motion pattern.</p><br/>" 
-                                + "</html>";
+                        return IssueText.ui("Calibration.Advanced.DownDetails",
+                                "<html><p>You already performed the preliminary camera calibration earlier, now it is time for the "
+                                    + "<strong>Advanced Camera Calibration</strong> that includes compensating lens distortion and camera "
+                                    + "mounting tilt. A more profound and precise 3D Units per Pixel calibration is also "
+                                    + "applied.</p><br/><p>More information can be found in the Wiki (press the blue Info button "
+                                    + "below).</p><br/><p>The calibration must be performed with the same calibration rig, that you used "
+                                    + "for the preliminary calibration. Make sure it is ready, and locations (including Z) are still "
+                                    + "valid.</p><br/><p>If not, please revisit the <strong>Primary calibration fiducial "
+                                    + "position</strong> and <strong>Secondary calibration fiducial position</strong> steps first (Enable "
+                                    + "the <strong>Include Solved?</strong> checkbox above, to see revisitable "
+                                    + "solutions).</p><br/><p><strong color=\"red\">CAUTION</strong>: The camera %s will move over the "
+                                    + "calibration rig and perform a length calibration motion pattern.</p><br/></html>", camera.getName());
                     }
 
                     @Override
@@ -373,8 +378,10 @@ public class CalibrationSolutions implements Solutions.Subject {
                     nozzle, 
                     defaultCamera,
                     oldTestObjectDiameter,
-                    "Calibrate precise camera ↔ nozzle "+nozzle.getName()+" offsets.", 
-                    "Use a test object to perform the precision camera ↔ nozzle "+nozzle.getName()+" offsets calibration.", 
+                    IssueText.of("Calibration.Precision.Issue",
+                            "Calibrate precise camera ↔ nozzle %s offsets.", nozzle.getName()),
+                    IssueText.of("Calibration.Precision.Solution",
+                            "Use a test object to perform the precision camera ↔ nozzle %s offsets calibration.", nozzle.getName()),
                     Solutions.Severity.Fundamental,
                     "https://github.com/openpnp/openpnp/wiki/Calibration-Solutions#calibrating-precision-camera-to-nozzle-offsets") {
 
@@ -382,31 +389,26 @@ public class CalibrationSolutions implements Solutions.Subject {
 
                 @Override 
                 public String getExtendedDescription() {
-                    return "<html>"
-                            + "<p>To calibrate precision camera ↔ nozzle offsets, we let the nozzle pick, rotate and place a small "
-                            + "test object and then measure the resulting offsets using the camera.</p><br/>"
-                            + "<p>Instructions about suitable test objects etc. must be obtained in the OpenPnP "
-                            + "Wiki. Press the blue Info button (below) to open the Wiki.</p><br/>"
-                            + "<p>Place the calibration test object onto the calibration primary fiducial.</p><br/>"
-                            + "<p>Jog camera " + defaultCamera.getName()
-                            + " over the test object. Target it with the cross-hairs.</p><br/>"
-                            + "<p>Adjust the <strong>Feature diameter</strong> up and down and see if it is detected right in the "
-                            + "camera view. A green circle and cross-hairs should appear and hug the test object contour. "
-                            + "Zoom the camera using the scroll-wheel.</p><br/>"
-                            + "<p><strong color=\"red\">CAUTION</strong> The nozzle "+nozzle.getName()+" will move to the test object "
-                            + "and perform the calibration pick & place pattern. Make sure to load the right nozzle tip and "
-                            + "ready the vacuum system.</p><br/>"
-                            + "<p>When ready, press Accept.</p>"
+                    return IssueText.ui("Calibration.Precision.Details",
+                            "<html><p>To calibrate precision camera ↔ nozzle offsets, we let the nozzle pick, rotate and place "
+                                + "a small test object and then measure the resulting offsets using the "
+                                + "camera.</p><br/><p>Instructions about suitable test objects etc. must be obtained in the OpenPnP "
+                                + "Wiki. Press the blue Info button (below) to open the Wiki.</p><br/><p>Place the calibration test "
+                                + "object onto the calibration primary fiducial.</p><br/><p>Jog camera %s over the test object. "
+                                + "Target it with the cross-hairs.</p><br/><p>Adjust the <strong>Feature diameter</strong> up and "
+                                + "down and see if it is detected right in the camera view. A green circle and cross-hairs should "
+                                + "appear and hug the test object contour. Zoom the camera using the scroll-wheel.</p><br/><p><strong "
+                                + "color=\"red\">CAUTION</strong> The nozzle %s will move to the test object and perform the "
+                                + "calibration pick & place pattern. Make sure to load the right nozzle tip and ready the vacuum "
+                                + "system.</p><br/><p>When ready, press Accept.</p>", defaultCamera.getName(), nozzle.getName())
                             + (getState() == State.Solved && !nozzle.getHeadOffsets().equals(oldNozzleOffsets) ? 
-                                    "<br/><h4>Results:</h4>"
-                                    + "<table>"
-                                    + "<tr><td align=\"right\">Detected Nozzle Head Offsets:</td>"
-                                    + "<td>"+nozzle.getHeadOffsets()+"</td></tr>"
+                                    IssueText.ui("Calibration.Precision.Results",
+                                            "<br/><h4>Results:</h4><table><tr><td align=\"right\">Detected Nozzle Head "
+                                                + "Offsets:</td><td>%s</td></tr>", nozzle.getHeadOffsets())
                                     + (oldNozzleOffsets == null ? "" : 
-                                        "<tr><td align=\"right\">Previous Nozzle Head Offsets:</td>"
-                                        + "<td>"+oldNozzleOffsets+"</td></tr>"
-                                        + "<tr><td align=\"right\">Difference:</td>"
-                                        + "<td>"+nozzle.getHeadOffsets().subtract(oldNozzleOffsets)+"</td></tr>")
+                                        IssueText.ui("Calibration.Precision.Previous",
+                                                "<tr><td align=\"right\">Previous Nozzle Head Offsets:</td><td>%s</td></tr><tr><td "
+                                                    + "align=\"right\">Difference:</td><td>%s</td></tr>", oldNozzleOffsets, nozzle.getHeadOffsets().subtract(oldNozzleOffsets)))
                                     + "</table>" 
                                     : "")
                             + "</html>";
@@ -416,14 +418,17 @@ public class CalibrationSolutions implements Solutions.Subject {
                 public void setState(Solutions.State state) throws Exception {
                     if (state == State.Solved) {
                         if (! visionSolutions.isSolvedPrimaryXY(head)) {
-                            throw new Exception("The head "+head.getName()+" primary fiducial location X and Y must be set first.");
+                            throw new Exception(IssueText.ui("Vision.MissingPrimaryXY",
+                                    "The head %s primary fiducial location X and Y must be set first.", head.getName()));
                         }
                         if (! visionSolutions.isSolvedPrimaryZ(head)) {
-                            throw new Exception("The head "+head.getName()+" primary fiducial location Z must be set first.");
+                            throw new Exception(IssueText.ui("Vision.MissingPrimaryZ",
+                                    "The head %s primary fiducial location Z must be set first.", head.getName()));
                         }
                         if (! (nozzle == defaultNozzle || nozzle.getHeadOffsets().isInitialized())) {
-                            throw new Exception("The nozzle "+nozzle.getName()+" head offsets must be roughly set first. "
-                                    + "Use the \"Noozle "+nozzle.getName()+" offset for the primary fiducial\" calibration.");
+                            throw new Exception(IssueText.ui("Calibration.Precision.MissingOffsets",
+                                    "The nozzle %s head offsets must be roughly set first. Use the \"Noozle %s offset for the primary "
+                                        + "fiducial\" calibration.", nozzle.getName(), nozzle.getName()));
                         }
                         final State oldState = getState();
                         UiUtils.submitUiMachineTask(
@@ -473,8 +478,9 @@ public class CalibrationSolutions implements Solutions.Subject {
                 && !camera.getAdvancedCalibration().isOverridingOldTransformsAndDistortionCorrectionSettings()) {
             solutions.add(new Solutions.Issue(
                     camera, 
-                    "Advanced camera "+camera.getName()+" calibration.", 
-                    "Automatically calibrates the camera "+camera.getName()+" using the nozzle "+defaultNozzle.getName()+".", 
+                    IssueText.of("Calibration.Advanced.Issue", "Advanced camera %s calibration.", camera.getName()),
+                    IssueText.of("Calibration.Advanced.UpSolution",
+                            "Automatically calibrates the camera %s using the nozzle %s.", camera.getName(), defaultNozzle.getName()),
                     Solutions.Severity.Suggestion,
                     "https://github.com/openpnp/openpnp/wiki/Calibration-Solutions#advanced-camera-calibration") {
 
@@ -486,21 +492,20 @@ public class CalibrationSolutions implements Solutions.Subject {
 
                 @Override 
                 public String getExtendedDescription() {
-                    return "<html>"
-                            + "<p>You already performed the preliminary camera calibration earlier, now it is time for the "
-                            + "<strong>Advanced Camera Calibration</strong> that includes compensating lens distortion and camera mounting tilt. "
-                            + "A more profound and precise 3D Units per Pixel calibration is also applied.</p><br/>"
-                            + "<p>More information can be found in the Wiki (press the blue Info button below).</p><br/>"
-                            + "<p>The calibration must be performed with the same nozzle tip, that you used for the "
-                            + "preliminary calibration. Make sure it is loaded and its <strong>Vision Diameter</strong> is "
-                            + "still valid. Furthermore the camera "+camera.getName()+" position (including Z) must still be valid.</p><br/>"
-                            + "<p>If not, please revisit the <strong>Determine up-looking camera "+camera.getName()+" position</strong> step first "
-                            + "(Enable the <strong>Include Solved?</strong> checkbox above, to see revisitable solutions).</p><br/>"
-                            + "<p><strong color=\"red\">CAUTION</strong>: The nozzle "+defaultNozzle.getName()+" will perform a lengthy "
-                            + "calibration motion pattern all over the view area of the camera "+camera.getName()+". "
-                            + "Before pressing <strong>Accept</strong>, you need to be sure nozzle "+defaultNozzle.getName()+" will not collide "
-                            + "with anything!</p><br/>" 
-                            + "</html>";
+                    return IssueText.ui("Calibration.Advanced.UpDetails",
+                            "<html><p>You already performed the preliminary camera calibration earlier, now it is time for the "
+                                + "<strong>Advanced Camera Calibration</strong> that includes compensating lens distortion and camera "
+                                + "mounting tilt. A more profound and precise 3D Units per Pixel calibration is also "
+                                + "applied.</p><br/><p>More information can be found in the Wiki (press the blue Info button "
+                                + "below).</p><br/><p>The calibration must be performed with the same nozzle tip, that you used for "
+                                + "the preliminary calibration. Make sure it is loaded and its <strong>Vision Diameter</strong> is "
+                                + "still valid. Furthermore the camera %s position (including Z) must still be valid.</p><br/><p>If "
+                                + "not, please revisit the <strong>Determine up-looking camera %s position</strong> step first "
+                                + "(Enable the <strong>Include Solved?</strong> checkbox above, to see revisitable "
+                                + "solutions).</p><br/><p><strong color=\"red\">CAUTION</strong>: The nozzle %s will perform a "
+                                + "lengthy calibration motion pattern all over the view area of the camera %s. Before pressing "
+                                + "<strong>Accept</strong>, you need to be sure nozzle %s will not collide with "
+                                + "anything!</p><br/></html>", camera.getName(), camera.getName(), defaultNozzle.getName(), camera.getName(), defaultNozzle.getName());
                 }
 
                 @Override
@@ -522,14 +527,17 @@ public class CalibrationSolutions implements Solutions.Subject {
             HeadMountable movable, ReferenceControllerAxis axis) throws Exception {
         // Check pre-conditions (this method can be called from outside Issues & Solutions).
         if (!(axis.isSoftLimitLowEnabled() && axis.isSoftLimitHighEnabled())) {
-            throw new Exception("Axis "+axis.getName()+" must have soft limits enabled for backlash calibration.");
+            throw new Exception(IssueText.ui("Calibration.Backlash.Limits",
+                    "Axis %s must have soft limits enabled for backlash calibration.", axis.getName()));
         }
         if (! head.getCalibrationPrimaryFiducialLocation().isInitialized()) {
-            throw new Exception("Head "+head.getName()+" primary fiducial location must be set for backlash calibration.");
+            throw new Exception(IssueText.ui("Calibration.Backlash.Location",
+                    "Head %s primary fiducial location must be set for backlash calibration.", head.getName()));
         }
         if (head.getCalibrationPrimaryFiducialDiameter() == null 
                 || ! head.getCalibrationPrimaryFiducialDiameter().isInitialized()) {
-            throw new Exception("Head "+head.getName()+" primary fiducial diameter must be set for backlash calibration.");
+            throw new Exception(IssueText.ui("Calibration.Backlash.Diameter",
+                    "Head %s primary fiducial diameter must be set for backlash calibration.", head.getName()));
         }
 
         // Diagnostics graph.
@@ -634,7 +642,8 @@ public class CalibrationSolutions implements Solutions.Subject {
         MovableUtils.moveToLocationAtSafeZ(movable, location);
         location = machine.getVisionSolutions()
                 .centerInOnSubjectLocation(camera, movable,
-                        fiducialDiameter, "Backlash Calibration Speed Control Test", false);
+                        fiducialDiameter, IssueText.ui("Calibration.Backlash.SpeedTest",
+                                "Backlash Calibration Speed Control Test"), false);
 
         // General note: We always use mm.
         // Calculate the unit vector for the axis in both logical and axis coordinates. 
@@ -696,9 +705,9 @@ public class CalibrationSolutions implements Solutions.Subject {
                 speedGraph.getRow(VELOCITY, VELOCITY+0).recordDataPoint(speed, effSpeed);
                 if (speed == minimumSpeed) {
                     if (effSpeed > Math.sqrt(speed)) {
-                        throw new Exception("Speed factor control seems not to be effective: "
-                                + "Should move at "+(int)(speed*100)+"%, but moved at "+(int)(effSpeed*100)+"%. "
-                                        + "Check your driver motion control and axis configuration (must use acceleration control).");
+                        throw new Exception(IssueText.ui("Calibration.Backlash.SpeedError",
+                                "Speed factor control seems not to be effective: Should move at %s%%, but moved at %s%%. Check your "
+                                    + "driver motion control and axis configuration (must use acceleration control).", (int)(speed*100), (int)(effSpeed*100)));
                     }
                 }
             }
@@ -720,7 +729,8 @@ public class CalibrationSolutions implements Solutions.Subject {
             // the nominal camera location relative to it is already accounted for. 
             // If we'd ever use the bottom camera and a movable nozzle instead of the fiducial, we'd have to account for this ourselves.
             Location stepLocation1 = machine.getVisionSolutions().getDetectedLocation(camera, movable, 
-                    location, fiducialDiameter, "Accuracy Test Step "+step, false);
+                    location, fiducialDiameter, IssueText.ui("Calibration.Backlash.Accuracy",
+                            "Accuracy Test Step %s", step), false);
             if (stepLocation0 != null) {
                 absoluteErr = stepLocation1.subtract(referenceLocation).dotProduct(unit);
                 double absoluteErrUnits = absoluteErr.convertToUnits(axis.getUnits()).getValue();
@@ -746,11 +756,11 @@ public class CalibrationSolutions implements Solutions.Subject {
             LengthConverter lengthConverter = new LengthConverter();
             Length stepTest = new Length(stepTestMm, LengthUnit.Millimeters);
             LengthUnit sysUnits = Configuration.get().getSystemUnits();
-            throw new Exception("Large absolute error detected: measured "+lengthConverter.convertForward(
-                    stepTest.subtract(absoluteErr))+sysUnits.getShortName()+", but should be "
-                    +lengthConverter.convertForward(stepTest)+sysUnits.getShortName()+". "
-                    + "Please check camera Units per Pixel and primary calibration fiducial Z. "
-                    + "Revisit Issues & Solutions primary calibration fiducial and camera calibration step, if needed.");
+            throw new Exception(IssueText.ui("Calibration.Backlash.AccuracyError",
+                    "Large absolute error detected: measured %s, but should be %s. Please check camera Units per Pixel "
+                        + "and primary calibration fiducial Z. Revisit Issues & Solutions primary calibration fiducial and "
+                        + "camera calibration step, if needed.", lengthConverter.convertForward(
+                    stepTest.subtract(absoluteErr))+sysUnits.getShortName(), lengthConverter.convertForward(stepTest)+sysUnits.getShortName()));
         }
 
         // Perform a backlash test over distances. The distances are a geometric series.   
@@ -810,7 +820,9 @@ public class CalibrationSolutions implements Solutions.Subject {
                                 t1-t0);
                         }
                     }
-                    String passTitle = pass == 0 ? "Backlash at Sneak-up Distance " : "Overshoot at Distance ";
+                    String passTitle = pass == 0 ? IssueText.ui("Calibration.Backlash.Distance",
+                            "Backlash at Sneak-up Distance ") : IssueText.ui("Calibration.Backlash.Overshoot",
+                            "Overshoot at Distance ");
                     String distanceOutput = lengthConverter.convertForward(effectiveDistance0);
                     Location effective0 = machine.getVisionSolutions().getDetectedLocation(camera, movable, 
                             location, fiducialDiameter, passTitle+distanceOutput+signPositive, false);
@@ -923,13 +935,15 @@ public class CalibrationSolutions implements Solutions.Subject {
                 MovableUtils.moveToLocationAtSafeZ(movable, displacedAxisLocation(movable, axis, location, -backlashTestMoveLargeMm*mmAxis, false));
                 movable.moveTo(location);
                 Location effective0 = machine.getVisionSolutions().getDetectedLocation(camera, movable, 
-                        location, fiducialDiameter, "Backlash at Speed "+speed+"×"+signPositive, false);
+                        location, fiducialDiameter, IssueText.ui("Calibration.Backlash.Speed",
+                                "Backlash at Speed %s×%s", speed, signPositive), false);
 
                 // Approach from plus.
                 MovableUtils.moveToLocationAtSafeZ(movable, displacedAxisLocation(movable, axis, location, backlashTestMoveLargeMm*mmAxis, false));
                 movable.moveTo(location);
                 Location effective1 = machine.getVisionSolutions().getDetectedLocation(camera, movable, 
-                        location, fiducialDiameter, "Backlash at Speed "+speed+"×"+signNegative, false);
+                        location, fiducialDiameter, IssueText.ui("Calibration.Backlash.Speed",
+                                "Backlash at Speed %s×%s", speed, signNegative), false);
 
                 double mmError = effective1.subtract(effective0).dotProduct(unit).getValue();
                 if (movable == camera) {
@@ -1013,9 +1027,9 @@ public class CalibrationSolutions implements Solutions.Subject {
             axis.setBacklashSpeedFactor(backlashProbingSpeeds[consistent-1]);
         }
         else {
-            throw new Exception("Axis "+axis.getName()+" seems to overshoot, even at the lowest speed factor. "
-                    + "Make sure OpenPnP has effective acceleration/jerk control. "
-                    + "Automatic compensation not possible.");
+            throw new Exception(IssueText.ui("Calibration.Backlash.Failure",
+                    "Axis %s seems to overshoot, even at the lowest speed factor. Make sure OpenPnP has effective "
+                        + "acceleration/jerk control. Automatic compensation not possible.", axis.getName()));
         }
         // Because this change may affect the coordinate system, perform a (visual) homing cycle.
         if (head.getVisualHomingMethod() == VisualHomingMethod.ResetToFiducialLocation) {
@@ -1026,7 +1040,8 @@ public class CalibrationSolutions implements Solutions.Subject {
         // Test the new settings with random moves.
         referenceLocation = machine.getVisionSolutions()
                 .centerInOnSubjectLocation(camera, movable,
-                        fiducialDiameter, "Backlash Compensation Test Location", false);
+                        fiducialDiameter, IssueText.ui("Calibration.Backlash.TestPoint",
+                                "Backlash Compensation Test Location"), false);
         final int fraction = 2;
         final double minLog = Math.log(stepMm);
         final double maxLog = Math.log(backlashTestMoveLargeMm);
@@ -1041,7 +1056,8 @@ public class CalibrationSolutions implements Solutions.Subject {
             Location nominalStepLocation = displacedAxisLocation(movable, axis, location, stepPos*mmAxis, false);
             movable.moveTo(nominalStepLocation);
             Location stepLocation1 = machine.getVisionSolutions().getDetectedLocation(camera, movable, 
-                    location, fiducialDiameter, "Random Move Accuracy Test Step "+step, false);
+                    location, fiducialDiameter, IssueText.ui("Calibration.Backlash.Random",
+                            "Random Move Accuracy Test Step %s", step), false);
             absoluteErr = stepLocation1.subtract(referenceLocation).dotProduct(unit);
             double absoluteErrUnits = absoluteErr.convertToUnits(axis.getUnits()).getValue();
             stepTestGraph.getRow(ERROR, ABSOLUTE_RANDOM)
@@ -1121,7 +1137,8 @@ public class CalibrationSolutions implements Solutions.Subject {
             MovableUtils.moveToLocationAtSafeZ(defaultCamera, head.getCalibrationPrimaryFiducialLocation());
             Location location = machine.getVisionSolutions()
                     .centerInOnSubjectLocation(defaultCamera, defaultCamera,
-                            head.getCalibrationTestObjectDiameter(), "Nozzle Offset Calibration", false);
+                            head.getCalibrationTestObjectDiameter(), IssueText.ui("Calibration.Precision.Progress",
+                                    "Nozzle Offset Calibration"), false);
             // We accumulate all the detected differences and only calculate the centroid in the end. 
             int accumulated = 0;
             Location offsetsDiff = new Location(LengthUnit.Millimeters);
@@ -1152,7 +1169,8 @@ public class CalibrationSolutions implements Solutions.Subject {
                 MovableUtils.moveToLocationAtSafeZ(defaultCamera, location);
                 Location newlocation = machine.getVisionSolutions()
                         .centerInOnSubjectLocation(defaultCamera, defaultCamera,
-                                head.getCalibrationTestObjectDiameter(), "Nozzle Offset Calibration "+angle+"°", false);
+                                head.getCalibrationTestObjectDiameter(), IssueText.ui("Calibration.Precision.Angle",
+                                        "Nozzle Offset Calibration %s°", angle), false);
                 // Add to accumulation.
                 offsetsDiff = offsetsDiff.add(newlocation);
                 accumulated += 2;
@@ -1183,7 +1201,7 @@ public class CalibrationSolutions implements Solutions.Subject {
     private void advancedCameraCalibration(ReferenceCamera camera, HeadMountable movable, ReferenceHead head, Solutions.Issue issue)
             throws Exception {
         if (!Configuration.get().getMachine().isHomed()) {
-            throw new Exception("Machine is not enabled and homed.");
+            throw new Exception(IssueText.ui("Calibration.NotHomed", "Machine is not enabled and homed."));
         }
         AdvancedCalibration advCal = camera.getAdvancedCalibration();
         try {
@@ -1215,7 +1233,8 @@ public class CalibrationSolutions implements Solutions.Subject {
                 ReferenceNozzle nozzle = (ReferenceNozzle) movable;
                 if (nozzle.getNozzleTip() == null) {
                     throw new Exception(
-                            "Nozzle " + nozzle.getName() + " does not have a nozzle tip loaded.");
+                            IssueText.ui("Calibration.MissingTip",
+                                    "Nozzle %s does not have a nozzle tip loaded.", nozzle.getName()));
                 }
                 primaryLocation = camera.getHeadOffsets();
                 camera.setDefaultZ(primaryLocation.getLengthZ());

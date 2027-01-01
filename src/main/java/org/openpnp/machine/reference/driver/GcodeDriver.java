@@ -37,6 +37,8 @@ import java.util.regex.Pattern;
 
 import org.openpnp.Translations;
 import org.openpnp.gui.support.PropertySheetWizardAdapter;
+import org.openpnp.gui.twin.TwinPoseFeed;
+import org.openpnp.gui.twin.TwinPoseSource;
 import org.openpnp.machine.reference.ReferenceActuator;
 import org.openpnp.machine.reference.ReferenceMachine;
 import org.openpnp.machine.reference.ReferenceNozzle;
@@ -325,6 +327,28 @@ public class GcodeDriver extends AbstractReferenceDriver implements Named {
     protected Line errorResponse;
     private boolean motionPending;
 
+    // Transient, passive telemetry. No command, queue or controller state is changed.
+    private transient volatile TwinPoseSource twin;
+
+    private boolean hasTwinObservers() {
+        return twin != null && twin.isActive();
+    }
+
+    public TwinPoseFeed observeTwinPose(ReferenceMachine owner) {
+        // Do not acquire the driver's connection lock on the Swing event thread.
+        synchronized (TwinPoseSource.class) {
+            if (twin == null) {
+                twin = new TwinPoseSource();
+            }
+        }
+        return twin.observe(owner, this);
+    }
+
+    public boolean hasLiveTwinConnection() {
+        ReaderThread reader = readerThread;
+        return connected && !disconnectRequested && reader != null && reader.isAlive() && errorResponse == null;
+    }
+
     private PrintWriter gcodeLogger;
 
     // create a class to group send-on-change behavior
@@ -498,6 +522,9 @@ public class GcodeDriver extends AbstractReferenceDriver implements Named {
     }
 
     public synchronized void connect() throws Exception {
+        if (hasTwinObservers()) {
+            twin.invalidate();
+        }
         disconnectRequested = false;
         getCommunications().setDriverName(getName());
         Logger.debug("[{}] Connect", getCommunications().getConnectionName());
@@ -548,6 +575,9 @@ public class GcodeDriver extends AbstractReferenceDriver implements Named {
 
     @Override
     public void setEnabled(boolean enabled) throws Exception {
+        if (hasTwinObservers()) {
+            twin.invalidate();
+        }
         if (enabled && !connected) {
             connect();
         }
@@ -580,6 +610,9 @@ public class GcodeDriver extends AbstractReferenceDriver implements Named {
 
     @Override
     public void home(Machine machine) throws Exception {
+        if (hasTwinObservers()) {
+            twin.beginHome();
+        }
         // Home is sent with an infinite timeout since it's tough to tell how long it will
         // take.
         String command = getCommand(null, CommandType.HOME_COMMAND);
@@ -659,6 +692,9 @@ public class GcodeDriver extends AbstractReferenceDriver implements Named {
 
         AxesLocation homeLocation = new AxesLocation(machine, this, (axis) -> (axis.getHomeCoordinate()));
         homeLocation.setToDriverCoordinates(this);
+        if (hasTwinObservers()) {
+            twin.endDriverHome();
+        }
 
         // reset send-on-change behavior
         sendOnChangeResetAll();
@@ -1183,6 +1219,9 @@ public class GcodeDriver extends AbstractReferenceDriver implements Named {
     }
 
     public synchronized void disconnect() {
+        if (hasTwinObservers()) {
+            twin.invalidate();
+        }
         disconnectRequested = true;
         connected = false;
 
@@ -1214,6 +1253,9 @@ public class GcodeDriver extends AbstractReferenceDriver implements Named {
 
     @Override
     public void close() throws IOException {
+        if (hasTwinObservers()) {
+            twin.invalidate();
+        }
         super.close();
     }
 
@@ -1261,6 +1303,7 @@ public class GcodeDriver extends AbstractReferenceDriver implements Named {
         // After sending this, we want one more confirmation. 
         // TODO: true queued reporting. For now it is sufficient to poll one for one.
         receivedConfirmationsQueue.clear();
+        long observedCommand = hasTwinObservers() ? twin.sending(command) : 0;
         try {
             // Send the command.
             getCommunications().writeLine(command);
@@ -1270,7 +1313,15 @@ public class GcodeDriver extends AbstractReferenceDriver implements Named {
             disconnect();
             Configuration.get().getMachine().setEnabled(false);
         }
-        waitForConfirmation(command, timeout);
+        Line acknowledgment = null;
+        try {
+            acknowledgment = waitForConfirmation(command, timeout);
+        }
+        finally {
+            if (observedCommand != 0) {
+                twin.completed(observedCommand, acknowledgment == null ? null : acknowledgment.getLine());
+            }
+        }
         if (command.startsWith("$")) {
             Thread.sleep(dollarWaitTimeMilliseconds);
         }
@@ -1297,11 +1348,17 @@ public class GcodeDriver extends AbstractReferenceDriver implements Named {
 
     protected void bailOnError() throws Exception {
         if (errorResponse != null) {
+            if (hasTwinObservers()) {
+                twin.failed();
+            }
             Line error = errorResponse; 
             errorResponse = null;
             throw new Exception(getCommunications().getConnectionName()+" error response from controller: " + error);
         }
         if (readerThread == null || !readerThread.isAlive()) {
+            if (hasTwinObservers()) {
+                twin.failed();
+            }
             throw new Exception(getCommunications().getConnectionName()+" IO Error on reading from the controller.");
         }
     }
@@ -1550,12 +1607,18 @@ public class GcodeDriver extends AbstractReferenceDriver implements Named {
      * @param line
      */
     protected void processResponse(Line line) {
+        if (hasTwinObservers()) {
+            twin.received(line.getLine());
+        }
         String regex = getCommand(null, CommandType.COMMAND_CONFIRM_REGEX);
         if (regex != null && line.getLine().matches(regex)) {
             receivedConfirmationsQueue.add(line);
         }
         regex = getCommand(null, CommandType.COMMAND_ERROR_REGEX);
         if (regex != null && line.getLine().matches(regex)) {
+            if (hasTwinObservers()) {
+                twin.failed();
+            }
             errorResponse = line;
         }
         processPositionReport(line);
@@ -1621,6 +1684,9 @@ public class GcodeDriver extends AbstractReferenceDriver implements Named {
             // Store the actual driver location. This is used to re-sync OpenPnP to the actual controller 
             // location, when its axes might have moved/homed etc. behind its back. 
             position.setToDriverCoordinates(this);
+            if (hasTwinObservers()) {
+                twin.reported(line.getLine());
+            }
         }
         return true;
     }

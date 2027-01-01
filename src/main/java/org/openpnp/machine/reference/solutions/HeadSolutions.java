@@ -41,6 +41,7 @@ import org.openpnp.machine.reference.driver.GcodeDriver.CommandType;
 import org.openpnp.model.AxesLocation;
 import org.openpnp.model.Configuration;
 import org.openpnp.model.Length;
+import org.openpnp.model.IssueText;
 import org.openpnp.model.Solutions;
 import org.openpnp.model.Solutions.Milestone;
 import org.openpnp.model.Solutions.Severity;
@@ -226,16 +227,21 @@ public class HeadSolutions implements Solutions.Subject {
         if (nozzle.getAxisZ() == null) {
             solutions.add(new Solutions.PlainIssue(
                     nozzle, 
-                    "Nozzle "+nozzle.getName()+" does not have a Z axis assigned.", 
-                    "Please assign a proper Z axis. You might need to create one first.", 
+                    IssueText.of("Head.NoZ.Issue", "Nozzle %s does not have a Z axis assigned.",
+                            nozzle.getName()),
+                    IssueText.of("Head.NoZ.Solution",
+                            "Please assign a proper Z axis. You might need to create one first."),
                     Severity.Error,
                     "https://github.com/openpnp/openpnp/wiki/Mapping-Axes"));
         }
         if (nozzle.getAxisRotation() == null) {
             solutions.add(new Solutions.PlainIssue(
                     nozzle, 
-                    "Nozzle "+nozzle.getName()+" does not have a Rotation axis assigned.", 
-                    "Please assign a proper Rotation axis. You might need to create one first.", 
+                    IssueText.of("Head.NoRotation.Issue",
+                            "Nozzle %s does not have a Rotation axis assigned.",
+                            nozzle.getName()),
+                    IssueText.of("Head.NoRotation.Solution",
+                            "Please assign a proper Rotation axis. You might need to create one first."),
                     Severity.Error,
                     "https://github.com/openpnp/openpnp/wiki/Mapping-Axes"));
         }
@@ -255,16 +261,22 @@ public class HeadSolutions implements Solutions.Subject {
                 if (nozzle2.getAxisZ() == nozzle.getAxisZ()) {
                     solutions.add(new Solutions.PlainIssue(
                             nozzle, 
-                            "Nozzles "+nozzle2.getName()+" and "+nozzle.getName()+" have the same Z axis assigned.", 
-                            "Please assign a different Z axis.", 
+                            IssueText.of("Head.SharedZ.Issue",
+                                    "Nozzles %1$s and %2$s have the same Z axis assigned.",
+                                    nozzle2.getName(), nozzle.getName()),
+                            IssueText.of("Head.SharedZ.Solution", "Please assign a different Z axis."),
                             Severity.Error,
                             "https://github.com/openpnp/openpnp/wiki/Mapping-Axes"));
                 }
                 if (nozzle2.getAxisRotation() == nozzle.getAxisRotation()) {
                     solutions.add(new Solutions.PlainIssue(
                             nozzle, 
-                            "Nozzles "+nozzle2.getName()+" and "+nozzle.getName()+" have the same Rotation axis assigned.", 
-                            "It is OK to share rotation axes. If intentional, just dismiss this issue. Otherwise assign a different Rotation axis.", 
+                            IssueText.of("Head.SharedRotation.Issue",
+                                    "Nozzles %1$s and %2$s have the same Rotation axis assigned.",
+                                    nozzle2.getName(), nozzle.getName()),
+                            IssueText.of("Head.SharedRotation.Solution",
+                                    "It is OK to share rotation axes. If intentional, just dismiss this issue. Otherwise "
+                                    + "assign a different Rotation axis."),
                             Severity.Information,
                             "https://github.com/openpnp/openpnp/wiki/Mapping-Axes"));
                 }
@@ -274,11 +286,17 @@ public class HeadSolutions implements Solutions.Subject {
 
     protected void sameAxisAssignedIssue(Solutions solutions, Camera camera, HeadMountable hm,
             Axis axis, Axis.Type type) {
+        IssueText axisType = type == Axis.Type.Rotation
+                ? IssueText.of("Head.Rotation", type.toString()) : IssueText.literal(type.toString());
         solutions.add(new Solutions.Issue(
                 head, 
-                "Camera "+camera.getName()+" and "+hm.getName()+" have the same "+type+" axis "+axis.getName()+" assigned.", 
-                "Unassign the "+type+" axis "+axis.getName()+" from the camera "+camera.getName()+". Later you can press Find Issues & Solutions "
-                        + "again to get a new Solution for a virtual axis replacement.",
+                IssueText.of("Head.CameraSharesAxis.Issue",
+                        "Camera %1$s and %2$s have the same %3$s axis %4$s assigned.",
+                        camera.getName(), hm.getName(), axisType, axis.getName()),
+                IssueText.of("Head.CameraSharesAxis.Solution",
+                        "Unassign the %1$s axis %2$s from the camera %3$s. Later you can press Find Issues & "
+                        + "Solutions again to get a new Solution for a virtual axis replacement.",
+                        axisType, axis.getName(), camera.getName()),
                 Severity.Error,
                 "https://github.com/openpnp/openpnp/wiki/Machine-Axes#referencevirtualaxis") {
             @Override
@@ -320,14 +338,24 @@ public class HeadSolutions implements Solutions.Subject {
         final AbstractAxis axis = suggestedAxis;
         final boolean isNew = isNewAxis;
         final Axis oldAxis = hm.getAxis(type);
+        IssueText axisType = type == Axis.Type.Rotation
+                ? IssueText.of("Head.Rotation", "Rotation") : IssueText.literal(type.name());
         solutions.add(new Solutions.Issue(
-                hm, 
-                (oldAxis == null ? 
-                        "Missing "+type.name()+" axis assignment. Assign one to continue." :
-                            oldAxis.getClass().getSimpleName()+" "+oldAxis.getName()+" assigned as "+type.name()+" has wrong type."), 
-                (axis == null ? 
-                        "Create and assign a "+type.name()+" axis manually."  
-                        : "Assign "+(isNew ? "new " : "existing ")+axis.getClass().getSimpleName()+" "+axis.getName()+" as "+type.name()+"."), 
+                hm,
+                oldAxis == null
+                        ? IssueText.of("Head.MissingAxis.Issue",
+                                "Missing %s axis assignment. Assign one to continue.", axisType)
+                        : IssueText.of("Head.WrongAxis.Issue",
+                                "%s %s assigned as %s has wrong type.",
+                                oldAxis.getClass().getSimpleName(), oldAxis.getName(), axisType),
+                axis == null
+                        ? IssueText.of("Head.ManualAxis.Solution",
+                                "Create and assign a %s axis manually.", axisType)
+                        : IssueText.of("Head.AssignAxis.Solution",
+                                "Assign %s%s %s as %s.",
+                                isNew ? IssueText.of("Head.NewAxis", "new ")
+                                        : IssueText.of("Head.ExistingAxis", "existing "),
+                                axis.getClass().getSimpleName(), axis.getName(), axisType),
                 (isPhysical || oldAxis != null) ? Severity.Error : Severity.Warning,
                 "https://github.com/openpnp/openpnp/wiki/Mapping-Axes") {
 
@@ -366,10 +394,13 @@ public class HeadSolutions implements Solutions.Subject {
                 && oldAxis != camera.getAxis(type)) {
             solutions.add(new Solutions.Issue(
                     hm, 
-                    "Inconsistent "+type.name()+" axis assignment "
-                            +(oldAxis != null ? oldAxis.getName() : "null")
-                            +" (not the same as default camera "+camera.getName()+").", 
-                            "Assign "+camera.getAxis(type).getName()+" as the "+type.name()+" axis.", 
+                    IssueText.of("Head.InconsistentAxis.Issue",
+                            "Inconsistent %1$s axis assignment %2$s (not the same as default camera %3$s).",
+                            type.name(),
+                            oldAxis != null ? oldAxis.getName() : IssueText.of("Head.Unassigned", "null"),
+                            camera.getName()),
+                    IssueText.of("Head.InconsistentAxis.Solution", "Assign %1$s as the %2$s axis.",
+                            camera.getAxis(type).getName(), type.name()),
                             (hm instanceof Nozzle) ? Severity.Error : Severity.Warning,
                     "https://github.com/openpnp/openpnp/wiki/Mapping-Axes") {
 

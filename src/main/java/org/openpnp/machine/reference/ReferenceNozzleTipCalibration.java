@@ -24,6 +24,7 @@ import org.openpnp.gui.MainFrame;
 import org.openpnp.machine.reference.camera.ReferenceCamera;
 import org.openpnp.model.AbstractModelObject;
 import org.openpnp.model.Configuration;
+import org.openpnp.model.IssueText;
 import org.openpnp.model.Length;
 import org.openpnp.model.LengthUnit;
 import org.openpnp.model.Location;
@@ -1256,59 +1257,61 @@ public class ReferenceNozzleTipCalibration extends AbstractModelObject {
                     // Diagnostics.
                     StringBuilder report = new StringBuilder();
                     report.append("<html>");
-                    report.append("Non-color-keyed background elements are ");
+                    report.append(IssueText.ui("Background.Other", "Non-color-keyed background elements are "));
                     if (bestMinValue > backgroundWorstValue) {
-                        report.append("too bright.<br/>"
+                        report.append(IssueText.ui("Background.Bright", "too bright.<br/>"
                                 + "Try to eliminate highlights and reflections.<br/>"
                                 + "Use a shade behind the nozzle.<br/>"
                                 + "Renew the blackening of dark parts of the nozzle tip.<br/>"
                                 + "Clean the nozzle tip. If it is shiny, make it dull.<br/>"
-                                + "Eliminate light sources that reflect on the nozzle tip.");
+                                + "Eliminate light sources that reflect on the nozzle tip."));
                     }
                     else if (bestMinValue > backgroundWorstValue/2) {
-                        report.append("sufficiently dark. <br/>");
+                        report.append(IssueText.ui("Background.Dark", "sufficiently dark. <br/>"));
                     }
                     else if (bestMinValue <= minBackgroundMaskValue) {
-                        report.append("possibly too dark. <br/>"
-                                + "Check camera exposure.<br/>");
+                        report.append(IssueText.ui("Background.Exposure", "possibly too dark. <br/>"
+                                + "Check camera exposure.<br/>"));
                     }
                     else {
-                        report.append("quite dark. Perfect!<br/>");
+                        report.append(IssueText.ui("Background.Optimal", "quite dark. Perfect!<br/>"));
                     }
                     if (bestMinValue <= backgroundWorstValue) {
                         report.append("<hr/>");
-                        report.append("The key color is ");
+                        report.append(IssueText.ui("Background.Color", "The key color is "));
                         if (hueSpan > backgroundWorstHueSpan) {
-                            report.append("not consistent enough.<br/>"
-                                    + (bestMinValue <= backgroundWorstValue ? 
-                                            "Check camera white balance (see the Wiki).<br/>" : "")
+                            report.append(IssueText.ui("Background.Uneven", "not consistent enough.<br/>"
+                                    + "%s"
                                     + "Clean the nozzle tip. If it is shiny, make it dull.<br/>"
-                                    + "Eliminate light sources that reflect on the nozzle tip..<br/>");
+                                    + "Eliminate light sources that reflect on the nozzle tip..<br/>",
+                                        (bestMinValue <= backgroundWorstValue ?
+                                            IssueText.ui("Background.Balance", "Check camera white balance (see the Wiki).<br/>") : "")));
                         }
                         else if (hueSpan > backgroundWorstHueSpan/2) {
-                            report.append("sufficiently consistent.<br/>");
+                            report.append(IssueText.ui("Background.Even", "sufficiently consistent.<br/>"));
                         }
                         else if (hueSpan > 1) {
-                            report.append("very consistent. Perfect!<br/>");
+                            report.append(IssueText.ui("Background.Uniform", "very consistent. Perfect!<br/>"));
                         }
                         else {
-                            report.append("not detectable.<br/>");
+                            report.append(IssueText.ui("Background.NotDetected", "not detectable.<br/>"));
                         }
                         if (hueSpan <= backgroundWorstHueSpan) {
                             report.append("<hr/>");
-                            report.append("The key color is ");
+                            report.append(IssueText.ui("Background.Color", "The key color is "));
                             if (bestMinSaturation < backgroundWorstSaturation) {
-                                report.append("not vivid enough.<br/>"
-                                        + (bestMinValue <= backgroundWorstValue ? 
-                                                "Check camera white balance (see the Wiki).<br/>" : "")
+                                report.append(IssueText.ui("Background.Pale", "not vivid enough.<br/>"
+                                        + "%s"
                                         + "Clean the nozzle tip. If it is shiny, make it dull.<br/>"
-                                        + "Eliminate light sources that reflect on the nozzle tip.<br/>");
+                                        + "Eliminate light sources that reflect on the nozzle tip.<br/>",
+                                        (bestMinValue <= backgroundWorstValue ?
+                                                IssueText.ui("Background.Balance", "Check camera white balance (see the Wiki).<br/>") : "")));
                             }
                             else if (bestMinSaturation < (255+backgroundWorstSaturation)/2) {
-                                report.append("sufficiently saturated.<br/>");
+                                report.append(IssueText.ui("Background.Saturated", "sufficiently saturated.<br/>"));
                             }
                             else {
-                                report.append("very vivid. Perfect!<br/>");
+                                report.append(IssueText.ui("Background.Vivid", "very vivid. Perfect!<br/>"));
                             }
                         }
                     }
@@ -1380,24 +1383,24 @@ public class ReferenceNozzleTipCalibration extends AbstractModelObject {
                     // Diagnostics.
                     StringBuilder report = new StringBuilder();
                     report.append("<html>");
-                    report.append("Background elements are ");
+                    report.append(IssueText.ui("Background.Background", "Background elements are "));
                     if (bestMaxValue > backgroundWorstValue) {
-                        report.append("too bright.<br/>"
+                        report.append(IssueText.ui("Background.Bright", "too bright.<br/>"
                                 + "Try to eliminate highlights and reflections.<br/>"
                                 + "Use a shade behind the nozzle.<br/>"
                                 + "Renew the blackening of dark parts of the nozzle tip.<br/>"
                                 + "Clean the nozzle tip. If it is shiny, make it dull.<br/>"
-                                + "Eliminate light sources that reflect on the nozzle tip.");
+                                + "Eliminate light sources that reflect on the nozzle tip."));
                     }
                     else if (bestMaxValue > backgroundWorstValue/2) {
-                        report.append("sufficiently dark. <br/>");
+                        report.append(IssueText.ui("Background.Dark", "sufficiently dark. <br/>"));
                     }
                     else if (bestMaxValue <= minBackgroundMaskValue) {
-                        report.append("possibly too dark. <br/>"
-                                + "Check camera exposure.<br/>");
+                        report.append(IssueText.ui("Background.Exposure", "possibly too dark. <br/>"
+                                + "Check camera exposure.<br/>"));
                     }
                     else {
-                        report.append("quite dark. Perfect!<br/>");
+                        report.append(IssueText.ui("Background.Optimal", "quite dark. Perfect!<br/>"));
                     }
                     report.append("</html>");
                     setBackgroundDiagnostics(report.toString());

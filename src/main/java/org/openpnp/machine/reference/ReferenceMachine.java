@@ -97,6 +97,7 @@ import org.openpnp.machine.reference.wizards.ReferenceMachineConfigurationWizard
 import org.openpnp.model.Configuration;
 import org.openpnp.model.Length;
 import org.openpnp.model.LengthUnit;
+import org.openpnp.model.IssueText;
 import org.openpnp.model.Solutions;
 import org.openpnp.model.Solutions.Milestone;
 import org.openpnp.spi.Actuator;
@@ -651,8 +652,10 @@ public class ReferenceMachine extends AbstractMachine {
             if (getMotionPlanner() instanceof NullMotionPlanner) {
                 solutions.add(new Solutions.Issue(
                         this, 
-                        "Advanced Motion Planner not set. Accept or Dismiss to continue.", 
-                        "Change to ReferenceAdvancedMotionPlanner", 
+                        IssueText.of("Machine.AdvancedPlanner.Issue",
+                                "Advanced Motion Planner not set. Accept or Dismiss to continue."),
+                        IssueText.of("Machine.AdvancedPlanner.Solution",
+                                "Change to ReferenceAdvancedMotionPlanner"),
                         Solutions.Severity.Fundamental,
                         "https://github.com/openpnp/openpnp/wiki/Motion-Planner#choosing-a-motion-planner") {
                     final MotionPlanner oldMotionPlanner =  ReferenceMachine.this.getMotionPlanner();
@@ -675,8 +678,9 @@ public class ReferenceMachine extends AbstractMachine {
             if (!(getMotionPlanner() instanceof NullMotionPlanner)) {
                 solutions.add(new Solutions.Issue(
                         this, 
-                        "Advanced motion planner set. Revert to a simpler, safer planner.", 
-                        "Change to NullMotionPlanner", 
+                        IssueText.of("Machine.SimplePlanner.Issue",
+                                "Advanced motion planner set. Revert to a simpler, safer planner."),
+                        IssueText.of("Machine.SimplePlanner.Solution", "Change to NullMotionPlanner"),
                         Solutions.Severity.Information,
                         "https://github.com/openpnp/openpnp/wiki/Motion-Planner#choosing-a-motion-planner") {
                     final MotionPlanner oldMotionPlanner =  ReferenceMachine.this.getMotionPlanner();
@@ -689,9 +693,11 @@ public class ReferenceMachine extends AbstractMachine {
 
                     @Override 
                     public String getExtendedDescription() {
-                        return "<html><span color=\"red\">CAUTION:</span> This is a troubleshooting option, offered to remove the ReferenceAdvancedMotionPlanner "
-                                + "if it causes problems, or if you don't want it after all. Going back to the plain NullPlanner will lose you all the "
-                                + "advanced configuration.</html>";
+                        return IssueText.ui("Machine.SimplePlanner.Details",
+                                "<html><span color=\"red\">CAUTION:</span> This is a troubleshooting option, offered to "
+                                + "remove the ReferenceAdvancedMotionPlanner if it causes problems, or if you don't want "
+                                + "it after all. Going back to the plain NullPlanner will lose you all the advanced "
+                                + "configuration.</html>");
                     }
 
                     @Override
@@ -710,8 +716,9 @@ public class ReferenceMachine extends AbstractMachine {
         if (solutions.isTargeting(Milestone.Basics) && ! isAutoToolSelect()) {
             solutions.add(new Solutions.Issue(
                     this, 
-                    "OpenPnP can often automatically select the right tool for you in Machine Controls.", 
-                    "Enable Auto tool select.", 
+                    IssueText.of("Machine.AutoSelect.Issue",
+                            "OpenPnP can often automatically select the right tool for you in Machine Controls."),
+                    IssueText.of("Machine.AutoSelect.Solution", "Enable Auto tool select."),
                     Solutions.Severity.Suggestion,
                     "https://github.com/openpnp/openpnp/wiki/Setup-and-Calibration_Machine-Setup#configuration") {
 

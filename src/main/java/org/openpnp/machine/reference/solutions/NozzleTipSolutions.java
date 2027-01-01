@@ -40,6 +40,7 @@ import org.openpnp.machine.reference.wizards.ReferenceNozzleTipCalibrationWizard
 import org.openpnp.model.Length;
 import org.openpnp.model.LengthUnit;
 import org.openpnp.model.Location;
+import org.openpnp.model.IssueText;
 import org.openpnp.model.Solutions;
 import org.openpnp.model.Solutions.Milestone;
 import org.openpnp.model.Solutions.Severity;
@@ -77,8 +78,12 @@ public class NozzleTipSolutions implements Solutions.Subject  {
                         if (!nozzle.getManualNozzleTipChangeLocation().isInitialized()) {
                             solutions.add(new Solutions.Issue(
                                     nozzle, 
-                                    "Set the manual nozzle tip change location for "+nozzle.getName()+".", 
-                                    "Jog "+nozzle.getName()+" to the manual nozzle tip changing location, then press Accept.", 
+                                    IssueText.of("NozzleTip.ManualChange.Issue",
+                                            "Set the manual nozzle tip change location for %s.",
+                                            nozzle.getName()),
+                                    IssueText.of("NozzleTip.ManualChange.Solution",
+                                            "Jog %s to the manual nozzle tip changing location, then press Accept.",
+                                            nozzle.getName()),
                                     Solutions.Severity.Suggestion,
                                     "https://github.com/openpnp/openpnp/wiki/Kinematic-Solutions#capture-safe-z") {
 
@@ -94,17 +99,17 @@ public class NozzleTipSolutions implements Solutions.Subject  {
 
                                 @Override 
                                 public String getExtendedDescription() {
-                                    return "<html>"
-                                            + "<p>Jog "+nozzle.getName()+" to a suitable location where you can manually exchange the nozzle tips.</p><br/>"
-                                            + "<p>Even if you (plan to) use an automatic nozzle tip changer, it is useful to have this location "
-                                            + "definied, in case you want to disable automatic changing temporarily.</p><br/>"
-                                            + "<p>Often it is best to move Z all the way up so the tip is well reachable. On some head designs "
-                                            + "the uppermost Z position is blocked by a limiter, so it is the best position to apply the necessary "
-                                            + "force when inserting the nozzle tip.</p><br/>"
-                                            + "<p>Note for experts: the captured location will be automatically adjusted if you change the nozzle "
-                                            + "head offsets later.</p><br/>"
-                                            + "<p>Press <strong>Accept</strong> to store the location.</p><br/>"
-                                            + "</html>";
+                                    return IssueText.ui("NozzleTip.ManualChange.Details",
+                                            "<html><p>Jog %s to a suitable location where you can manually exchange the nozzle "
+                                            + "tips.</p><br/><p>Even if you (plan to) use an automatic nozzle tip changer, it is "
+                                            + "useful to have this location definied, in case you want to disable automatic changing "
+                                            + "temporarily.</p><br/><p>Often it is best to move Z all the way up so the tip is well "
+                                            + "reachable. On some head designs the uppermost Z position is blocked by a limiter, so "
+                                            + "it is the best position to apply the necessary force when inserting the nozzle "
+                                            + "tip.</p><br/><p>Note for experts: the captured location will be automatically adjusted"
+                                            + " if you change the nozzle head offsets later.</p><br/><p>Press <strong>Accept</strong>"
+                                            + " to store the location.</p><br/></html>",
+                                            nozzle.getName());
                                 }
 
                                 @Override
@@ -139,8 +144,11 @@ public class NozzleTipSolutions implements Solutions.Subject  {
                         if (defaultNozzle == null) {
                             solutions.add(new Solutions.PlainIssue(
                                     nozzleTip, 
-                                    "Nozzle tip "+nozzleTip.getName()+" has no compatible nozzle.", 
-                                    "Go to the nozzle(s) and enable the Compatible switches where appropriate.", 
+                                    IssueText.of("NozzleTip.Incompatible.Issue",
+                                            "Nozzle tip %s has no compatible nozzle.",
+                                            nozzleTip.getName()),
+                                    IssueText.of("NozzleTip.Incompatible.Solution",
+                                            "Go to the nozzle(s) and enable the Compatible switches where appropriate."),
                                     Solutions.Severity.Error,
                                     "https://github.com/openpnp/openpnp/wiki/Setup-and-Calibration_Nozzle-Setup#nozzle-to-nozzle-tip-compatibility"));
                         }
@@ -171,8 +179,11 @@ public class NozzleTipSolutions implements Solutions.Subject  {
                     nozzleTip,
                     (ReferenceCamera) camera,
                     oldVisionDiameter,
-                    "Enable nozzle tip "+nozzleTip.getName()+" calibration.", 
-                    "Enable run-out, background and offset calibration for nozzle tip "+nozzleTip.getName()+".", 
+                    IssueText.of("NozzleTip.Enable.Issue", "Enable nozzle tip %s calibration.",
+                            nozzleTip.getName()),
+                    IssueText.of("NozzleTip.Enable.Solution",
+                            "Enable run-out, background and offset calibration for nozzle tip %s.",
+                            nozzleTip.getName()),
                     Solutions.Severity.Suggestion,
                     "https://github.com/openpnp/openpnp/wiki/Nozzle-Tip-Calibration-Setup") {
 
@@ -184,22 +195,25 @@ public class NozzleTipSolutions implements Solutions.Subject  {
 
                 @Override 
                 public String getExtendedDescription() {
-                    return "<html>"
-                            + "<p>It is recommended to enable nozzle tip calibration for run-out and precision camera offsets. "
-                            + "For more information, press the blue Info button (below) to open the Wiki.</p><br/>"
-                            + (nozzleTip != nozzle.getNozzleTip() ?
-                                    "<p>Load nozzle tip "+nozzleTip.getName()+" to nozzle "+nozzle.getName() + ".</p><br/>"
-                                    : "<p>Nozzle tip "+nozzleTip.getName()+" is already loaded on nozzle "+nozzle.getName() + ".</p><br/>")
-                            + "<p>Press the <strong>Center Nozzle</strong> button (below) to center nozzle "+nozzle.getName()
-                            +" over the camera "+camera.getName()+".</p><br/>"
-                            + "<p>Adjust the <strong>Feature diameter</strong> up and down and see if it is detected right in the "
-                            + "camera view. A green circle and cross-hairs should appear and hug the wanted contour. "
-                            + "Zoom the camera using the scroll-wheel. Make sure to target a circular edge that can be detected "
-                            + "consistently even when seen from the side. This means it has to be a rather sharp-angled edge. "
-                            + "To eliminate nozzle and camera tilt errors, choose a contour that is lowest in Z on the nozzle tip. "
-                            + "Typically, the air bore contour is targeted.</p><br/>"
-                            + "<p>Then press Accept to enable and perform the nozzle tip calibration.</p>"
-                            + "</html>";
+                    return IssueText.ui("NozzleTip.Enable.Details",
+                            "<html><p>It is recommended to enable nozzle tip calibration for run-out and precision "
+                            + "camera offsets. For more information, press the blue Info button (below) to open the "
+                            + "Wiki.</p><br/>%1$s<p>Press the <strong>Center Nozzle</strong> button (below) to center"
+                            + " nozzle %2$s over the camera %3$s.</p><br/><p>Adjust the <strong>Feature "
+                            + "diameter</strong> up and down and see if it is detected right in the camera view. A "
+                            + "green circle and cross-hairs should appear and hug the wanted contour. Zoom the camera"
+                            + " using the scroll-wheel. Make sure to target a circular edge that can be detected "
+                            + "consistently even when seen from the side. This means it has to be a rather "
+                            + "sharp-angled edge. To eliminate nozzle and camera tilt errors, choose a contour that "
+                            + "is lowest in Z on the nozzle tip. Typically, the air bore contour is "
+                            + "targeted.</p><br/><p>Then press Accept to enable and perform the nozzle tip "
+                            + "calibration.</p></html>",
+                            (nozzleTip != nozzle.getNozzleTip()
+                            ? IssueText.ui("NozzleTip.Enable.Load", "<p>Load nozzle tip %s to nozzle %s.</p><br/>",
+                                    nozzleTip.getName(), nozzle.getName())
+                            : IssueText.ui("NozzleTip.Enable.Loaded", "<p>Nozzle tip %s is already loaded on nozzle %s.</p><br/>",
+                                    nozzleTip.getName(), nozzle.getName())), nozzle.getName(),
+                            camera.getName());
                 }
 
                 @Override
@@ -208,15 +222,18 @@ public class NozzleTipSolutions implements Solutions.Subject  {
                     Solutions.Issue.CustomProperty[] props0 = new Solutions.Issue.CustomProperty[] {
                             nozzleTipLoadActionProperty(this, nozzle, nozzleTip),
                             new Solutions.Issue.ActionProperty( 
-                                    "", "Center nozzle "+nozzle.getName()+" over camera "+camera.getName()) {
+                                    "", IssueText.ui("NozzleTip.Center.ToolTip", "Center nozzle %s over camera %s",
+                                            nozzle.getName(), camera.getName())) {
                                 @Override
                                 public Action get() {
-                                    return new AbstractAction("Center Nozzle", Icons.centerTool) {
+                                    return new AbstractAction(IssueText.ui("NozzleTip.Center", "Center Nozzle"), Icons.centerTool) {
                                         @Override
                                         public void actionPerformed(ActionEvent e) {
                                             UiUtils.submitUiMachineTask(() -> {
                                                 if (nozzleTip != nozzle.getNozzleTip()) {
-                                                    throw new Exception("The nozzle tip "+nozzleTip.getName()+" is not loaded on nozzle "+nozzle.getName()+".");
+                                                    throw new Exception(IssueText.ui("NozzleTip.NotLoaded",
+                                                            "The nozzle tip %s is not loaded on nozzle %s.",
+                                                            nozzleTip.getName(), nozzle.getName()));
                                                 }
                                                 MovableUtils.moveToLocationAtSafeZ(nozzle, camera.getLocation(nozzle));
                                                 MovableUtils.fireTargetedUserAction(nozzle);
@@ -233,7 +250,9 @@ public class NozzleTipSolutions implements Solutions.Subject  {
                 public void setState(Solutions.State state) throws Exception {
                     if (state == State.Solved) {
                         if (nozzleTip != nozzle.getNozzleTip()) {
-                            throw new Exception("The nozzle tip "+nozzleTip.getName()+" is not loaded on nozzle "+nozzle.getName()+".");
+                            throw new Exception(IssueText.ui("NozzleTip.NotLoaded",
+                                    "The nozzle tip %s is not loaded on nozzle %s.",
+                                    nozzleTip.getName(), nozzle.getName()));
                         }
                         final State oldState = getState();
                         UiUtils.submitUiMachineTask(
@@ -274,36 +293,50 @@ public class NozzleTipSolutions implements Solutions.Subject  {
             if (nozzleTip.getMaxPickTolerance().compareTo(new Length(1.0, LengthUnit.Millimeters)) > 0) {
                 solutions.add(new Solutions.PlainIssue(
                         nozzleTip, 
-                        "Nozzle tip "+nozzleTip.getName()+" has a large Max. Pick Tolerance of "+lengthConverter.convertForward(nozzleTip.getMaxPickTolerance())+".",
-                        "Set the Max. Pick Tolerance to the actual pick errors you expect. "
-                        + "Press the blue info button (below) for more information.",
+                        IssueText.of("NozzleTip.Tolerance.Issue",
+                                "Nozzle tip %1$s has a large Max. Pick Tolerance of %2$s.",
+                                nozzleTip.getName(), lengthConverter.convertForward(nozzleTip.getMaxPickTolerance())),
+                        IssueText.of("NozzleTip.Tolerance.Solution",
+                                "Set the Max. Pick Tolerance to the actual pick errors you expect. Press the blue info "
+                                + "button (below) for more information."),
                         Severity.Error,
                         "https://github.com/openpnp/openpnp/wiki/Setup-and-Calibration_Nozzle-Setup#nozzle-tip-configuration"));
             }
             else if (nozzleTip.getMinPartDiameter().compareTo(nozzleTip.getMaxPickTolerance().multiply(2)) <= 0) {
                 solutions.add(new Solutions.PlainIssue(
                         nozzleTip, 
-                        "Nozzle tip "+nozzleTip.getName()+" has an invalid Min. Part Diameter of "+lengthConverter.convertForward(nozzleTip.getMinPartDiameter())+".",
-                        "Make the Min. Part Diameter at least as big as the nozzle tip air bore plus two times the Max. Pick Tolerance of "
-                        + lengthConverter.convertForward(nozzleTip.getMaxPickTolerance())+". "
-                        + "Press the blue info button (below) for more information.",
+                        IssueText.of("NozzleTip.MinDiameter.Issue",
+                                "Nozzle tip %1$s has an invalid Min. Part Diameter of %2$s.",
+                                nozzleTip.getName(), lengthConverter.convertForward(nozzleTip.getMinPartDiameter())),
+                        IssueText.of("NozzleTip.MinDiameter.Solution",
+                                "Make the Min. Part Diameter at least as big as the nozzle tip air bore plus two times "
+                                + "the Max. Pick Tolerance of %s. Press the blue info button (below) for more "
+                                + "information.",
+                                lengthConverter.convertForward(nozzleTip.getMaxPickTolerance())),
                         Severity.Error,
                         "https://github.com/openpnp/openpnp/wiki/Setup-and-Calibration_Nozzle-Setup#nozzle-tip-configuration"));
             }
             else if (nozzleTip.getMinPartDiameter().compareTo(nozzleTip.getMaxPartDiameter()) >= 0) {
                 solutions.add(new Solutions.PlainIssue(
                         nozzleTip, 
-                        "Nozzle tip "+nozzleTip.getName()+" has a Max. Part Diameter that is not larger than the Min. Part Diameter.",
-                        "Make sure the Max. Part Diameter is larger than the Min. Part Diameter. "
-                        + "Press the blue info button (below) for more information.",
+                        IssueText.of("NozzleTip.MaxDiameter.Issue",
+                                "Nozzle tip %s has a Max. Part Diameter that is not larger than the Min. Part Diameter.",
+                                nozzleTip.getName()),
+                        IssueText.of("NozzleTip.MaxDiameter.Solution",
+                                "Make sure the Max. Part Diameter is larger than the Min. Part Diameter. Press the blue"
+                                + " info button (below) for more information."),
                         Severity.Error,
                         "https://github.com/openpnp/openpnp/wiki/Setup-and-Calibration_Nozzle-Setup#nozzle-tip-configuration"));
             }
             if (oldBackgroundCalibrationMethod == BackgroundCalibrationMethod.None) {
                 solutions.add(new Solutions.Issue(
                         nozzleTip, 
-                        "Set background calibration method for "+nozzleTip.getName()+".", 
-                        "Depending on the type of nozzle tip or shade, select the proper background calibration.", 
+                        IssueText.of("NozzleTip.Background.Issue",
+                                "Set background calibration method for %s.",
+                                nozzleTip.getName()),
+                        IssueText.of("NozzleTip.Background.Solution",
+                                "Depending on the type of nozzle tip or shade, select the proper background "
+                                + "calibration."),
                         Solutions.Severity.Suggestion,
                         "https://github.com/openpnp/openpnp/wiki/Nozzle-Tip-Background-Calibration") {
 
@@ -314,19 +347,21 @@ public class NozzleTipSolutions implements Solutions.Subject  {
 
                     @Override 
                     public String getExtendedDescription() {
-                        return "<html>"
-                                + "<p>Select the proper background calibration.</p><br/>"
-                                + "<p><strong color=\"red\">CAUTION</strong>: Nozzle "+nozzle.getName()+" will move over camera "
-                                + camera.getName()+" and perform a new nozzle tip calibration calibration, including the enabled "
-                                + "background calibration. Any problems will be indicated with purple highlights.</p><br/>"
-                                + "<p>When ready, press Accept.</p>"
-                                + (getState() == State.Solved ? 
-                                        "<br/><h4>Results</h4>"
-                                        + "<p style=\"max-width: 40em\">"+nozzleTip.getCalibration().getBackgroundDiagnostics()
-                                        .replace("<html>", "").replace("</html>", "").replace("<hr/>", "<br/>")+"</p><br/>" 
-                                        + "<p>More information on the Calibration tab of nozzle tip "+nozzleTip.getName()+".</p>"
-                                        : "")
-                                + "</html>";
+                        return IssueText.ui("NozzleTip.Background.Details",
+                                "<html><p>Select the proper background calibration.</p><br/><p><strong "
+                                + "color=\"red\">CAUTION</strong>: Nozzle %1$s will move over camera %2$s and perform a new"
+                                + " nozzle tip calibration calibration, including the enabled background calibration. Any"
+                                + " problems will be indicated with purple highlights.</p><br/><p>When ready, press "
+                                + "Accept.</p>%3$s</html>",
+                                nozzle.getName(), camera.getName(),
+                                (getState() == State.Solved
+                                ? IssueText.ui("NozzleTip.Background.Results",
+                                        "<br/><h4>Results</h4><p style=\"max-width: 40em\">%s</p><br/>"
+                                                + "<p>More information on the Calibration tab of nozzle tip %s.</p>",
+                                        nozzleTip.getCalibration().getBackgroundDiagnostics()
+                                                .replace("<html>", "").replace("</html>", "").replace("<hr/>", "<br/>"),
+                                        nozzleTip.getName())
+                                : ""));
                     }
 
                     @Override
@@ -340,17 +375,15 @@ public class NozzleTipSolutions implements Solutions.Subject  {
                     public Solutions.Issue.Choice[] getChoices() {
                         return new Solutions.Issue.Choice[] {
                                 new Solutions.Issue.Choice(BackgroundCalibrationMethod.BrightnessAndKeyColor, 
-                                        "<html><h3>Brighness and Key-Color</h3>"
-                                                + "<p>The nozzle tip and/or background (shade) is color-keyed "
-                                                + "so computer vision can robustly distinguish background pixels from "
-                                                + "foreground pixels (\"green-screening\"). Use for green Juki style nozzles.</p>"
-                                                + "</html>",
+                                        IssueText.ui("NozzleTip.Background.KeyColor",
+                                                "<html><h3>Brighness and Key-Color</h3><p>The nozzle tip and/or background (shade) is "
+                                                + "color-keyed so computer vision can robustly distinguish background pixels from "
+                                                + "foreground pixels (\"green-screening\"). Use for green Juki style nozzles.</p></html>"),
                                                 null),
                                 new Solutions.Issue.Choice(BackgroundCalibrationMethod.Brightness, 
-                                        "<html><h3>Brightness</h3>"
-                                                + "<p>The background is just dark, the foreground is distinguished by "
-                                                + "brighness only.</p><br/>"
-                                                + "</html>",
+                                        IssueText.ui("NozzleTip.Background.Brightness",
+                                                "<html><h3>Brightness</h3><p>The background is just dark, the foreground is "
+                                                + "distinguished by brighness only.</p><br/></html>"),
                                                 null),
                         };
                     }
@@ -362,7 +395,9 @@ public class NozzleTipSolutions implements Solutions.Subject  {
                                         (BackgroundCalibrationMethod) getChoice() : oldBackgroundCalibrationMethod);
                         if (state == State.Solved) {
                             if (nozzleTip != nozzle.getNozzleTip()) {
-                                throw new Exception("The nozzle tip "+nozzleTip.getName()+" is not loaded on nozzle "+nozzle.getName()+".");
+                                throw new Exception(IssueText.ui("NozzleTip.NotLoaded",
+                                        "The nozzle tip %s is not loaded on nozzle %s.",
+                                        nozzleTip.getName(), nozzle.getName()));
                             }
                             UiUtils.submitUiMachineTask(() -> {
                                 nozzleTip.getCalibration().calibrate((ReferenceNozzle) nozzle);
@@ -384,15 +419,19 @@ public class NozzleTipSolutions implements Solutions.Subject  {
     protected Solutions.Issue.ActionProperty nozzleTipLoadActionProperty(Solutions.Issue issue, Nozzle nozzle,
             ReferenceNozzleTip nozzleTip) {
         return issue.new ActionProperty( 
-                "", "Load nozzle tip "+nozzleTip.getName()+" on "+nozzle.getName()) {
+                "", IssueText.ui("NozzleTip.Load.ToolTip", "Load nozzle tip %s on %s",
+                        nozzleTip.getName(), nozzle.getName())) {
             @Override
             public Action get() {
-                return new AbstractAction("Load Nozzle Tip "+nozzleTip.getName(), Icons.nozzleTipLoad) {
+                return new AbstractAction(IssueText.ui("NozzleTip.Load",
+                        "Load Nozzle Tip %s", nozzleTip.getName()), Icons.nozzleTipLoad) {
                     @Override
                     public void actionPerformed(ActionEvent e) {
                         UiUtils.submitUiMachineTask(() -> {
                             if (nozzleTip == nozzle.getNozzleTip()) {
-                                throw new Exception("The nozzle tip "+nozzleTip.getName()+" is already loaded on nozzle "+nozzle.getName()+".");
+                                throw new Exception(IssueText.ui("NozzleTip.AlreadyLoaded",
+                                        "The nozzle tip %s is already loaded on nozzle %s.",
+                                        nozzleTip.getName(), nozzle.getName()));
                             }
                             nozzle.loadNozzleTip(nozzleTip);
                         });

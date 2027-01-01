@@ -30,6 +30,7 @@ import org.openpnp.machine.reference.ReferenceActuator;
 import org.openpnp.machine.reference.driver.GcodeDriver;
 import org.openpnp.machine.reference.driver.GcodeDriver.CommandType;
 import org.openpnp.model.Configuration;
+import org.openpnp.model.IssueText;
 import org.openpnp.model.Solutions;
 import org.openpnp.model.Solutions.Milestone;
 import org.openpnp.model.Solutions.Severity;
@@ -61,12 +62,39 @@ public class ActuatorSolutions implements Solutions.Subject {
         }
     }
 
+    // Keep the original qualifier for generated G-code and issue fingerprints.
+    private static IssueText qualifierText(String qualifier) {
+        if (qualifier == null) {
+            return IssueText.literal("null");
+        }
+        switch (qualifier) {
+            case "camera light":
+                return IssueText.of("Actuator.Qualifier.CameraLight", "camera light");
+            case "camera switcher":
+                return IssueText.of("Actuator.Qualifier.CameraSwitcher", "camera switcher");
+            case "pump control":
+                return IssueText.of("Actuator.Qualifier.PumpControl", "pump control");
+            case "Z probe":
+                return IssueText.of("Actuator.Qualifier.ZProbe", "Z probe");
+            case "vacuum valve":
+                return IssueText.of("Actuator.Qualifier.VacuumValve", "vacuum valve");
+            case "blow off":
+                return IssueText.of("Actuator.Qualifier.BlowOff", "blow off");
+            case "vacuum sensing":
+                return IssueText.of("Actuator.Qualifier.VacuumSensing", "vacuum sensing");
+            default:
+                return IssueText.literal(qualifier);
+        }
+    }
+
     public static void findActuateIssues(Solutions solutions, Solutions.Subject holder, Actuator actuator, String qualifier, String uri) {
         if (actuator == null) {
             solutions.add(new Solutions.PlainIssue(
                     holder, 
-                    holder.getSubjectText()+" is missing a "+qualifier+" actuator.", 
-                    "Create and assign a "+qualifier+" actuator as described in the Wiki.", 
+                    IssueText.of("Actuator.Missing.issue",
+                            "%s is missing a %s actuator.", holder.getSubjectText(), qualifierText(qualifier)),
+                    IssueText.of("Actuator.Missing.solution",
+                            "Create and assign a %s actuator as described in the Wiki.", qualifierText(qualifier)),
                     Severity.Warning,
                     uri));
         }
@@ -138,16 +166,19 @@ public class ActuatorSolutions implements Solutions.Subject {
         if (actuator == null) {
             solutions.add(new Solutions.PlainIssue(
                     holder, 
-                    holder.getSubjectText()+" is missing a "+qualifier+" actuator.", 
-                    "Create and assign a "+qualifier+" actuator as described in the Wiki.", 
+                    IssueText.of("Actuator.Missing.issue",
+                            "%s is missing a %s actuator.", holder.getSubjectText(), qualifierText(qualifier)),
+                    IssueText.of("Actuator.Missing.solution",
+                            "Create and assign a %s actuator as described in the Wiki.", qualifierText(qualifier)),
                     Severity.Warning,
                     uri));
         }
         else if (actuator.getDriver() == null) {
             if (!actuator.isDriverless()) {solutions.add(new Solutions.PlainIssue(
                     actuator, 
-                    "The "+qualifier+" actuator "+actuator.getName()+" has no driver assigned.", 
-                    "Assign a driver as described in the Wiki.", 
+                    IssueText.of("Actuator.NoDriver.issue",
+                            "The %s actuator %s has no driver assigned.", qualifierText(qualifier), actuator.getName()),
+                    IssueText.of("Actuator.NoDriver.solution", "Assign a driver as described in the Wiki."),
                     Severity.Warning,
                     "https://github.com/openpnp/openpnp/wiki/Setup-and-Calibration%3A-Actuators#driver-assignment"));
             }
@@ -163,9 +194,13 @@ public class ActuatorSolutions implements Solutions.Subject {
                             qualifier,
                             commandType, 
                             (suggestions != null ? suggestions.get(commandType) : null), 
-                            "The "+qualifier+" actuator "+actuator.getName()+" has no "+commandType+" assigned.", 
-                            "Assign the "+(commandType.name().contains("REGEX") ? "regular expression":"command")
-                            +" to driver "+driver.getName()+" as described in the Wiki.", 
+                            IssueText.of("Actuator.NoCommand.issue",
+                                    "The %s actuator %s has no %s assigned.", qualifierText(qualifier), actuator.getName(), commandType),
+                            IssueText.of("Actuator.NoCommand.solution",
+                                    "Assign the %s to driver %s as described in the Wiki.",
+                                    commandType.name().contains("REGEX")
+                                    ? IssueText.of("Actuator.Regex", "regular expression")
+                                    : IssueText.of("Actuator.Command", "command"), driver.getName()),
                             Severity.Warning,
                             uri));
                 }
@@ -187,6 +222,13 @@ public class ActuatorSolutions implements Solutions.Subject {
         public ActuatorGcodeIssue(Subject subject, GcodeDriver driver, Solutions.Subject holder, String qualifier, 
                 CommandType commandType, String[] suggestions, 
                 String issue, String solution, Severity severity, String uri) {
+            this(subject, driver, holder, qualifier, commandType, suggestions,
+                    IssueText.literal(issue), IssueText.literal(solution), severity, uri);
+        }
+
+        public ActuatorGcodeIssue(Subject subject, GcodeDriver driver, Solutions.Subject holder, String qualifier,
+                CommandType commandType, String[] suggestions,
+                IssueText issue, IssueText solution, Severity severity, String uri) {
             super(subject, issue, solution, severity, uri);
             this.driver = driver;
             this.holder = holder;
@@ -195,24 +237,24 @@ public class ActuatorSolutions implements Solutions.Subject {
             this.suggestions = suggestions;
             oldGcode = driver.getCommand(actuator, commandType);
             newGcode = (oldGcode != null ? oldGcode : "");
-            suggestionToolTip = "<html>"
-                    + "Suggested templates for the <code>"+commandType+"</code>.<br/><br/>\n"
-                    + "<strong>CAUTION:</strong> You may need to adapt these to your specific <br/>\n"
-                    + holder.getSubjectText()+", controller and/or "+qualifier+".<br/>\n"
-                    + "Replace placeholders \u00BF with the proper numbers/letters/designators."
-                    + "</html>";
+            suggestionToolTip = IssueText.ui("Actuator.Template.tip",
+                    "<html>Suggested templates for the <code>%s</code>.<br/><br/>\n<strong>CAUTION:</strong> You "
+                            + "may need to adapt these to your specific <br/>\n%s, controller and/or %s.<br/>\nReplace "
+                            + "placeholders ¿ with the proper numbers/letters/designators.</html>",
+                    commandType, holder.getSubjectText(), qualifierText(qualifier));
         }
 
         @Override
         public void setState(Solutions.State state) throws Exception {
             if (state == State.Solved) {
                 if (newGcode.isEmpty()) {
-                    throw new Exception(commandType+" must not be empty");
+                    throw new Exception(IssueText.ui("Actuator.Command.empty", "%s must not be empty", commandType));
                 }
                 if (newGcode.contains("\u00BF")) {
-                    throw new Exception(commandType+" still contains placeholders \u00BF. "
-                            + "Please replace with the proper digits or letters specific to your "
-                            + "controller/"+qualifier+" configuration.");
+                    throw new Exception(IssueText.ui("Actuator.Command.placeholder",
+                            "%s still contains placeholders ¿. Please replace with the proper digits or letters specific "
+                                    + "to your controller/%s configuration.",
+                            commandType, qualifierText(qualifier)));
                 }
                 driver.setCommand(actuator, commandType, newGcode);
             }
@@ -235,7 +277,7 @@ public class ActuatorSolutions implements Solutions.Subject {
                 return new Solutions.Issue.CustomProperty[] {
                         new Solutions.Issue.MultiLineTextProperty(
                                 commandType.toString(),
-                                "The "+commandType+" for the "+actuator.getName()+".") {
+                                IssueText.ui("Actuator.Command.tip", "The %s for the %s.", commandType, actuator.getName())) {
 
                             @Override
                             public String get() {
@@ -260,8 +302,12 @@ public class ActuatorSolutions implements Solutions.Subject {
 
         protected MultiLineTextProperty booleanCommandProperty(boolean on) {
             return new Solutions.Issue.MultiLineTextProperty(
-                    "<html>"+(on ? "ON":"OFF")+"-Switching<br/>"+commandType.toString()+"</html>",
-                    "The "+(on ? "ON":"OFF")+"-switching "+commandType+" for the "+actuator.getName()+".") {
+                    IssueText.ui("Actuator.Switch.label",
+                            "<html>%s-Switching<br/>%s</html>",
+                            on ? IssueText.of("Actuator.On", "ON") : IssueText.of("Actuator.Off", "OFF"), commandType.toString()),
+                    IssueText.ui("Actuator.Switch.tip",
+                            "The %s-switching %s for the %s.",
+                            on ? IssueText.of("Actuator.On", "ON") : IssueText.of("Actuator.Off", "OFF"), commandType, actuator.getName())) {
 
                 @Override
                 public String get() {

@@ -31,6 +31,7 @@ import java.util.regex.Pattern;
 
 import org.openpnp.gui.support.Wizard;
 import org.openpnp.machine.reference.wizards.HttpActuatorConfigurationWizard;
+import org.openpnp.model.IssueText;
 import org.openpnp.model.Solutions;
 import org.openpnp.model.Solutions.Milestone;
 import org.openpnp.model.Solutions.Severity;
@@ -226,8 +227,9 @@ public class HttpActuator extends ReferenceActuator {
             if (this.readUrl.length() > 0 && this.regex.length() == 0) {
 
                 solutions.add(new Solutions.Issue(this,
-                        "A HTTPActuator with Read URL likely needs a regular Expression to parse the value.",
-                        "Set an example expression", Severity.Warning,
+                        IssueText.of("HttpActuator.ReadUrl.Issue",
+                                "A HTTPActuator with Read URL likely needs a regular Expression to parse the value."),
+                        IssueText.of("HttpActuator.ReadUrl.Solution", "Set an example expression"), Severity.Warning,
                         "https://github.com/openpnp/openpnp/wiki/HttpActuatorRead") {
 
                     @Override

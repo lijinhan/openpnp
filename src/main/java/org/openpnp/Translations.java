@@ -22,6 +22,11 @@ public class Translations {
         }
     }
 
+    /** For inline source strings that may not yet have a translation. */
+    public static String getStringOrDefault(String key, String fallback) {
+        return RESOURCE_BUNDLE.containsKey(key) ? RESOURCE_BUNDLE.getString(key) : fallback;
+    }
+
     public static class UTF8Control extends ResourceBundle.Control {
         public ResourceBundle newBundle
                 (String baseName, Locale locale, String format, ClassLoader loader, boolean reload)

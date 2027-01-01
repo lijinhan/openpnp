@@ -36,6 +36,7 @@ import org.openpnp.model.AxesLocation;
 import org.openpnp.model.Length;
 import org.openpnp.model.LengthUnit;
 import org.openpnp.model.Location;
+import org.openpnp.model.IssueText;
 import org.openpnp.model.Solutions;
 import org.openpnp.model.Solutions.Issue;
 import org.openpnp.model.Solutions.Milestone;
@@ -70,19 +71,19 @@ public class KinematicSolutions implements Solutions.Subject {
             if (! machine.isHomed()) {
                 solutions.add(new Solutions.Issue(
                         machine, 
-                        "To continue, the machine must be enabled and homed.", 
-                        "Home the machine now.",
+                        IssueText.of("Kinematic.Home.Issue",
+                                "To continue, the machine must be enabled and homed."),
+                        IssueText.of("Kinematic.Home.Solution", "Home the machine now."),
                         Severity.Fundamental,
                         "https://github.com/openpnp/openpnp/wiki/User-Manual#machine-controls") {
 
                     @Override 
                     public String getExtendedDescription() {
-                        return "<html>"
-                                + "<p>You must be sure that your machine supports the homing command with the "
-                                + "proper axis end-switches wired and configured.</p><br/>"
-                                + "<p>Press <strong>Accept</strong> to perform the homing.</p><br/>"
-                                + "<p>Afterwards, press <strong>Find Issues & Solutions</strong> again.</p>"
-                                + "</html>";
+                        return IssueText.ui("Kinematic.Home.Details",
+                                "<html><p>You must be sure that your machine supports the homing command with the "
+                                + "proper axis end-switches wired and configured.</p><br/><p>Press "
+                                + "<strong>Accept</strong> to perform the homing.</p><br/><p>Afterwards, press "
+                                + "<strong>Find Issues & Solutions</strong> again.</p></html>");
                     }
 
                     @Override
@@ -116,8 +117,10 @@ public class KinematicSolutions implements Solutions.Subject {
                         final boolean oldDynamicSafeZ = refNozzle.isEnableDynamicSafeZ();
                         Issue issue = new Solutions.Issue(
                                 nozzle, 
-                                "Dynamic Safe Z for "+nozzle.getName()+".", 
-                                "Decide whether "+nozzle.getName()+" has dynamic Safe Z or not.", 
+                                IssueText.of("Kinematic.DynamicZ.Issue", "Dynamic Safe Z for %s.", nozzle.getName()),
+                                IssueText.of("Kinematic.DynamicZ.Solution",
+                                        "Decide whether %s has dynamic Safe Z or not.",
+                                        nozzle.getName()),
                                 Solutions.Severity.Fundamental,
                                 "https://github.com/openpnp/openpnp/wiki/Kinematic-Solutions#dynamic-safe-z") {
                             {
@@ -127,20 +130,18 @@ public class KinematicSolutions implements Solutions.Subject {
                             public Solutions.Issue.Choice[] getChoices() {
                                 return new Solutions.Issue.Choice[] {
                                         new Solutions.Issue.Choice(true, 
-                                                "<html><h3>Dynamic Safe Z</h3>"
-                                                        + "<p>If a part is on the nozzle, the nozzle is lifted to Safe Z <strong>+</strong> part height.</p><br/>"
-                                                        + "<p>Safe Z must only account for the tallest obstacle.</p><br/>"
-                                                        + "<p>This will result in faster, more optimized machine motion.</p><br/>"
-                                                        + "<p><strong>Recommended.</strong>.</p><br/>"
-                                                        + "</html>",
+                                                IssueText.ui("Kinematic.DynamicZ.Dynamic",
+                                                        "<html><h3>Dynamic Safe Z</h3><p>If a part is on the nozzle, the nozzle is lifted to "
+                                                        + "Safe Z <strong>+</strong> part height.</p><br/><p>Safe Z must only account for the "
+                                                        + "tallest obstacle.</p><br/><p>This will result in faster, more optimized machine "
+                                                        + "motion.</p><br/><p><strong>Recommended.</strong>.</p><br/></html>"),
                                                         Icons.safeZDynamic),
                                         new Solutions.Issue.Choice(false, 
-                                                "<html><h3>Fixed Safe Z</h3>"
-                                                        + "<p>Safe Z is always at a fixed level.</p><br/>"
-                                                        + "<p>Safe Z must account for <em>both</em> the tallest "
-                                                        + "obstacle <em>and</em> the tallest part on the nozzle.</p><br/>"
-                                                        + "<p>This will result in slower, less optimized machine motion.</p>"
-                                                        + "</html>",
+                                                IssueText.ui("Kinematic.DynamicZ.Fixed",
+                                                        "<html><h3>Fixed Safe Z</h3><p>Safe Z is always at a fixed level.</p><br/><p>Safe Z "
+                                                        + "must account for <em>both</em> the tallest obstacle <em>and</em> the tallest part on "
+                                                        + "the nozzle.</p><br/><p>This will result in slower, less optimized machine "
+                                                        + "motion.</p></html>"),
                                                         Icons.safeZFixed),
                                 };
                             }
@@ -192,8 +193,12 @@ public class KinematicSolutions implements Solutions.Subject {
                                         && axisZ.getSafeZoneLow().compareTo(axisZ.getSafeZoneHigh()) > 0) {
                                         solutions.add(new Solutions.Issue(
                                                 axisZ, 
-                                                "Invalid Safe Z Zone on "+axisZ.getName()+".", 
-                                                "The Safe Z Zone of "+axisZ.getName()+" is invalid (lower limit > higher limit). Start fresh configuration.", 
+                                                IssueText.of("Kinematic.InvalidZone.Issue", "Invalid Safe Z Zone on %s.",
+                                                        axisZ.getName()),
+                                                IssueText.of("Kinematic.InvalidZone.Solution",
+                                                        "The Safe Z Zone of %s is invalid (lower limit > higher limit). Start fresh "
+                                                        + "configuration.",
+                                                        axisZ.getName()),
                                                 Solutions.Severity.Error,
                                                 "https://github.com/openpnp/openpnp/wiki/Machine-Axes#kinematic-settings--axis-limits") {
                                             @Override
@@ -209,18 +214,24 @@ public class KinematicSolutions implements Solutions.Subject {
                                             && hm.getSafeZ().convertToUnits(LengthUnit.Millimeters).getValue() > 2.0) {
                                             solutions.add(new Solutions.PlainIssue(
                                                     hm,
-                                                    "Unconventional Z Axis on "+hm.getName()+".",
-                                                    "The Safe Z of "+hm.getName()+" is positive, which is unconventional. "+
-                                                    "OpenPnp typically uses Z coordinates that have Z=0 when the nozzle is retracted, with the PCB surface in the negative Z range. "+
-                                                    "Please read the Wiki to understand the implications of not following this convention.",
+                                                    IssueText.of("Kinematic.PositiveZ.Issue", "Unconventional Z Axis on %s.",
+                                                            hm.getName()),
+                                                    IssueText.of("Kinematic.PositiveZ.Solution",
+                                                            "The Safe Z of %s is positive, which is unconventional. OpenPnp typically uses Z "
+                                                            + "coordinates that have Z=0 when the nozzle is retracted, with the PCB surface in the "
+                                                            + "negative Z range. Please read the Wiki to understand the implications of not following"
+                                                            + " this convention.",
+                                                            hm.getName()),
                                                     Solutions.Severity.Warning,
                                                     "https://github.com/openpnp/openpnp/wiki/Machine-Axes#a-word-about-z-coordinates"));
                                         }
 
                                         safeZSolved = solutions.add(new Solutions.Issue(
                                                 hm, 
-                                                "Set Safe Z of "+hm.getName()+".", 
-                                                "Jog "+hm.getName()+" over the tallest obstacle and capture.", 
+                                                IssueText.of("Kinematic.CaptureZ.Issue", "Set Safe Z of %s.", hm.getName()),
+                                                IssueText.of("Kinematic.CaptureZ.Solution",
+                                                        "Jog %s over the tallest obstacle and capture.",
+                                                        hm.getName()),
                                                 Solutions.Severity.Fundamental,
                                                 "https://github.com/openpnp/openpnp/wiki/Kinematic-Solutions#capture-safe-z") {
 
@@ -231,20 +242,21 @@ public class KinematicSolutions implements Solutions.Subject {
 
                                             @Override 
                                             public String getExtendedDescription() {
-                                                return "<html>"
-                                                        + "<p>Jog "+hm.getName()+" over the tallest obstacle on your machine, "
-                                                                + "including the the tallest parts that may be placed on the PCB.</p><br/>"
-                                                        + "<p>Then lower it down so it still has sufficient clearance"
-                                                        + (partClearance ? " even with the tallest part on the nozzle" : "")
-                                                        + ".</p><br/>"
-                                                        + "<p>Then press Accept to capture the Safe Z.</p>"
-                                                        + (head.getNozzles().size() > 1 ? 
-                                                                "<br/><p>Note: optimizing Safe Z will improve your overall motion speed, "
-                                                                + "however your nozzles may appear unbalanced and they will sometimes see-saw "
-                                                                + "during motion. If you rather prefer a strictly symmetric appearance, you might "
-                                                                + "want to dismiss this solution, and setup Safe Z manually.</p>":
-                                                            "")
-                                                        + "</html>";
+                                                String clearance = partClearance
+                                                        ? IssueText.ui("Kinematic.CaptureZ.Clearance",
+                                                                " even with the tallest part on the nozzle") : "";
+                                                String note = head.getNozzles().size() > 1
+                                                        ? IssueText.ui("Kinematic.CaptureZ.Multiple",
+                                                                "<br/><p>Note: optimizing Safe Z will improve your overall motion speed, however your "
+                                                                + "nozzles may appear unbalanced and they will sometimes see-saw during motion. If you "
+                                                                + "rather prefer a strictly symmetric appearance, you might want to dismiss this "
+                                                                + "solution, and setup Safe Z manually.</p>") : "";
+                                                return IssueText.ui("Kinematic.CaptureZ.Details",
+                                                        "<html><p>Jog %1$s over the tallest obstacle on your machine, including the the tallest"
+                                                        + " parts that may be placed on the PCB.</p><br/><p>Then lower it down so it still has "
+                                                        + "sufficient clearance%2$s.</p><br/><p>Then press Accept to capture the Safe "
+                                                        + "Z.</p>%3$s</html>",
+                                                        hm.getName(), clearance, note);
                                             }
 
                                             @Override
@@ -332,40 +344,40 @@ public class KinematicSolutions implements Solutions.Subject {
                     final Length oldCamWheelRadius = cam1Axis.getCamWheelRadius();
                     final Length oldCamWheelGap = cam1Axis.getCamWheelGap();
                     if (oldCamWheelRadius.getValue() != 0 || oldCamWheelGap.getValue() != 0) {
+                        IssueText wheelSettings = oldCamWheelRadius.getValue() == 0
+                                ? IssueText.of("Kinematic.Cam.Gap", "wheel gap, ")
+                                : oldCamWheelGap.getValue() == 0
+                                        ? IssueText.of("Kinematic.Cam.Radius", "wheel radius, ")
+                                        : IssueText.of("Kinematic.Cam.Both", "wheel radius, wheel gap, ");
                         solutions.add(new Solutions.Issue(
-                                cam1Axis, 
-                                "Deprecated cam transform on axis "+cam1Axis.getName()+" detected.", 
-                                "Remove cam transform axis "+cam1Axis.getName()+" "
-                                        + (oldCamWheelRadius.getValue() != 0 ? "wheel radius, " : "")
-                                        + (oldCamWheelGap.getValue() != 0 ? "wheel gap, " : "")
-                                        + "and compensate in nozzle offset.", 
+                                cam1Axis,
+                                IssueText.of("Kinematic.Cam.Issue",
+                                        "Deprecated cam transform on axis %s detected.", cam1Axis.getName()),
+                                IssueText.of("Kinematic.Cam.Solution",
+                                        "Remove cam transform axis %s %sand compensate in nozzle offset.",
+                                        cam1Axis.getName(), wheelSettings),
                                 Solutions.Severity.Warning,
                                 "https://github.com/openpnp/openpnp/wiki/Transformed-Axes#referencecamcounterclockwiseaxis") {
 
                             @Override 
                             public String getExtendedDescription() {
-                                return "<html>"
-                                        + "<p>The cam transform on axis "+cam1Axis.getName()+" with non-zero "
-                                                + (oldCamWheelRadius.getValue() != 0 ? "wheel radius, " : "")
-                                                + (oldCamWheelGap.getValue() != 0 ? "wheel gap, " : "")
-                                                +" is deprecated.</p><br/>"
-                                                + "<p><strong color=\"red\">CAUTION:</strong> These offsets will create problems when "
-                                                + "Issues & Solutions wants to (re-)reference the Z coordinate system later. Failing "
-                                                + "to accept this solution may ultimately lead to a dead end in the machine setup "
-                                                + "process.</p><br/>"
-                                                + "<p>Press <strong>Accept</strong> to remove the "
-                                                + (oldCamWheelRadius.getValue() != 0 ? "wheel radius, " : "")
-                                                + (oldCamWheelGap.getValue() != 0 ? "wheel gap, " : "")
-                                                + "as recommended."
-                                                + (hm1 != null || hm2 != null ?
-                                                        "</p><br/>"
-                                                        + "<p><strong>Note:</strong> this change will be compensated in the Z head offset of "
-                                                        + (hm1 != null ? hm1.getClass().getSimpleName()+" "+hm1.getName()+", " : "")
-                                                        + (hm2 != null ? hm2.getClass().getSimpleName()+" "+hm2.getName()+", " : "")
-                                                        + "so that Z coordinates captured before effectively remain the same.":
-                                                        "")
-                                                + "</p>"
-                                        + "</html>";
+                                String note = hm1 != null || hm2 != null
+                                        ? IssueText.ui("Kinematic.Cam.Compensation",
+                                                "</p><br/><p><strong>Note:</strong> this change will be compensated in the Z head offset of "
+                                                + "%s%sso that Z coordinates captured before effectively remain the same.",
+                                                hm1 != null ? IssueText.of("Kinematic.Cam.Tool", "%s %s, ",
+                                                        hm1.getClass().getSimpleName(), hm1.getName()) : "",
+                                                hm2 != null ? IssueText.of("Kinematic.Cam.Tool", "%s %s, ",
+                                                        hm2.getClass().getSimpleName(), hm2.getName()) : "")
+                                        : "";
+                                return IssueText.ui("Kinematic.Cam.Details",
+                                        "<html><p>The cam transform on axis %1$s with non-zero %2$s is deprecated.</p><br/>"
+                                        + "<p><strong color=\"red\">CAUTION:</strong> These offsets will create problems when "
+                                        + "Issues & Solutions wants to (re-)reference the Z coordinate system later. Failing "
+                                        + "to accept this solution may ultimately lead to a dead end in the machine setup "
+                                        + "process.</p><br/>"
+                                        + "<p>Press <strong>Accept</strong> to remove the %2$sas recommended.%3$s</p></html>",
+                                        cam1Axis.getName(), wheelSettings, note);
                             }
 
                             @Override
@@ -428,12 +440,17 @@ public class KinematicSolutions implements Solutions.Subject {
                         final Length oldLimitLow = controllerAxis.getSoftLimitLow();
                         final Length oldLimitHigh = controllerAxis.getSoftLimitHigh();  
                         for (boolean limitLow : new Boolean[] {true, false}) {
-                            String qualifier = limitLow ? "low side" : "high side";
+                            IssueText qualifier = limitLow
+                                    ? IssueText.of("Kinematic.Limit.Low", "low side")
+                                    : IssueText.of("Kinematic.Limit.High", "high side");
                             if (!(limitLow ? controllerAxis.isSoftLimitLowEnabled() : controllerAxis.isSoftLimitHighEnabled())) {
                                 solutions.add(new Solutions.Issue(
                                         controllerAxis, 
-                                        "Set the "+qualifier+" soft limit of "+controllerAxis.getName()+".", 
-                                        "Move axis "+controllerAxis.getName()+" to the "+qualifier+" soft limit and capture.", 
+                                        IssueText.of("Kinematic.Limit.Issue", "Set the %1$s soft limit of %2$s.",
+                                                qualifier, controllerAxis.getName()),
+                                        IssueText.of("Kinematic.Limit.Solution",
+                                                "Move axis %1$s to the %2$s soft limit and capture.",
+                                                controllerAxis.getName(), qualifier),
                                         Solutions.Severity.Suggestion,
                                         "https://github.com/openpnp/openpnp/wiki/Kinematic-Solutions#capture-soft-limits") {
 
@@ -444,14 +461,13 @@ public class KinematicSolutions implements Solutions.Subject {
 
                                     @Override 
                                     public String getExtendedDescription() {
-                                        return "<html>"
-                                                + "<p>Move axis "+controllerAxis.getName()+" to the "+qualifier+" soft limit.</p><br/>"
-                                                + "<p>Jog "+controllerAxis.getType().getDefaultLetter()+" of "
-                                                + hm.getClass().getSimpleName()+" "+hm.getName()+" to do so.</p><br/>"
-                                                + "<p>If the axis has a limit switch, use a position close to it but still safe "
-                                                + "to not trigger the switch by accident.</p><br/>"
-                                                + "<p>Then press Accept to capture the lower soft limit.</p>"
-                                                + "</html>";
+                                        return IssueText.ui("Kinematic.Limit.Details",
+                                                "<html><p>Move axis %1$s to the %2$s soft limit.</p><br/><p>Jog %3$s of %4$s %5$s to do"
+                                                + " so.</p><br/><p>If the axis has a limit switch, use a position close to it but still "
+                                                + "safe to not trigger the switch by accident.</p><br/><p>Then press Accept to capture "
+                                                + "the lower soft limit.</p></html>",
+                                                controllerAxis.getName(), qualifier, controllerAxis.getType().getDefaultLetter(),
+                                                hm.getClass().getSimpleName(), hm.getName());
                                     }
 
                                     @Override
@@ -515,28 +531,34 @@ public class KinematicSolutions implements Solutions.Subject {
                     if (signum2*signum1 == -1) {
                         solutions.add(new Solutions.PlainIssue(
                                 nt, 
-                                "Nozzle "+nozzle.getName()+" with tip "+nt.getName()+" Safe Z Zone violation.", 
-                                "With dynamic safe Z, the Max. Part Height of each compatible nozzle tip must be smaller than the axis "+rawAxisZ.getName()+" Safe Z Zone.", 
+                                IssueText.of("Kinematic.TipZone.Issue",
+                                        "Nozzle %1$s with tip %2$s Safe Z Zone violation.",
+                                        nozzle.getName(), nt.getName()),
+                                IssueText.of("Kinematic.TipZone.Solution",
+                                        "With dynamic safe Z, the Max. Part Height of each compatible nozzle tip must be "
+                                        + "smaller than the axis %s Safe Z Zone.",
+                                        rawAxisZ.getName()),
                                 Severity.Error,
                                 "https://github.com/openpnp/openpnp/wiki/Kinematic-Solutions#dynamic-safe-z-zone") {
 
                                     @Override
                                     public String getExtendedDescription() {
-                                        return "<html>"
-                                                + "<p>With <strong>Dynamic Safe Z</strong> enabled, the nozzle needs a head-room, the so-called Safe Z Zone "
-                                                + "to lift the nozzle higher with taller parts. The maximum expected part height is specified on the "
-                                                + "nozzle tip <strong>Max. Part Height</strong>.</p><br/>"
-                                                + "<p>Nozzle "+nozzle.getName()+" with compatible tip "+nt.getName()+" has a <strong>Max. Part Height</strong> of "
-                                                + lengthConverter.convertForward(maxHeight)+" which is larger than the Safe Z Zone of "
-                                                + lengthConverter.convertForward(zone)+". Note, the safe Z Zone is configured on the "+rawAxisZ.getName()+" axis "
-                                                + "to reach from "+lengthConverter.convertForward(rawAxisZ.getSafeZoneLow())+" to "
-                                                + lengthConverter.convertForward(rawAxisZ.getSafeZoneHigh())+" in (untransformed) coordinates.</p><br/>"
-                                                + "<p>Please either enlarge the Safe Z Zone, by reducing the nozzle "+nozzle.getName()+" Z clearance, or reduce "
-                                                + "the <strong>Max. Part Height</strong> on nozzle tip "+nt.getName()+".</p><br/>"
-                                                + "<p>Reducing Z clearance is best done by revisiting the Safe Z solution for nozzle "+nozzle.getName()+". "
-                                                + "Enable the <strong>Include Solved?</strong> checkbox at the top, "
-                                                + "then reopen the \"Set Safe Z of "+nozzle.getName()+"\" solution and redo it.</p>"
-                                                + "</html>";
+                                        return IssueText.ui("Kinematic.TipZone.Details",
+                                                "<html><p>With <strong>Dynamic Safe Z</strong> enabled, the nozzle needs a head-room, "
+                                                + "the so-called Safe Z Zone to lift the nozzle higher with taller parts. The maximum "
+                                                + "expected part height is specified on the nozzle tip <strong>Max. Part "
+                                                + "Height</strong>.</p><br/><p>Nozzle %1$s with compatible tip %2$s has a <strong>Max. "
+                                                + "Part Height</strong> of %3$s which is larger than the Safe Z Zone of %4$s. Note, the "
+                                                + "safe Z Zone is configured on the %5$s axis to reach from %6$s to %7$s in "
+                                                + "(untransformed) coordinates.</p><br/><p>Please either enlarge the Safe Z Zone, by "
+                                                + "reducing the nozzle %1$s Z clearance, or reduce the <strong>Max. Part Height</strong> "
+                                                + "on nozzle tip %2$s.</p><br/><p>Reducing Z clearance is best done by revisiting the "
+                                                + "Safe Z solution for nozzle %1$s. Enable the <strong>Include Solved?</strong> checkbox "
+                                                + "at the top, then reopen the \"Set Safe Z of %1$s\" solution and redo it.</p></html>",
+                                                nozzle.getName(), nt.getName(), lengthConverter.convertForward(maxHeight),
+                                                lengthConverter.convertForward(zone), rawAxisZ.getName(),
+                                                lengthConverter.convertForward(rawAxisZ.getSafeZoneLow()),
+                                                lengthConverter.convertForward(rawAxisZ.getSafeZoneHigh()));
                                     }
                                     @Override
                                     public Icon getExtendedIcon() {
@@ -556,34 +578,40 @@ public class KinematicSolutions implements Solutions.Subject {
                             if (signum3*signum1 == -1) {
                                 solutions.add(new Solutions.PlainIssue(
                                         nt, 
-                                        "Nozzle "+nozzle.getName()+" with tip "+nt.getName()+" and nozzle "+nozzle2.getName()+" with tip "+nt2.getName()
-                                        +" potential Safe Z Zone violation.", 
-                                        "With dynamic safe Z, the combined Max. Part Heights of compatible nozzle tips must be smaller than the axis "
-                                        +rawAxisZ.getName()+" Safe Z Zone.", 
+                                        IssueText.of("Kinematic.SharedZone.Issue",
+                                                "Nozzle %1$s with tip %2$s and nozzle %3$s with tip %4$s potential Safe Z Zone "
+                                                + "violation.",
+                                                nozzle.getName(), nt.getName(), nozzle2.getName(), nt2.getName()),
+                                        IssueText.of("Kinematic.SharedZone.Solution",
+                                                "With dynamic safe Z, the combined Max. Part Heights of compatible nozzle tips must be "
+                                                + "smaller than the axis %s Safe Z Zone.",
+                                                rawAxisZ.getName()),
                                         Severity.Warning,
                                         "https://github.com/openpnp/openpnp/wiki/Kinematic-Solutions#dynamic-safe-z-zone") {
 
                                     @Override
                                     public String getExtendedDescription() {
-                                        return "<html>"
-                                                + "<p>With <strong>Dynamic Safe Z</strong> enabled, the nozzles need a head-room, the so-called Safe Z Zone to lift "
-                                                + "the nozzles higher with taller parts. On nozzles with shared Z axes the part heights compete for the same head-room. "
-                                                + "The maximum expected part height is specified on the nozzle tip <strong>Max. Part Height</strong>.</p><br/>"
-                                                + "<p>Nozzle "+nozzle.getName()+" with compatible tip "+nt.getName()+" has a <strong>Max. Part Height</strong> of "
-                                                + lengthConverter.convertForward(maxHeight)+", furthermore, nozzle "+nozzle2.getName()+" with compatible tip "
-                                                + nt2.getName()+" has a largest <strong>Max. Part Height</strong> of "+lengthConverter.convertForward(maxHeight2)+", which "
-                                                + "in combination (and after transformation) is larger than the Safe Z Zone of "+lengthConverter.convertForward(zone)+". "
-                                                + "Note, the safe Z Zone is configured on the "+rawAxisZ.getName()+" axis to reach from "
-                                                + lengthConverter.convertForward(rawAxisZ.getSafeZoneLow())+" to "
-                                                + lengthConverter.convertForward(rawAxisZ.getSafeZoneHigh())+" in (untransformed) coordinates.</p><br/>"
-                                                + "<p>Please either enlarge the Safe Z Zone, by reducing the nozzle "+nozzle.getName()+" and "+nozzle2.getName()
-                                                + " Z clearances, or reduce the <strong>Max. Part Height</strong> on nozzle tips "+nt.getName()+" and "
-                                                + nt2.getName()+".</p><br/>"
-                                                + "<p>Reducing Z clearances is best done by revisiting the Safe Z solutions for nozzles "+nozzle.getName()+" and "
-                                                + nozzle2.getName()+". "
-                                                + "Enable the <strong>Include Solved?</strong> checkbox at the top, "
-                                                + "then reopen the \"Set Safe Z of "+nozzle2.getName()+"\" solution and redo it.</p>"
-                                                + "</html>";
+                                        return IssueText.ui("Kinematic.SharedZone.Details",
+                                                "<html><p>With <strong>Dynamic Safe Z</strong> enabled, the nozzles need a head-room, "
+                                                + "the so-called Safe Z Zone to lift the nozzles higher with taller parts. On nozzles "
+                                                + "with shared Z axes the part heights compete for the same head-room. The maximum "
+                                                + "expected part height is specified on the nozzle tip <strong>Max. Part "
+                                                + "Height</strong>.</p><br/><p>Nozzle %1$s with compatible tip %2$s has a <strong>Max. "
+                                                + "Part Height</strong> of %3$s, furthermore, nozzle %4$s with compatible tip %5$s has a "
+                                                + "largest <strong>Max. Part Height</strong> of %6$s, which in combination (and after "
+                                                + "transformation) is larger than the Safe Z Zone of %7$s. Note, the safe Z Zone is "
+                                                + "configured on the %8$s axis to reach from %9$s to %10$s in (untransformed) "
+                                                + "coordinates.</p><br/><p>Please either enlarge the Safe Z Zone, by reducing the nozzle "
+                                                + "%1$s and %4$s Z clearances, or reduce the <strong>Max. Part Height</strong> on nozzle "
+                                                + "tips %2$s and %5$s.</p><br/><p>Reducing Z clearances is best done by revisiting the "
+                                                + "Safe Z solutions for nozzles %1$s and %4$s. Enable the <strong>Include "
+                                                + "Solved?</strong> checkbox at the top, then reopen the \"Set Safe Z of %4$s\" solution "
+                                                + "and redo it.</p></html>",
+                                                nozzle.getName(), nt.getName(), lengthConverter.convertForward(maxHeight),
+                                                nozzle2.getName(), nt2.getName(), lengthConverter.convertForward(maxHeight2),
+                                                lengthConverter.convertForward(zone), rawAxisZ.getName(),
+                                                lengthConverter.convertForward(rawAxisZ.getSafeZoneLow()),
+                                                lengthConverter.convertForward(rawAxisZ.getSafeZoneHigh()));
                                     }
                                     @Override
                                     public Icon getExtendedIcon() {

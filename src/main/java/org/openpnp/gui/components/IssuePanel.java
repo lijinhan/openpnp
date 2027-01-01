@@ -62,6 +62,7 @@ import org.jdesktop.beansbinding.AutoBinding.UpdateStrategy;
 import org.jdesktop.beansbinding.BeanProperty;
 import org.jdesktop.beansbinding.Bindings;
 import org.openpnp.Translations;
+import org.openpnp.model.IssueText;
 import org.openpnp.gui.support.LengthConverter;
 import org.openpnp.machine.reference.ReferenceMachine;
 import org.openpnp.model.Length;
@@ -264,7 +265,7 @@ public class IssuePanel extends JPanel {
                     if (stringProperty.getSuggestions() != null) {
                         JPanel suggestPanel = new JPanel();
                         suggestPanel.setLayout(new BorderLayout());
-                        JLabel lbl2 = new JLabel("Templates: ");
+                        JLabel lbl2 = new JLabel(IssueText.ui("Panel.Templates", "Templates: "));
                         lbl2.setToolTipText(stringProperty.getSuggestionToolTip());
                         suggestPanel.add(lbl2, BorderLayout.WEST);
                         JComboBox comboBox = new JComboBox(stringProperty.getSuggestions());
