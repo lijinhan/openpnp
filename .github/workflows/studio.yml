@@ -28,7 +28,7 @@ jobs:
       - name: Run Windows tests and package
         shell: pwsh
         run: |
-          mvn -B -ntp "-Dfile.encoding=UTF-8" "-Dtest=IssueTextTest,MachineSceneTest,StudioPanelTest,TwinPoseSourceTest,StartupTimingTest,StudioTabsTest,CadAssemblyTest,StartupAssetsTest,StudioTranslationTest" package
+          mvn -B -ntp "-Dfile.encoding=UTF-8" "-Dtest=IssueTextTest,MachineSceneTest,StudioPanelTest,TwinPoseSourceTest,StartupTimingTest,StudioTabsTest,CadAssemblyTest,StartupAssetsTest,StudioTranslationTest,LanServerTest,LanDesktopTest" package
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
           mvn -B -ntp "-Dfile.encoding=UTF-8" "-Duser.language=zh" "-Duser.country=CN" "-Dtest=IssueTextTest,StudioTranslationTest" test
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
@@ -36,10 +36,18 @@ jobs:
         shell: pwsh
         run: |
           Copy-Item tools/examples target/examples -Recurse
-          foreach ($cmd in "Start-Simulator.cmd", "Studio.cmd") {
+          foreach ($cmd in "Start-Simulator.cmd", "Studio.cmd", "Studio-Startup.cmd") {
             $body = (Get-Content -Raw "tools/$cmd") -replace "\r?\n", "`r`n"
             [IO.File]::WriteAllText((Join-Path $pwd "target/$cmd"), $body, [Text.Encoding]::ASCII)
           }
+          $link = Join-Path ([Environment]::GetFolderPath('Startup')) 'OpenPnP-Studio-v41.lnk'
+          if (Test-Path -LiteralPath $link) { throw 'Expected a clean CI profile' }
+          & ./target/Studio-Startup.cmd --enable
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          if ((New-Object -ComObject WScript.Shell).CreateShortcut($link).TargetPath -ne (Resolve-Path ./target/Studio.cmd).Path) { throw 'Unexpected sign-in target' }
+          & ./target/Studio-Startup.cmd --disable
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          if (Test-Path -LiteralPath $link) { throw 'Sign-in shortcut left behind' }
           javac -encoding UTF-8 -cp "target/classes;target/lib/*" -d target/launcher tools/gui-smoke/SimulatorLaunchCheck.java
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
           'Premain-Class: SimulatorLaunchCheck' | Set-Content -Encoding ascii target/test.mf
@@ -69,7 +77,7 @@ jobs:
       - name: Check out the previous Studio trial for a same-runner comparison
         uses: actions/checkout@v4
         with:
-          ref: f9f9aa5600697d770d1a9a6d5e44b1f13a82239a
+          ref: b234e50dba0745c83b30a70bc6b3624c63ea13c9
           path: previous-studio
           persist-credentials: false
       - name: Compare stock, current and previous Studio with the same startup probe
@@ -112,6 +120,7 @@ jobs:
             target/openpnp-gui-*.jar
             target/lib/
             target/Studio.cmd
+            target/Studio-Startup.cmd
             target/Start-Simulator.cmd
             target/examples/
   rust:

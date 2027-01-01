@@ -1,0 +1,66 @@
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+:root{font:15px/1.55 "Segoe UI","Microsoft YaHei UI","Noto Sans CJK SC",sans-serif;color:#162430;background:#f2f4f7;--muted:#596a78;--green:#006955;--warn:#973907}
+body{margin:0}
+header,main{max-width:1200px;margin:auto;padding:0 clamp(14px,4vw,50px)}
+header,.row,.brand,.section{display:flex;align-items:center;gap:9px}
+header,.section{justify-content:space-between}
+header{height:84px}
+.brand{font-weight:750;font-size:21px;letter-spacing:-.6px}
+.brand span{font-weight:400;color:var(--muted)}
+i{width:28px;height:28px;border-radius:50%;background:linear-gradient(120deg,#ffab75,#bd9cff,#76d8eb);display:grid;place-items:center;transform:rotate(-36deg)}
+i:before{content:'';width:20px;height:6px;border-radius:5px;background:#fff}
+h1,h2,h3,p{margin:0}
+small,.row span,span,p,footer,dt{color:var(--muted);font-size:13px}
+small{font-weight:550;letter-spacing:.7px}
+h1{font-size:30px;letter-spacing:-1px}
+h2{font-size:22px;margin:7px 0;overflow-wrap:anywhere}
+h3,summary{font-weight:650;font-size:17px}
+.card,dialog{background:#fff;border-radius:23px;padding:22px;border:1px solid #e8edf1;box-shadow:0 3px 6px #23395004;min-width:0}
+.accent{background:linear-gradient(115deg,#ffe5cf,#ead9ff 49%,#c7ecff)}
+.accent span,.accent small{color:#364455}
+.badge{white-space:nowrap;background:#e6eaef;border-radius:24px;padding:7px 12px}
+.badge.live,button[aria-pressed=true]{color:var(--green);background:#d4eee7}
+.login{max-width:440px;margin:8vh auto 18px;overflow:hidden;padding:0}
+.login .accent,.login form{padding:28px}
+.login h1{margin:9px 0}
+.login input{font-size:21px;letter-spacing:3px;margin:10px 0 16px}
+.login button{width:100%;margin-bottom:18px}
+button,select,input{color:inherit;font:inherit}
+button,summary{cursor:pointer}
+button{border:0;border-radius:24px;padding:10px 17px;background:#eff2f5;font-size:14px;font-weight:550;transition:background .15s,transform .15s}
+button.dark{background:#17232c;color:white}
+button:hover:enabled{background:#dbe9ef}
+button.dark:hover:enabled{background:#215e61}
+button:active:enabled{transform:scale(.97)}
+button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid #4199cd;outline-offset:2px}
+.row{flex-wrap:wrap}
+.end{justify-content:flex-end}
+.metrics,.split,.fields{display:grid;gap:14px;margin:18px 0;grid-template-columns:1fr 1.25fr 1fr}
+.split{grid-template-columns:1.65fr 1fr}
+.pages .row{margin-top:15px;gap:6px}
+.pages button{padding:9px 13px}
+.scene,.list{display:flex;flex-direction:column}
+#image{display:grid;place-items:center;min-height:185px;flex:1}
+#picture{width:100%;max-height:440px;object-fit:contain}
+#items{margin:12px 0;flex:1;max-height:365px;overflow:auto}
+#items button{display:block;text-align:left;width:100%;border-radius:12px;background:white;padding:12px;overflow-wrap:anywhere}
+#items button:enabled:hover{background:#edf7f6}
+#items button:disabled{opacity:1}
+#items span{display:block;font-weight:400;margin-top:3px}
+#dirty{margin:4px 0 12px}
+#message,#issue,#lock,button.risk{color:var(--warn)}
+#message{border-radius:16px;margin:12px auto;padding:12px 16px;background:#ffebdc;max-width:740px}
+#lock:not(:empty){margin:12px 4px}
+#issue:not(:empty){margin:9px 0}
+dl{display:grid;grid-template-columns:1fr 3fr;gap:10px}dd{margin:0}
+footer{text-align:center;padding:24px}
+dialog{width:min(490px,94vw);color:inherit}
+dialog::backdrop{background:#15233865}
+.fields{grid-template-columns:1fr 1fr}
+label{display:block;font-size:14px;font-weight:500;min-width:0}
+input,select{display:block;width:100%;border:1px solid #d1dae0;border-radius:12px;background:#f9fbfc;padding:10px;margin-top:5px}
+dialog .end{margin-top:18px}
+@media(max-width:850px){.split{grid-template-columns:1fr}.metrics{grid-template-columns:1fr 1fr}.metrics article:last-child{grid-column:1/-1}.card{padding:16px}.login{padding:0}.brand span{display:none}header{height:65px}}
+@media(max-width:490px){.metrics{gap:8px}.metrics h2{font-size:18px}.metrics article{padding:13px}.row{gap:5px}.pages button,button{padding:8px 12px}.brand{font-size:17px}h1{font-size:24px}h3{font-size:16px}i{display:none}#image{min-height:155px}.fields{gap:9px}.badge{padding:6px 8px}dl{grid-template-columns:1fr 2.2fr}}

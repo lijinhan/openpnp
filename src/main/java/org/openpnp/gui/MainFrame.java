@@ -594,6 +594,10 @@ public class MainFrame extends JFrame {
         JMenuItem workspace = new JMenuItem("3D · LumenPnP 4.1");
         workspace.addActionListener(event -> showStudio());
         mnWindows.add(workspace);
+        JMenuItem lan = new JMenuItem("局域网访问…");
+        if (Boolean.getBoolean("openpnp.studio")) {
+            mnWindows.add(lan);
+        }
         StartupTiming.mark("frame.menus");
         contentPane = new JPanel();
         contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
@@ -901,6 +905,7 @@ public class MainFrame extends JFrame {
         splitWindows();
         if (Boolean.getBoolean("openpnp.studio")) {
             showStudio();
+            new org.openpnp.gui.lan.LanControl(this, lan, studio, configuration);
         }
         StartupTiming.mark("frame.ready");
     }
@@ -1203,6 +1208,14 @@ public class MainFrame extends JFrame {
         Logger.info("Shutdown complete, exiting."); //$NON-NLS-1$
         System.exit(0);
         return true;
+    }
+
+    public boolean hasActiveInstructions() {
+        return panelInstructions.isVisible();
+    }
+
+    public String studioProgress() {
+        return lblPlacements.getText();
     }
 
     public void setStatus(String status) {

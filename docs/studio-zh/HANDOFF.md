@@ -117,3 +117,7 @@ Studio 单独保存任务、单板、拼板和调试页的分栏位置。窄屏�
 ### 便携包的入口
 
 将 tools 下的 Studio.cmd、Start-Simulator.cmd 和 examples 复制到主 JAR 同目录，并保留 lib 及可选的 runtime。Start-Simulator.cmd 调用 Studio.cmd --demo，每次创建新目录，复制一个不含设备参数的布局。Studio.cmd --simulator 仍为空白模拟配置。请勿将 test.jar、测试类或任何 machine.xml 放入便携包。Studio.Dialog 新增 141 项校准指引、视觉与操作确认文案。
+
+## 局域网模块
+
+网络边界在 gui/lan 下的 LanControl、LanIdentity、LanServer 和 LanSessions。gui/twin/LanDesktop 仅在事件线程调用批准的界面操作，预览在后台渲染静态副本。网页资源在 src/main/resources/org/openpnp/gui/lan。便携包保留 Java keytool 和 tools/Studio-Startup.cmd。详见 [LAN.md](LAN.md)。

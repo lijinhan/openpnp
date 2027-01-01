@@ -45,6 +45,14 @@ public final class StudioBridge implements StudioPanel.Observer {
         });
     }
 
+    StudioPanel panel() {
+        return panel;
+    }
+
+    JScrollPane view() {
+        return scroll;
+    }
+
     public boolean isView(java.awt.Component tab) {
         return tab == scroll;
     }

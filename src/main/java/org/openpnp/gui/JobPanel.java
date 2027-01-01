@@ -511,6 +511,10 @@ public class JobPanel extends JPanel {
         Configuration.get().getBus().register(this);
     }
     
+    public String getJobRunState() {
+        return state.name();
+    }
+
     void setState(State newState) {
         this.state = newState;
         updateJobActions();

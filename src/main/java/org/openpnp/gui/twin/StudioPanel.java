@@ -62,6 +62,12 @@ public final class StudioPanel extends JPanel {
     private final JSpinner rows = new JSpinner(new SpinnerNumberModel(2, 1, 12, 1));
     private int editing = -1;
     private boolean dirty;
+    long layoutRevision;
+
+    boolean editingLayout() {
+        return editTitle.getParent().isVisible();
+    }
+
     private boolean showObjects;
     final JPanel main = panel(new BorderLayout(0,12));
     private final JLabel mode = label("只读监看",13,true,GREEN);
@@ -326,6 +332,7 @@ public final class StudioPanel extends JPanel {
     }
 
     void refresh(int selected,boolean modified) {
+        layoutRevision++;
         titles.clear();
         for (Bin b:items) {
             titles.addElement(b.name);
@@ -438,14 +445,19 @@ public final class StudioPanel extends JPanel {
             if (Files.exists(layoutFile) && !confirm("要用当前物件覆盖上次保存的布局吗？")) {
                 return;
             }
-            TrayLayout.write(layoutFile,items);
-            dirty=false;
-            buttons();
-            notice("已保存虚拟布局。机器配置和取料点保持不变。",false);
+            writeLayout();
         }
         catch (Exception ex) {
             notice("保存失败，请检查目录权限。",true);
         }
+    }
+
+    void writeLayout() throws java.io.IOException {
+        TrayLayout.write(layoutFile,items);
+        layoutRevision++;
+        dirty=false;
+        buttons();
+        notice("已保存虚拟布局。机器配置和取料点保持不变。",false);
     }
 
     void loadLayout() {

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Studio · 局域网工作台</title>
+<link rel="stylesheet" href="/studio.css">
+<script defer src="/studio.js"></script>
+</head>
+<body>
+<header><div class="brand"><i></i> LumenPnP <span>Studio</span></div>
+<div class="row"><span id="link" class="badge">尚未连接</span><button id="logout" hidden>断开</button></div></header>
+<main>
+<section id="login" class="card login">
+<div class="accent"><small>STUDIO　/　LAN</small><h1>连接工作台</h1>在本机「界面 → 局域网访问」生成配对码。</div>
+<form id="pair">
+<label for="code">一次性配对码</label>
+<input id="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{8}" placeholder="8 位数字" maxlength="8" required>
+<button class="dark" type="submit">配对并进入</button>
+<p>请先核对桌面显示的地址及证书指纹。配对码有效期为 5 分钟。</p>
+</form>
+</section>
+<div id="message" role="status" hidden></div>
+<div id="desk" hidden>
+<div class="section"><div><small>工作台　/　局域网</small><h1>设备概览</h1></div>
+<div class="row"><span id="access"></span><button id="refresh">刷新</button></div></div>
+<div class="metrics">
+<article class="card accent"><small>设备状态</small><h2 id="machine"></h2><span id="activity"></span></article>
+<article class="card"><small>当前任务</small><h2 id="job"></h2><span id="progress"></span></article>
+<article class="card"><small>位置反馈</small><h2 id="feedback"></h2><span id="detail"></span></article>
+</div>
+<section class="card pages"><div class="section"><h3>桌面页面</h3><span id="page"></span></div><div id="pageList" class="row"></div></section>
+<p id="lock"></p>
+<div class="split">
+<section class="card scene"><div class="section"><h3>三维台面</h3><div class="row">
+<button id="top">俯视</button><button id="angle">斜视</button></div></div>
+<div id="image"><img id="picture" alt="静态台面布局" hidden><span id="loading">正在生成台面图…</span></div>
+<p>仅展示虚拟布局，机头实时位置请在本机确认。</p></section>
+<section class="card list"><div class="section"><h3>台面物件 <span id="count"></span></h3><button id="add" class="dark">＋ 添加</button></div>
+<div id="items"></div><p id="dirty"></p><div class="row end"><button id="load">载入布局</button><button id="save" class="dark">保存布局</button></div></section>
+</div>
+<details class="card"><summary>设备配置核对</summary><dl id="checks"></dl></details>
+<footer>仅限同一局域网 · 网页操作不会移动设备或修改飞达配置</footer>
+</div></main>
+<dialog id="editor">
+<form id="itemForm"><div class="section"><h2 id="dialogTitle"></h2><button type="button" id="cancel">取消</button></div>
+<div class="fields">
+<label>名称<input name="name" required maxlength="32"></label>
+<label>外形<select name="shape"><option value="rect">矩形料盒</option><option value="round">圆形料盒</option><option value="tray">分格料盘</option><option value="pcb">电路板</option></select></label>
+<label>中心 X<input type="number" min="0" max="433" step="any" name="cx" required></label>
+<label>中心 Y<input type="number" min="0" max="487" step="any" name="cy" required></label>
+<label>长度 / 直径<input type="number" min="0.001" max="450" step="any" name="width" required></label>
+<label>宽度<input type="number" min="0.001" max="500" step="any" name="depth" required></label>
+<label>高度<input type="number" min="0.001" max="100" step="any" name="height" required></label>
+<label>转角 °<input type="number" min="-360" max="360" step="any" name="rotation" required></label>
+<label>列数<input type="number" min="1" max="12" name="columns" required></label>
+<label>行数<input type="number" min="1" max="12" name="rows" required></label>
+</div>
+<p>尺寸和坐标单位为毫米。应用后会同步到桌面，保存布局后才会写入文件。</p>
+<p id="issue" role="alert"></p>
+<div class="row end"><button type="button" id="remove" class="risk">移除物件</button><button class="dark" id="apply">应用外形</button></div>
+</form>
+</dialog>
+</body>
+</html>
