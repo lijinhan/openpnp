@@ -605,7 +605,8 @@ public class IssuePanel extends JPanel {
         //      AutoBinding<Issue, String, JTextArea, String> autoBinding = Bindings.createAutoBinding(UpdateStrategy.READ, issue, issueBeanProperty, subjectText, jTextAreaBeanProperty);
         //      autoBinding.bind();
         // So bind it statically, it is final anyway. 
-        subjectText.setText(issue.getSubject().getSubjectText());
+        subjectText.setText(issue.getSubject().getSubjectDisplayText());
+        subjectText.setToolTipText(issue.getSubject().getSubjectText());
         subjectText.setIcon(issue.getSubject().getSubjectIcon());
 
         BeanProperty<Issue, String> issueBeanProperty_1 = BeanProperty.create("issue");

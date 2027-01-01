@@ -56,6 +56,7 @@ import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
 import javax.swing.event.ListSelectionEvent;
 import javax.swing.event.ListSelectionListener;
+import javax.swing.table.DefaultTableCellRenderer;
 import javax.swing.table.TableRowSorter;
 
 import org.openpnp.Translations;
@@ -65,6 +66,7 @@ import org.openpnp.gui.components.ClassSelectionDialog;
 import org.openpnp.gui.support.AbstractConfigurationWizard;
 import org.openpnp.gui.support.ActionGroup;
 import org.openpnp.gui.support.CustomBooleanRenderer;
+import org.openpnp.gui.support.EnumOptionRenderer;
 import org.openpnp.gui.support.Helpers;
 import org.openpnp.gui.support.Icons;
 import org.openpnp.gui.support.MessageBoxes;
@@ -82,7 +84,6 @@ import org.openpnp.model.Length;
 import org.openpnp.model.Location;
 import org.openpnp.model.Part;
 import org.openpnp.model.Placement;
-import org.openpnp.model.Placement.Type;
 import org.openpnp.spi.Camera;
 import org.openpnp.spi.Feeder;
 import org.openpnp.spi.JobProcessor.JobProcessorException;
@@ -175,8 +176,11 @@ public class FeedersPanel extends JPanel implements WizardContainer {
 		});
 		panel_1.add(searchTextField);
 		searchTextField.setColumns(15);
-        JComboBox<Type> feedOptionsComboBox = new JComboBox(ReferenceFeeder.FeedOptions.values());
-        JComboBox<Type> priorityComboBox = new JComboBox(ReferenceFeeder.Priority.values());
+        JComboBox<ReferenceFeeder.FeedOptions> feedOptionsComboBox = new JComboBox<>(ReferenceFeeder.FeedOptions.values());
+        JComboBox<Feeder.Priority> priorityComboBox = new JComboBox<>(Feeder.Priority.values());
+        // Display only. Keep enum instances in the editor, model and persisted configuration.
+        feedOptionsComboBox.setRenderer(new EnumOptionRenderer());
+        priorityComboBox.setRenderer(new EnumOptionRenderer());
 
 		table = new AutoSelectTextTable(tableModel);
 		table.setDefaultRenderer(Boolean.class, new CustomBooleanRenderer() {
@@ -224,6 +228,20 @@ public class FeedersPanel extends JPanel implements WizardContainer {
 				return c;
 			}
 		});
+        DefaultTableCellRenderer optionCell = new DefaultTableCellRenderer() {
+            @Override protected void setValue(Object value) {
+                super.setValue(value instanceof Enum<?> ? Translations.displayOption((Enum<?>) value) : value);
+            }
+        };
+        table.setDefaultRenderer(ReferenceFeeder.FeedOptions.class, optionCell);
+        table.setDefaultRenderer(Feeder.Priority.class, optionCell);
+        table.getColumnModel().getColumn(1).setCellRenderer(new DefaultTableCellRenderer() {
+            @Override protected void setValue(Object value) {
+                String type = (String) value;
+                super.setValue(Translations.displayType(type, type));
+                setToolTipText(type);
+            }
+        });
         table.setDefaultEditor(ReferenceFeeder.FeedOptions.class, new DefaultCellEditor(feedOptionsComboBox));
         table.setDefaultEditor(ReferenceFeeder.Priority.class, new DefaultCellEditor(priorityComboBox));
 

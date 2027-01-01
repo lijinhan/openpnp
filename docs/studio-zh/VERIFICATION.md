@@ -104,3 +104,10 @@ cargo build --release --offline --manifest-path tools/startup-summary/Cargo.toml
 javac -encoding UTF-8 -cp "target/classes;target/lib/*" -d target/bench tools/gui-smoke/SceneBenchmark.java
 java -cp "target/bench;target/classes;target/lib/*" org.openpnp.gui.twin.SceneBenchmark
 ```
+
+## 6. 主页面与切换语言
+
+- 开发基线 [a08d95f6](https://github.com/lijinhan/openpnp/commit/a08d95f69142f5fbabf38ff7ca115e076b0c2b6e) 的 [Linux 回归](https://github.com/lijinhan/openpnp/actions/runs/53124952995) 与 [Windows 和 Rust 验证](https://github.com/lijinhan/openpnp/actions/runs/53124952922) 均成功。后续修改须按对应提交重新查询。
+- 对照更改前后的 1560 × 960 模拟器截图，任务列表恢复可见，飞达优先级和供料方式使用中文。1040 × 748 隔离桌面走查 11 个主标签，检查拼板页列表、调试筛选和帮助入口。技术名保留在对象提示中。未遍历现场插件。
+- 在三个独立 JVM 中使用同一临时配置、独立偏好和 NullDriver。中文首次查找，在模型中忽略欢迎阶段、记录机头任务已解决，保存后改用英语，重新查找得到 Dismissed 与 Solved。重新打开并清除解决标记，保存再切回中文，均为 Open。仅验证状态持久化，没有执行设备配置动作。
+- 追加机头对象名称、选项枚举、配置变化失效测试。Windows 窗口测试增加任务、拼板、单板及调试页上下分栏断言和额外的主页面截图。保留全部原测试。

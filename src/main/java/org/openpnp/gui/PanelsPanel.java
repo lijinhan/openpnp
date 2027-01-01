@@ -218,11 +218,13 @@ public class PanelsPanel extends JPanel {
         splitPane.setOrientation(JSplitPane.VERTICAL_SPLIT);
         splitPane.setBorder(null);
         splitPane.setContinuousLayout(true);
-        splitPane.setDividerLocation(prefs.getInt(PREF_DIVIDER_POSITION, PREF_DIVIDER_POSITION_DEF));
+        boolean studio = Boolean.getBoolean("openpnp.studio");
+        String dividerKey = studio ? PREF_DIVIDER_POSITION + ".studio" : PREF_DIVIDER_POSITION;
+        splitPane.setDividerLocation(prefs.getInt(dividerKey, studio ? 184 : PREF_DIVIDER_POSITION_DEF));
         splitPane.addPropertyChangeListener("dividerLocation", new PropertyChangeListener() { //$NON-NLS-1$
             @Override
             public void propertyChange(PropertyChangeEvent evt) {
-                prefs.putInt(PREF_DIVIDER_POSITION, splitPane.getDividerLocation());
+                prefs.putInt(dividerKey, splitPane.getDividerLocation());
             }
         });
 

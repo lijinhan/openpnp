@@ -413,4 +413,23 @@ class StudioPanelTest {
         Files.writeString(file, text.replace("0.grid=8,4", ""));
         assertEquals(3, TrayLayout.read(file).get(0).columns);
     }
+
+    @Test
+    void aChangeInTheProfileInvalidatesTheObservationEvenWithEqualCoordinates() {
+        StudioProfile original = new StudioProfile();
+        StudioProfile current = new StudioProfile();
+        assertFalse(current.sameConfiguration(null));
+        assertTrue(current.sameConfiguration(original));
+        current.serial = "changed";
+        assertFalse(current.sameConfiguration(original));
+        current.serial = original.serial;
+        current.downCamera = true;
+        assertFalse(current.sameConfiguration(original));
+        current.downCamera = false;
+        current.geometry = null;
+        assertFalse(current.sameConfiguration(original));
+        current.geometry = original.geometry;
+        current.left = new double[]{-24, 0, 0};
+        assertFalse(current.sameConfiguration(original));
+    }
 }

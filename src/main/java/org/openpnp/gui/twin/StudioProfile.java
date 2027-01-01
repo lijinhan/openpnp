@@ -130,6 +130,11 @@ final class StudioProfile {
         return new double[] {l.getX(), l.getY(), l.getZ()};
     }
 
+    boolean sameConfiguration(StudioProfile other) {
+        return sameGeometry(other) && java.util.Objects.equals(geometry, other.geometry)
+                && serial.equals(other.serial) && downCamera == other.downCamera;
+    }
+
     boolean sameGeometry(StudioProfile other) {
         return other != null && Arrays.equals(bottom, other.bottom) && Arrays.equals(primary, other.primary)
                 && Arrays.equals(secondary, other.secondary) && Arrays.equals(left, other.left)

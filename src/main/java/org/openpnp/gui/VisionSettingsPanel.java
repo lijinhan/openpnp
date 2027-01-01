@@ -37,6 +37,7 @@ import javax.swing.table.TableRowSorter;
 import org.openpnp.Translations;
 import org.openpnp.gui.components.AutoSelectTextTable;
 import org.openpnp.gui.support.AbstractConfigurationWizard;
+import org.openpnp.gui.support.EnumOptionRenderer;
 import org.openpnp.gui.support.Helpers;
 import org.openpnp.gui.support.Icons;
 import org.openpnp.gui.support.MessageBoxes;
@@ -154,6 +155,7 @@ public class VisionSettingsPanel extends JPanel implements WizardContainer {
         filterPanel.add(lblFilterType);
         
         visionTypeFilter = new JComboBox(VisionTypeFilter.values());
+        visionTypeFilter.setRenderer(new EnumOptionRenderer());
         filterPanel.add(visionTypeFilter);
         visionTypeFilter.addItemListener(new ItemListener() {
             public void itemStateChanged(ItemEvent arg0) {

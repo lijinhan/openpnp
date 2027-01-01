@@ -192,6 +192,10 @@ public class Solutions extends AbstractTableModel {
                 return (this.getClass().getSimpleName());
             }
         }
+        /** Keep getSubjectText() stable for legacy fingerprints and troubleshooting logs. */
+        public default String getSubjectDisplayText() {
+            return Translations.displayType(getClass().getSimpleName(), getSubjectText());
+        }
         public default Icon getSubjectIcon() {
             Icon icon = null;
             if (this instanceof PropertySheetHolder) {
@@ -655,7 +659,7 @@ public class Solutions extends AbstractTableModel {
                                 // There is still an open issue.
                                 ok = false;
                                 str.append("<li>");
-                                str.append(XmlSerialize.escapeXml(issue.getSubject().getSubjectText()));
+                                str.append(XmlSerialize.escapeXml(issue.getSubject().getSubjectDisplayText()));
                                 str.append(": ");
                                 str.append(XmlSerialize.escapeXml(issue.getIssue()));
                                 str.append("</li>");
@@ -851,10 +855,16 @@ public class Solutions extends AbstractTableModel {
     public String getToolTipAt(int rowIndex, int columnIndex) {
         Issue issue = getIssue(rowIndex); 
         switch (columnIndex) {
+            case 0:
+                return issue.getSubject().getSubjectDisplayText();
+            case 1:
+                return IssueText.ui("Severity." + issue.getSeverity().name(), issue.getSeverity().toString());
             case 2:
                 return issue.getIssue();
             case 3:
                 return issue.getSolution();
+            case 4:
+                return IssueText.ui("State." + issue.getState().name(), issue.getState().toString());
         }
         return null;
     }
@@ -865,7 +875,7 @@ public class Solutions extends AbstractTableModel {
                 return;
             }
             Subject subject = (Subject) value; 
-            setText(subject.getSubjectText());
+            setText(subject.getSubjectDisplayText());
         }
     }
 

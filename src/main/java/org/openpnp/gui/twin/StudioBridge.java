@@ -51,8 +51,7 @@ public final class StudioBridge implements StudioPanel.Observer {
 
     public void show(MainFrame frame) {
         StudioProfile next = StudioProfile.read(machine);
-        if (profile != null && (!next.sameGeometry(profile)
-                || !java.util.Objects.equals(profile.geometry, next.geometry))) {
+        if (profile != null && !next.sameConfiguration(profile)) {
             feed.configurationChanged();
         }
         refreshProfile(next);
@@ -76,8 +75,7 @@ public final class StudioBridge implements StudioPanel.Observer {
         // The first poll runs during StudioPanel construction.
         if (panel != null) {
             StudioProfile next = StudioProfile.read(machine);
-            if (!next.sameGeometry(profile) || !java.util.Objects.equals(profile.geometry, next.geometry)
-                    || !profile.serial.equals(next.serial) || profile.downCamera != next.downCamera) {
+            if (!next.sameConfiguration(profile)) {
                 feed.configurationChanged();
                 refreshProfile(next);
                 s=feed.latest();
@@ -124,7 +122,7 @@ public final class StudioBridge implements StudioPanel.Observer {
             }
             Camera camera=machine.getDefaultHead().getDefaultCamera();
             StudioProfile current = StudioProfile.read(machine);
-            if (current.geometry != null || current.incompatibleLayout() || !current.sameGeometry(profile)
+            if (current.geometry != null || current.incompatibleLayout() || !current.sameConfiguration(profile)
                     || camera.getLooking()!=Camera.Looking.Down
                     || frame.getCameraViews().getCameraView(camera) == null
                     || !frame.getCameraViews().getCameraView(camera).isShowing()) {

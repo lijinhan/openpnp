@@ -64,6 +64,7 @@ import org.openpnp.gui.components.IssuePanel;
 import org.openpnp.gui.support.ActionGroup;
 import org.openpnp.gui.support.Icons;
 import org.openpnp.gui.support.MultisortTableHeaderCellRenderer;
+import org.openpnp.gui.support.WrapLayout;
 import org.openpnp.machine.reference.ReferenceMachine;
 import org.openpnp.model.Configuration;
 import org.openpnp.model.Solutions;
@@ -212,9 +213,9 @@ public class IssuesAndSolutionsPanel extends JPanel {
                         int row = rowAtPoint(p);
                         int col = columnAtPoint(p);
 
-                        if (row >= 0) {
+                        if (row >= 0 && col >= 0) {
                             row = table.convertRowIndexToModel(row);
-                            String tip = solutions.getToolTipAt(row, col);
+                            String tip = solutions.getToolTipAt(row, table.convertColumnIndexToModel(col));
                             if (tip != null) {
                                 return tip;
                             }
@@ -311,6 +312,30 @@ public class IssuesAndSolutionsPanel extends JPanel {
         labelWarn.setForeground(UIManager.getColor("ToolTip.foreground"));
         labelWarn.setOpaque(true);
         labelWarn.setVisible(false);
+        if (studio) {
+            // Allow a second row on compact displays without changing the actions or bindings.
+            toolbar.removeAll();
+            toolbar.setLayout(new BorderLayout(0, 4));
+            toolbar.setBorder(javax.swing.BorderFactory.createEmptyBorder(4, 8, 7, 8));
+            JPanel controls = new JPanel(new WrapLayout(WrapLayout.LEADING, 6, 3));
+            controls.add(btnFindSolutions);
+            JPanel stage = new JPanel(new BorderLayout(6, 0));
+            stage.add(lblMilestone, BorderLayout.WEST);
+            stage.add(targetMilestone, BorderLayout.CENTER);
+            controls.add(stage);
+            showSolved.setText(lblSolved.getText());
+            showSolved.setToolTipText(lblSolved.getToolTipText());
+            controls.add(showSolved);
+            showDismissed.setText(lblDismissed.getText());
+            showDismissed.setToolTipText(lblDismissed.getToolTipText());
+            controls.add(showDismissed);
+            controls.add(btnInfoMilestone);
+            toolbar.add(controls, BorderLayout.NORTH);
+            label_1.addPropertyChangeListener("text", e -> label_1.setToolTipText(label_1.getText()));
+            toolbar.add(label_1, BorderLayout.CENTER);
+            labelWarn.setToolTipText(labelWarn.getText());
+            toolbar.add(labelWarn, BorderLayout.SOUTH);
+        }
         initDataBindings();
     }
 

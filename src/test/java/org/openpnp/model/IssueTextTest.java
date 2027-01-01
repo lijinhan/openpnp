@@ -216,4 +216,23 @@ class IssueTextTest {
         model.setSolutionsIssueSolved(current, false);
         assertFalse(model.isSolutionsIssueSolved(legacy));
     }
+
+    @Test
+    void subjectAndFeedLabelsKeepMachineNamesAndEnumValues() {
+        String user = " CN-01 ReferenceHead 机头 %s";
+        assertEquals("Plugin" + user, Translations.displayType("Plugin", "Plugin" + user));
+        assertEquals("ReferenceHeadrest", Translations.displayType("ReferenceHead", "ReferenceHeadrest"));
+        boolean zh = "次级".equals(Translations.getStringOrDefault("Issues.Vision.Second", "secondary"));
+        assertEquals((zh ? "机头" : "ReferenceHead") + user,
+                Translations.displayType("ReferenceHead", "ReferenceHead" + user));
+        Solutions.Milestone stage = Solutions.Milestone.Welcome;
+        assertEquals("Milestone " + stage.getName(), stage.getSubjectText());
+        assertEquals((zh ? "阶段 " : "Milestone ") + stage.getName(), stage.getSubjectDisplayText());
+        org.openpnp.machine.reference.ReferenceFeeder.FeedOptions option =
+                org.openpnp.machine.reference.ReferenceFeeder.FeedOptions.SkipNext;
+        assertEquals(zh ? "跳过下次供料" : "Skip next feed", Translations.displayOption(option));
+        assertEquals("SkipNext", option.name());
+        assertEquals("Skip next feed", option.toString());
+        assertEquals(zh ? "普通" : "Normal", Translations.displayOption(org.openpnp.spi.Feeder.Priority.Normal));
+    }
 }

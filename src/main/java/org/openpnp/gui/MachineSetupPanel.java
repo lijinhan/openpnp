@@ -377,6 +377,7 @@ public class MachineSetupPanel extends JPanel implements WizardContainer {
                 PropertySheetHolderTreeNode node = (PropertySheetHolderTreeNode) value;
                 PropertySheetHolder psh = node.getPropertySheetHolder();
                 setIcon(psh.getPropertySheetHolderIcon());
+                setText(Translations.displayType(psh.getClass().getSimpleName(), node.toString()));
             }
             return this;
         }

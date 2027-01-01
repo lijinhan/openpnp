@@ -27,6 +27,19 @@ public class Translations {
         return RESOURCE_BUNDLE.containsKey(key) ? RESOURCE_BUNDLE.getString(key) : fallback;
     }
 
+    /** Translate only a built-in class prefix. Device names and persistent identifiers stay intact. */
+    public static String displayType(String type, String original) {
+        if (original == null || !(original.equals(type) || original.startsWith(type + " "))) {
+            return original;
+        }
+        return getStringOrDefault("DisplayType." + type, type) + original.substring(type.length());
+    }
+
+    public static String displayOption(Enum<?> value) {
+        return getStringOrDefault("DisplayOption." + value.getDeclaringClass().getSimpleName()
+                + "." + value.name(), value.toString());
+    }
+
     public static class UTF8Control extends ResourceBundle.Control {
         public ResourceBundle newBundle
                 (String baseName, Locale locale, String format, ClassLoader loader, boolean reload)

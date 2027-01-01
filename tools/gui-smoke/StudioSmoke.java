@@ -197,6 +197,26 @@ public final class StudioSmoke {
                     if (tabs.isEnabledAt(i)) {
                         tabs.setSelectedIndex(i);
                         check(tabs.getSelectedComponent().isShowing(), "Unreachable tab " + i);
+                        if (studio) {
+                            frame.validate();
+                            Component page = tabs.getSelectedComponent();
+                            if (page == frame.getJobTab() || page == frame.getPanelsTab()
+                                    || page == frame.getBoardsTab() || page == issues) {
+                                JSplitPane split = java.util.Arrays.stream(((Container) page).getComponents())
+                                        .filter(JSplitPane.class::isInstance).map(JSplitPane.class::cast)
+                                        .findFirst().orElseThrow();
+                                check(split.getTopComponent().getHeight() >= 100
+                                        && split.getBottomComponent().getHeight() >= 100,
+                                        "Collapsed list or details on " + tabs.getTitleAt(i));
+                            }
+                            // Avoid collecting log contents or runner paths.
+                            if (page == frame.getJobTab() || page == frame.getPanelsTab()
+                                    || page == frame.getBoardsTab() || page == frame.getFeedersTab()
+                                    || page == frame.getVisionSettingsTab() || page == frame.getMachineSetupTab()
+                                    || page == frame.getPartsTab() || page == frame.getPackagesTab()) {
+                                capture(frame, "page-" + i);
+                            }
+                        }
                     }
                 }
                 console.println("TABS PASS " + prefix + " count=" + tabs.getTabCount());

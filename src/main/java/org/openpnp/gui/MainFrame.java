@@ -1280,7 +1280,7 @@ public class MainFrame extends JFrame {
         }
     };
     
-    private Action inchesUnitSelected = new AbstractAction(LengthUnit.Inches.name()) {
+    private Action inchesUnitSelected = new AbstractAction(Translations.displayOption(LengthUnit.Inches)) {
         {
             putValue(MNEMONIC_KEY, KeyEvent.VK_I);
         }
@@ -1293,7 +1293,7 @@ public class MainFrame extends JFrame {
       }
     };
 
-    private Action millimetersUnitSelected = new AbstractAction(LengthUnit.Millimeters.name()) {
+    private Action millimetersUnitSelected = new AbstractAction(Translations.displayOption(LengthUnit.Millimeters)) {
         {
             putValue(MNEMONIC_KEY, KeyEvent.VK_M);
         }
@@ -1306,14 +1306,14 @@ public class MainFrame extends JFrame {
         }
     };
 
-    private Action tablesUnlinkedSelected = new AbstractAction(TablesLinked.Unlinked.name()) {
+    private Action tablesUnlinkedSelected = new AbstractAction(Translations.displayOption(TablesLinked.Unlinked)) {
         @Override
         public void actionPerformed(ActionEvent arg0) {
             configuration.setTablesLinked(TablesLinked.Unlinked);
         }
     };
 
-    private Action tablesLinkedSelected = new AbstractAction(TablesLinked.Linked.name()) {
+    private Action tablesLinkedSelected = new AbstractAction(Translations.displayOption(TablesLinked.Linked)) {
         @Override
         public void actionPerformed(ActionEvent arg0) {
             configuration.setTablesLinked(TablesLinked.Linked);
