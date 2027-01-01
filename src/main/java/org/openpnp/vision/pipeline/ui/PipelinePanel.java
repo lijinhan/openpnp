@@ -1,5 +1,7 @@
 package org.openpnp.vision.pipeline.ui;
 
+import static org.openpnp.Translations.getStringOrDefault;
+
 import java.awt.BorderLayout;
 import java.awt.Dimension;
 import java.awt.Toolkit;
@@ -254,8 +256,8 @@ public class PipelinePanel extends JPanel {
     public Action newStageAction = new AbstractAction() {
         {
             putValue(SMALL_ICON, Icons.add);
-            putValue(NAME, "New stage...");
-            putValue(SHORT_DESCRIPTION, "Create a new stage.");
+            putValue(NAME, getStringOrDefault("Studio.UI.NewStage", "New stage..."));
+            putValue(SHORT_DESCRIPTION, getStringOrDefault("Studio.UI.CreateANewStage", "Create a new stage."));
         }
 
         @Override
@@ -293,8 +295,8 @@ public class PipelinePanel extends JPanel {
     public Action deleteStageAction = new AbstractAction() {
         {
             putValue(SMALL_ICON, Icons.delete);
-            putValue(NAME, "Delete Stage...");
-            putValue(SHORT_DESCRIPTION, "Delete the selected stage.");
+            putValue(NAME, getStringOrDefault("Studio.UI.DeleteStage", "Delete Stage..."));
+            putValue(SHORT_DESCRIPTION, getStringOrDefault("Studio.UI.DeleteTheSelectedStage", "Delete the selected stage."));
         }
 
         @Override
@@ -309,8 +311,8 @@ public class PipelinePanel extends JPanel {
     public final Action copyAction = new AbstractAction() {
         {
             putValue(SMALL_ICON, Icons.copy);
-            putValue(NAME, "Copy pipeline to clipboard");
-            putValue(SHORT_DESCRIPTION, "Copy the pipeline to the clipboard in text format.");
+            putValue(NAME, getStringOrDefault("Studio.UI.CopyPipelineToClipboard", "Copy pipeline to clipboard"));
+            putValue(SHORT_DESCRIPTION, getStringOrDefault("Studio.UI.CopyThePipelineToThe", "Copy the pipeline to the clipboard in text format."));
         }
 
         @Override
@@ -330,9 +332,9 @@ public class PipelinePanel extends JPanel {
     public final Action pasteAction = new AbstractAction() {
         {
             putValue(SMALL_ICON, Icons.paste);
-            putValue(NAME, "Create pipeline from clipboard");
+            putValue(NAME, getStringOrDefault("Studio.UI.CreatePipelineFromClipboard", "Create pipeline from clipboard"));
             putValue(SHORT_DESCRIPTION,
-                    "Create a new pipeline from a definition on the clipboard.");
+                    getStringOrDefault("Studio.UI.CreateANewPipelineFrom", "Create a new pipeline from a definition on the clipboard."));
         }
 
         @Override
@@ -354,8 +356,8 @@ public class PipelinePanel extends JPanel {
     public final Action refreshAction = new AbstractAction() {
         {
             putValue(SMALL_ICON, Icons.refresh);
-            putValue(NAME, "Update picture from current view.");
-            putValue(SHORT_DESCRIPTION, "Update picture from current view.");
+            putValue(NAME, getStringOrDefault("Studio.UI.UpdatePictureFromCurrentView", "Update picture from current view."));
+            putValue(SHORT_DESCRIPTION, getStringOrDefault("Studio.UI.UpdatePictureFromCurrentView", "Update picture from current view."));
         }
 
         @Override
@@ -367,8 +369,8 @@ public class PipelinePanel extends JPanel {
     public final Action stepNextShotAction = new AbstractAction() {
         {
             putValue(SMALL_ICON, Icons.step);
-            putValue(NAME, "Step to the next shot.");
-            putValue(SHORT_DESCRIPTION, "Step to the next shot.");
+            putValue(NAME, getStringOrDefault("Studio.UI.StepToTheNextShot", "Step to the next shot."));
+            putValue(SHORT_DESCRIPTION, getStringOrDefault("Studio.UI.StepToTheNextShot", "Step to the next shot."));
         }
 
         @Override

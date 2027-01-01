@@ -1,5 +1,7 @@
 package org.openpnp.machine.photon.sheets.gui;
 
+import static org.openpnp.Translations.getStringOrDefault;
+
 import javax.swing.JPanel;
 import javax.swing.BoxLayout;
 import javax.swing.JLabel;
@@ -23,7 +25,7 @@ public class RemoveAllFeedersStep extends JPanel {
 		helpText.setBackground(UIManager.getColor("Panel.background"));
 		helpText.setWrapStyleWord(true);
 		helpText.setLineWrap(true);
-		helpText.setText("To program your slots, begin by removing all the Photon feeders from your machine. Then, click Next.");
+		helpText.setText(getStringOrDefault("Studio.UI.ToProgramYourSlotsBegin", "To program your slots, begin by removing all the Photon feeders from your machine. Then, click Next."));
 		add(helpText, BorderLayout.CENTER);
 
 	}

@@ -21,6 +21,8 @@
 
 package org.openpnp.machine.reference.axis.wizards;
 
+import static org.openpnp.Translations.getStringOrDefault;
+
 import javax.swing.JComboBox;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
@@ -80,7 +82,7 @@ public class ReferenceLinearTransformAxisConfigurationWizard extends AbstractAxi
         super(axis);
 
         panelTransformation = new JPanel();
-        panelTransformation.setBorder(new TitledBorder(null, "Linear Transformation", TitledBorder.LEADING, TitledBorder.TOP, null, null));
+        panelTransformation.setBorder(new TitledBorder(null, getStringOrDefault("Studio.UI.LinearTransformation", "Linear Transformation"), TitledBorder.LEADING, TitledBorder.TOP, null, null));
         contentPanel.add(panelTransformation);
         panelTransformation.setLayout(new FormLayout(new ColumnSpec[] {
                 FormSpecs.RELATED_GAP_COLSPEC,
@@ -125,10 +127,10 @@ public class ReferenceLinearTransformAxisConfigurationWizard extends AbstractAxi
                 FormSpecs.RELATED_GAP_ROWSPEC,
                 FormSpecs.DEFAULT_ROWSPEC,}));
 
-        lblInput = new JLabel("Input");
+        lblInput = new JLabel(getStringOrDefault("Studio.UI.Input", "Input"));
         panelTransformation.add(lblInput, "4, 2, center, default");
 
-        lblFactor = new JLabel("Factor");
+        lblFactor = new JLabel(getStringOrDefault("Studio.UI.Factor", "Factor"));
         panelTransformation.add(lblFactor, "8, 2, center, default");
 
         lblInputAxisX = new JLabel("X");
@@ -179,7 +181,7 @@ public class ReferenceLinearTransformAxisConfigurationWizard extends AbstractAxi
         label_7 = new JLabel("+");
         panelTransformation.add(label_7, "8, 14, center, default");
 
-        lblInputAxisRotation = new JLabel("Rotation");
+        lblInputAxisRotation = new JLabel(getStringOrDefault("Studio.UI.Rotation", "Rotation"));
         panelTransformation.add(lblInputAxisRotation, "2, 16, right, default");
 
         inputAxisRotation = new JComboBox(new AxesComboBoxModel(machine, LinearInputAxis.class, Axis.Type.Rotation, true));
@@ -195,15 +197,15 @@ public class ReferenceLinearTransformAxisConfigurationWizard extends AbstractAxi
         label_8 = new JLabel("+");
         panelTransformation.add(label_8, "8, 18, center, default");
 
-        lblOffset = new JLabel("Offset");
+        lblOffset = new JLabel(getStringOrDefault("Studio.UI.Offset", "Offset"));
         panelTransformation.add(lblOffset, "4, 20, right, default");
 
         offset = new JTextField();
         panelTransformation.add(offset, "8, 20, fill, default");
         offset.setColumns(10);
 
-        lblCompensation = new JLabel("Compensation?");
-        lblCompensation.setToolTipText("<html>Determines, whether this transformation is a compensation transformation e.g. Non-Squareness Compensation.<br/>\r\nThis can be used by OpenPnP to optimize some motion where precision is not needed. Initial calibration <br/>and simulation are other applications. \r\n</html>");
+        lblCompensation = new JLabel(getStringOrDefault("Studio.UI.Compensation", "Compensation?"));
+        lblCompensation.setToolTipText(getStringOrDefault("Studio.UI.DeterminesWhetherThisTransformationIs", "<html>Determines, whether this transformation is a compensation transformation e.g. Non-Squareness Compensation.<br/>\r\nThis can be used by OpenPnP to optimize some motion where precision is not needed. Initial calibration <br/>and simulation are other applications. \r\n</html>"));
         panelTransformation.add(lblCompensation, "2, 24, right, default");
 
         compensation = new JCheckBox("");

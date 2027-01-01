@@ -1,5 +1,7 @@
 package org.openpnp.machine.reference.camera.wizards;
 
+import static org.openpnp.Translations.getStringOrDefault;
+
 
 import javax.swing.JLabel;
 import javax.swing.JPanel;
@@ -29,7 +31,7 @@ public class MjpgCaptureCameraWizard extends AbstractConfigurationWizard {
         panelGeneral = new JPanel();
         contentPanel.add(panelGeneral);
         panelGeneral.setBorder(new TitledBorder(null,
-                "General", TitledBorder.LEADING, TitledBorder.TOP, null));
+                getStringOrDefault("Studio.UI.General", "General"), TitledBorder.LEADING, TitledBorder.TOP, null));
         panelGeneral.setLayout(new FormLayout(new ColumnSpec[] {
                 FormSpecs.RELATED_GAP_COLSPEC,
                 FormSpecs.DEFAULT_COLSPEC,
@@ -53,17 +55,17 @@ public class MjpgCaptureCameraWizard extends AbstractConfigurationWizard {
                 FormSpecs.RELATED_GAP_ROWSPEC,
                 FormSpecs.DEFAULT_ROWSPEC,}));
 
-        lblIP = new JLabel("Camera IP Address and Port Number");
+        lblIP = new JLabel(getStringOrDefault("Studio.UI.CameraIPAddressAndPort", "Camera IP Address and Port Number"));
         panelGeneral.add(lblIP, "2, 2, right, default");
 
         ipTextField = new JTextField();
         panelGeneral.add(ipTextField, "4, 2");
         ipTextField.setColumns(16);
 
-        lbluseFor_ip = new JLabel("(IP:port)");
+        lbluseFor_ip = new JLabel(getStringOrDefault("Studio.UI.IPPort", "(IP:port)"));
         panelGeneral.add(lbluseFor_ip, "6, 2");
         
-        lblTimeout = new JLabel("Timeout [ms]");
+        lblTimeout = new JLabel(getStringOrDefault("Studio.UI.TimeoutMs", "Timeout [ms]"));
         panelGeneral.add(lblTimeout, "2, 4, right, default");
         
         timeout = new JTextField();

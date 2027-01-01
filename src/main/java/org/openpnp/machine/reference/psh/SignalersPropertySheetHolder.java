@@ -1,5 +1,7 @@
 package org.openpnp.machine.reference.psh;
 
+import static org.openpnp.Translations.getStringOrDefault;
+
 import java.awt.event.ActionEvent;
 import java.util.List;
 
@@ -35,7 +37,7 @@ public class SignalersPropertySheetHolder extends SimplePropertySheetHolder {
     public Action newAction = new AbstractAction() {
         {
             putValue(SMALL_ICON, Icons.add);
-            putValue(NAME, "New Signaler...");
+            putValue(NAME, getStringOrDefault("Studio.UI.NewSignaler", "New Signaler..."));
             putValue(SHORT_DESCRIPTION, Translations.getString(
                     "SignalersPropertySheetHolder.Action.NewSignaler.Description")); //$NON-NLS-1$
         }

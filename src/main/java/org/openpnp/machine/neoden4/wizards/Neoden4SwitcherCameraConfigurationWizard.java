@@ -1,5 +1,7 @@
 package org.openpnp.machine.neoden4.wizards;
 
+import static org.openpnp.Translations.getStringOrDefault;
+
 import javax.swing.JComboBox;
 import javax.swing.JLabel;
 import javax.swing.JTextField;
@@ -56,13 +58,13 @@ public class Neoden4SwitcherCameraConfigurationWizard extends AbstractConfigurat
                 FormSpecs.RELATED_GAP_ROWSPEC,
                 FormSpecs.DEFAULT_ROWSPEC,}));
         
-        lblNewLabel = new JLabel("Source Camera");
+        lblNewLabel = new JLabel(getStringOrDefault("Studio.UI.SourceCamera", "Source Camera"));
         contentPanel.add(lblNewLabel, "2, 2, right, default");
         
         sourceCamera = new JComboBox();
         contentPanel.add(sourceCamera, "4, 2, fill, default");
         
-        lblNewLabel_1 = new JLabel("Switcher Number");
+        lblNewLabel_1 = new JLabel(getStringOrDefault("Studio.UI.SwitcherNumber", "Switcher Number"));
         contentPanel.add(lblNewLabel_1, "2, 4, right, default");
         
         switcher = new JTextField();
@@ -74,7 +76,7 @@ public class Neoden4SwitcherCameraConfigurationWizard extends AbstractConfigurat
         }
         
         
-        lblExposure = new JLabel("Exposure");
+        lblExposure = new JLabel(getStringOrDefault("Studio.UI.Exposure", "Exposure"));
         lblExposure.setHorizontalAlignment(SwingConstants.TRAILING);
         contentPanel.add(lblExposure, "2, 6, right, default");
         
@@ -82,7 +84,7 @@ public class Neoden4SwitcherCameraConfigurationWizard extends AbstractConfigurat
         cameraExposureTextField.setColumns(16);
         contentPanel.add(cameraExposureTextField, "4, 6, fill, default");
         
-        lblGain = new JLabel("Gain");
+        lblGain = new JLabel(getStringOrDefault("Studio.UI.Gain", "Gain"));
         lblGain.setHorizontalAlignment(SwingConstants.TRAILING);
         contentPanel.add(lblGain, "2, 8, right, default");
         

@@ -1,5 +1,7 @@
 package org.openpnp.gui;
 
+import static org.openpnp.Translations.getStringOrDefault;
+
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.beans.PropertyChangeEvent;
@@ -73,10 +75,10 @@ public class ActuatorControlDialog extends JDialog {
 
         setModalityType(JDialog.ModalityType.MODELESS);
 
-        lblBoolean = new JLabel("Set Boolean Value");
+        lblBoolean = new JLabel(getStringOrDefault("Studio.UI.SetBooleanValue", "Set Boolean Value"));
         getContentPane().add(lblBoolean, "2, 2");
 
-        onBtn = new JButton("On");
+        onBtn = new JButton(getStringOrDefault("Studio.UI.On", "On"));
         getContentPane().add(onBtn, "4, 2");
         onBtn.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
@@ -87,7 +89,7 @@ public class ActuatorControlDialog extends JDialog {
             }
         });
 
-        offBtn = new JButton("Off");
+        offBtn = new JButton(getStringOrDefault("Studio.UI.Off", "Off"));
         getContentPane().add(offBtn, "6, 2");
         offBtn.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
@@ -98,14 +100,14 @@ public class ActuatorControlDialog extends JDialog {
             }
         });
 
-        lblValue = new JLabel("Set Value");
+        lblValue = new JLabel(getStringOrDefault("Studio.UI.SetValue", "Set Value"));
         getContentPane().add(lblValue, "2, 4, right, default");
 
         valueTf = new JTextField();
         getContentPane().add(valueTf, "4, 4, 3, 1");
         valueTf.setColumns(10);
 
-        setBtn = new JButton("Set");
+        setBtn = new JButton(getStringOrDefault("Studio.UI.Set", "Set"));
         setBtn.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
                 UiUtils.submitUiMachineTask(() -> {
@@ -116,13 +118,13 @@ public class ActuatorControlDialog extends JDialog {
         });
         getContentPane().add(setBtn, "8, 4");
 
-        lblSetProfile = new JLabel("Set Profile");
+        lblSetProfile = new JLabel(getStringOrDefault("Studio.UI.SetProfile", "Set Profile"));
         getContentPane().add(lblSetProfile, "2, 5, right, default");
 
         profile = new JComboBox(new ActuatorProfilesComboBoxModel((AbstractActuator) actuator));
         getContentPane().add(profile, "4, 5, 3, 1, fill, default");
 
-        setProfileBtn = new JButton("Set");
+        setProfileBtn = new JButton(getStringOrDefault("Studio.UI.Set", "Set"));
         setProfileBtn.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
                 UiUtils.submitUiMachineTask(() -> {
@@ -132,14 +134,14 @@ public class ActuatorControlDialog extends JDialog {
         });
         getContentPane().add(setProfileBtn, "8, 5");
 
-        lblRead = new JLabel("Read Value");
+        lblRead = new JLabel(getStringOrDefault("Studio.UI.ReadValue", "Read Value"));
         getContentPane().add(lblRead, "2, 7, right, default");
 
         readTf = new JTextField();
         getContentPane().add(readTf, "4, 7, 3, 1");
         readTf.setColumns(10);
 
-        readBtn = new JButton("Read");
+        readBtn = new JButton(getStringOrDefault("Studio.UI.Read", "Read"));
         readBtn.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
                 UiUtils.submitUiMachineTask(() -> {
@@ -150,7 +152,7 @@ public class ActuatorControlDialog extends JDialog {
         });
         getContentPane().add(readBtn, "8, 7");
 
-        readWithDoubleBtn = new JButton("Read with Double");
+        readWithDoubleBtn = new JButton(getStringOrDefault("Studio.UI.ReadWithDouble", "Read with Double"));
         readWithDoubleBtn.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
                 UiUtils.submitUiMachineTask(() -> {
@@ -160,7 +162,7 @@ public class ActuatorControlDialog extends JDialog {
             }
         });
 
-        lblWith = new JLabel("With");
+        lblWith = new JLabel(getStringOrDefault("Studio.UI.With", "With"));
         getContentPane().add(lblWith, "2, 9, right, default");
 
         withDoubleTf = new JTextField();
@@ -168,7 +170,7 @@ public class ActuatorControlDialog extends JDialog {
         withDoubleTf.setColumns(10);
         getContentPane().add(readWithDoubleBtn, "8, 9");
 
-        closeBtn = new JButton("Close");
+        closeBtn = new JButton(getStringOrDefault("Studio.UI.Close", "Close"));
         closeBtn.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
                 setVisible(false);

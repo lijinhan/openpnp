@@ -19,6 +19,8 @@
 
 package org.openpnp.machine.reference.feeder.wizards;
 
+import static org.openpnp.Translations.getStringOrDefault;
+
 import java.awt.Color;
 import java.awt.FlowLayout;
 import java.awt.Font;
@@ -54,7 +56,7 @@ public class AdvancedLoosePartFeederConfigurationWizard
         this.feeder = feeder;
 
         JPanel panel = new JPanel();
-        panel.setBorder(new TitledBorder(null, "Vision", TitledBorder.LEADING, TitledBorder.TOP,
+        panel.setBorder(new TitledBorder(null, getStringOrDefault("Studio.UI.Vision", "Vision"), TitledBorder.LEADING, TitledBorder.TOP,
                 null, null));
         contentPanel.add(panel);
         panel.setLayout(new FormLayout(new ColumnSpec[] {
@@ -70,25 +72,25 @@ public class AdvancedLoosePartFeederConfigurationWizard
                 FormSpecs.RELATED_GAP_ROWSPEC,
                 FormSpecs.DEFAULT_ROWSPEC,}));
 
-        JButton btnEditPipeline = new JButton("Edit");
+        JButton btnEditPipeline = new JButton(getStringOrDefault("Studio.UI.Edit", "Edit"));
         btnEditPipeline.addActionListener(new BtnEditPipelineActionListener());
         
-        JLabel lblFeedPipeline = new JLabel("Feed Pipeline");
+        JLabel lblFeedPipeline = new JLabel(getStringOrDefault("Studio.UI.FeedPipeline", "Feed Pipeline"));
         panel.add(lblFeedPipeline, "2, 2");
         panel.add(btnEditPipeline, "4, 2");
 
-        JButton btnResetPipeline = new JButton("Reset");
+        JButton btnResetPipeline = new JButton(getStringOrDefault("Studio.UI.Reset", "Reset"));
         btnResetPipeline.addActionListener(new BtnResetPipelineActionListener());
         panel.add(btnResetPipeline, "6, 2");
         
-        JLabel lblTrainingPipeline = new JLabel("Training Pipeline");
+        JLabel lblTrainingPipeline = new JLabel(getStringOrDefault("Studio.UI.TrainingPipeline", "Training Pipeline"));
         panel.add(lblTrainingPipeline, "2, 4");
         
-        JButton btnEditTrainingPipeline = new JButton("Edit");
+        JButton btnEditTrainingPipeline = new JButton(getStringOrDefault("Studio.UI.Edit", "Edit"));
         btnEditTrainingPipeline.addActionListener(new BtnEditTrainingPipelineActionListener());
         panel.add(btnEditTrainingPipeline, "4, 4");
         
-        JButton btnResetTrainingPipeline = new JButton("Reset");
+        JButton btnResetTrainingPipeline = new JButton(getStringOrDefault("Studio.UI.Reset", "Reset"));
         btnResetTrainingPipeline.addActionListener(new BtnResetTrainingPipelineActionListener());
         panel.add(btnResetTrainingPipeline, "6, 4");
         
@@ -96,7 +98,7 @@ public class AdvancedLoosePartFeederConfigurationWizard
         FlowLayout flowLayout = (FlowLayout) warningPanel.getLayout();
         contentPanel.add(warningPanel, 0);
         
-        JLabel lblWarningThisFeeder = new JLabel("Warning: This feeder is incomplete and experimental. Use at your own risk.");
+        JLabel lblWarningThisFeeder = new JLabel(getStringOrDefault("Studio.UI.WarningThisFeederIsIncomplete", "Warning: This feeder is incomplete and experimental. Use at your own risk."));
         lblWarningThisFeeder.setFont(new Font("Lucida Grande", Font.PLAIN, 16));
         lblWarningThisFeeder.setForeground(Color.RED);
         lblWarningThisFeeder.setHorizontalAlignment(SwingConstants.LEFT);

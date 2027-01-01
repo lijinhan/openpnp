@@ -19,6 +19,8 @@
 
 package org.openpnp.machine.rapidplacer;
 
+import static org.openpnp.Translations.getStringOrDefault;
+
 import java.awt.event.ActionEvent;
 import java.awt.image.BufferedImage;
 import java.util.HashSet;
@@ -74,7 +76,7 @@ public class RapidFeederConfigurationWizard
     private void createUi() {
         
         panelRapidFeederConfig = new JPanel();
-        panelRapidFeederConfig.setBorder(new TitledBorder(null, "Rapid Feeder Config", TitledBorder.LEADING, TitledBorder.TOP, null, null));
+        panelRapidFeederConfig.setBorder(new TitledBorder(null, getStringOrDefault("Studio.UI.RapidFeederConfig", "Rapid Feeder Config"), TitledBorder.LEADING, TitledBorder.TOP, null, null));
         contentPanel.add(panelRapidFeederConfig);
         panelRapidFeederConfig.setLayout(new FormLayout(new ColumnSpec[] {
                 FormSpecs.RELATED_GAP_COLSPEC,
@@ -87,14 +89,14 @@ public class RapidFeederConfigurationWizard
                 FormSpecs.RELATED_GAP_ROWSPEC,
                 FormSpecs.DEFAULT_ROWSPEC,}));
         
-        lblNewLabel_5 = new JLabel("Address");
+        lblNewLabel_5 = new JLabel(getStringOrDefault("Studio.UI.Address", "Address"));
         panelRapidFeederConfig.add(lblNewLabel_5, "2, 2, right, default");
         
         address = new JTextField();
         panelRapidFeederConfig.add(address, "4, 2");
         address.setColumns(32);
         
-        lblNewLabel_6 = new JLabel("Pitch");
+        lblNewLabel_6 = new JLabel(getStringOrDefault("Studio.UI.Pitch", "Pitch"));
         panelRapidFeederConfig.add(lblNewLabel_6, "2, 4, right, default");
         
         pitch = new JTextField();
@@ -102,7 +104,7 @@ public class RapidFeederConfigurationWizard
         pitch.setColumns(10);
         
         JPanel panelRapidFeederScan = new JPanel();
-        panelRapidFeederScan.setBorder(new TitledBorder(null, "Rapid Feeder Scanning", TitledBorder.LEADING, TitledBorder.TOP, null));
+        panelRapidFeederScan.setBorder(new TitledBorder(null, getStringOrDefault("Studio.UI.RapidFeederScanning", "Rapid Feeder Scanning"), TitledBorder.LEADING, TitledBorder.TOP, null));
         contentPanel.add(panelRapidFeederScan);
         panelRapidFeederScan.setLayout(new FormLayout(new ColumnSpec[] {
                 FormSpecs.RELATED_GAP_COLSPEC,
@@ -131,7 +133,7 @@ public class RapidFeederConfigurationWizard
         lblNewLabel_4 = new JLabel("Y");
         panelRapidFeederScan.add(lblNewLabel_4, "6, 2, center, default");
         
-        lblNewLabel = new JLabel("Scan Start Location");
+        lblNewLabel = new JLabel(getStringOrDefault("Studio.UI.ScanStartLocation", "Scan Start Location"));
         panelRapidFeederScan.add(lblNewLabel, "2, 4, right, default");
         
         startX = new JTextField();
@@ -145,7 +147,7 @@ public class RapidFeederConfigurationWizard
         scanStart = new LocationButtonsPanel(startX, startY, (JTextField) null, (JTextField) null);
         panelRapidFeederScan.add(scanStart, "8, 4");
         
-        lblNewLabel_1 = new JLabel("Scan End Location");
+        lblNewLabel_1 = new JLabel(getStringOrDefault("Studio.UI.ScanEndLocation", "Scan End Location"));
         panelRapidFeederScan.add(lblNewLabel_1, "2, 6, right, default");
         
         endX = new JTextField();
@@ -159,7 +161,7 @@ public class RapidFeederConfigurationWizard
         scanEnd = new LocationButtonsPanel(endX, endY, (JTextField) null, (JTextField) null);
         panelRapidFeederScan.add(scanEnd, "8, 6, default, fill");
         
-        lblNewLabel_2 = new JLabel("Scan Increment");
+        lblNewLabel_2 = new JLabel(getStringOrDefault("Studio.UI.ScanIncrement", "Scan Increment"));
         panelRapidFeederScan.add(lblNewLabel_2, "2, 8, right, default");
         
         inc = new JTextField();
@@ -261,7 +263,7 @@ public class RapidFeederConfigurationWizard
         return qrCodes;
     }
     
-    private Action scanAction = new AbstractAction("Scan") {
+    private Action scanAction = new AbstractAction(getStringOrDefault("Studio.UI.Scan", "Scan")) {
         @Override
         public void actionPerformed(ActionEvent e) {
             UiUtils.submitUiMachineTask(() -> {

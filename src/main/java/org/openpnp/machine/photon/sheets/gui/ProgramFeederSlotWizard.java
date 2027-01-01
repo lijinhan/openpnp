@@ -1,5 +1,7 @@
 package org.openpnp.machine.photon.sheets.gui;
 
+import static org.openpnp.Translations.getStringOrDefault;
+
 import java.awt.*;
 
 import javax.swing.*;
@@ -20,7 +22,7 @@ public class ProgramFeederSlotWizard extends JDialog {
 	private final JButton wizardButton;
 
 	public ProgramFeederSlotWizard() {
-		setTitle("Program Feeder Slot Wizard");
+		setTitle(getStringOrDefault("Studio.UI.ProgramFeederSlotWizard", "Program Feeder Slot Wizard"));
 		setBounds(100, 100, 450, 300);
 		
 		JPanel buttonsPanel = new JPanel();
@@ -36,7 +38,7 @@ public class ProgramFeederSlotWizard extends JDialog {
 				RowSpec.decode("29px"),
 				FormSpecs.RELATED_GAP_ROWSPEC,}));
 
-		wizardButton = new JButton("Next");
+		wizardButton = new JButton(getStringOrDefault("Studio.UI.Next", "Next"));
 		buttonsPanel.add(wizardButton, "4, 2, left, top");
 		wizardButton.addActionListener(wizardButtonAction);
 
@@ -65,7 +67,7 @@ public class ProgramFeederSlotWizard extends JDialog {
 			CardLayout wizardStepsLayout = (CardLayout) wizardSteps.getLayout();
 			if(removeAllFeedersStep.isVisible()) {
 				wizardStepsLayout.show(wizardSteps, UPDATE_FLOORS_PANEL);
-				wizardButton.setText("Finish");
+				wizardButton.setText(getStringOrDefault("Studio.UI.Finish", "Finish"));
 				feederSlotUpdateStep.startThread();
 			} else if(feederSlotUpdateStep.isVisible()) {
 				wizard.setVisible(false);

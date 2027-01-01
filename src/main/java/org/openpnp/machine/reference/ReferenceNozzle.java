@@ -1,5 +1,7 @@
 package org.openpnp.machine.reference;
 
+import static org.openpnp.Translations.getStringOrDefault;
+
 import java.awt.event.ActionEvent;
 import java.util.Arrays;
 import java.util.HashMap;
@@ -900,7 +902,7 @@ public class ReferenceNozzle extends AbstractNozzle implements HeadMountable {
         return new Action[] {deleteAction};
     }
 
-    public Action deleteAction = new AbstractAction("Delete Nozzle") {
+    public Action deleteAction = new AbstractAction(getStringOrDefault("Studio.UI.DeleteNozzle", "Delete Nozzle")) {
         {
             putValue(SMALL_ICON, Icons.nozzleRemove);
             putValue(NAME, Translations.getString("ReferenceNozzle.Action.Delete")); //$NON-NLS-1$

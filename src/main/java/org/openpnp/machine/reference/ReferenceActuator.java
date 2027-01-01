@@ -19,6 +19,8 @@
 
 package org.openpnp.machine.reference;
 
+import static org.openpnp.Translations.getStringOrDefault;
+
 import java.awt.event.ActionEvent;
 import java.util.ArrayList;
 
@@ -367,7 +369,7 @@ public class ReferenceActuator extends AbstractActuator implements HeadMountable
         return new Action[] { deleteAction, permutateUpAction, permutateDownAction };
     }
     
-    public Action deleteAction = new AbstractAction("Delete Actuator") {
+    public Action deleteAction = new AbstractAction(getStringOrDefault("Studio.UI.DeleteActuator", "Delete Actuator")) {
         {
             putValue(SMALL_ICON, Icons.delete);
             putValue(NAME, Translations.getString("ReferenceActuator.Actions.Delete")); //$NON-NLS-1$

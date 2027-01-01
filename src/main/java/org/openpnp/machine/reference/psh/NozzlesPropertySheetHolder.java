@@ -1,5 +1,7 @@
 package org.openpnp.machine.reference.psh;
 
+import static org.openpnp.Translations.getStringOrDefault;
+
 import java.awt.event.ActionEvent;
 import java.util.List;
 
@@ -35,7 +37,7 @@ public class NozzlesPropertySheetHolder extends SimplePropertySheetHolder {
     public Action newAction = new AbstractAction() {
         {
             putValue(SMALL_ICON, Icons.nozzleAdd);
-            putValue(NAME, "New Nozzle...");
+            putValue(NAME, getStringOrDefault("Studio.UI.NewNozzle", "New Nozzle..."));
             putValue(SHORT_DESCRIPTION, Translations.getString(
                     "NozzlesPropertySheetHolder.Action.NewNozzle.Description")); //$NON-NLS-1$
         }

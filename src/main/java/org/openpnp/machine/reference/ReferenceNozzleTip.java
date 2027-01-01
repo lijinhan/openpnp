@@ -1,5 +1,7 @@
 package org.openpnp.machine.reference;
 
+import static org.openpnp.Translations.getStringOrDefault;
+
 import java.awt.Color;
 import java.awt.event.ActionEvent;
 import java.awt.image.BufferedImage;
@@ -1080,7 +1082,7 @@ public class ReferenceNozzleTip extends AbstractNozzleTip {
         }
     }
 
-    public Action loadAction = new AbstractAction("Load") {
+    public Action loadAction = new AbstractAction(getStringOrDefault("Studio.UI.Load", "Load")) {
         {
             putValue(SMALL_ICON, Icons.nozzleTipLoad);
             putValue(NAME, Translations.getString("ReferenceNozzleTip.Action.Load")); //$NON-NLS-1$
@@ -1097,7 +1099,7 @@ public class ReferenceNozzleTip extends AbstractNozzleTip {
         }
     };
 
-    public Action unloadAction = new AbstractAction("Unload") {
+    public Action unloadAction = new AbstractAction(getStringOrDefault("Studio.UI.Unload", "Unload")) {
         {
             putValue(SMALL_ICON, Icons.nozzleTipUnload);
             putValue(NAME, Translations.getString("ReferenceNozzleTip.Action.Unload")); //$NON-NLS-1$
@@ -1113,7 +1115,7 @@ public class ReferenceNozzleTip extends AbstractNozzleTip {
             });
         }
     };
-    public Action deleteAction = new AbstractAction("Delete Nozzle Tip") {
+    public Action deleteAction = new AbstractAction(getStringOrDefault("Studio.UI.DeleteNozzleTip", "Delete Nozzle Tip")) {
         {
             putValue(SMALL_ICON, Icons.nozzleTipRemove);
             putValue(NAME, Translations.getString("ReferenceNozzleTip.Action.Delete")); //$NON-NLS-1$

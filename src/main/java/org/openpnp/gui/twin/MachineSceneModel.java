@@ -6,7 +6,7 @@ import java.util.List;
 import org.openpnp.gui.twin.MachineScene.Bin;
 
 /**
- * Parametric, reduced LumenPnP 4.1 assembly. Dimensions in mm.
+ * CAD-derived 4.1 assembly with a parametric fallback. Dimensions in mm.
  * Motion coordinates come from the 4.1 machine profile. Unmeasured mounts are schematic.
  * Neither this class nor the renderer has a dependency on machine control.
  */
@@ -28,15 +28,28 @@ final class MachineSceneModel {
 
     void draw(double[] pose, double[] bottom, double[] primary, double[] secondary,
             double[] n1, double[] n2, List<Bin> bins) {
-        frame();
-        stage(CY);
-        stage(CY + 120);
-        lens(bottom[0], bottom[1], BED + 0.4, true);
-        if (primary != null) {
-            fiducial(primary, false);
+        if (CadAssembly.INSTANCE != null) {
+            r.mesh(CadAssembly.FRAME, CX, CY, 0);
+            // Camera Z is an optical working plane, not the mounting height.
+            r.mesh(CadAssembly.CAMERA, bottom[0], bottom[1], 0);
+            if (primary != null) {
+                marker(primary, CadAssembly.PRIMARY);
+            }
+            if (secondary != null) {
+                marker(secondary, CadAssembly.SECONDARY);
+            }
         }
-        if (secondary != null) {
-            fiducial(secondary, true);
+        else {
+            frame();
+            stage(CY);
+            stage(CY + 120);
+            lens(bottom[0], bottom[1], BED + 0.4, true);
+            if (primary != null) {
+                fiducial(primary, false);
+            }
+            if (secondary != null) {
+                fiducial(secondary, true);
+            }
         }
         for (Bin bin : bins) {
             bin(bin);
@@ -44,6 +57,12 @@ final class MachineSceneModel {
         if (pose != null) {
             gantry(pose, n1, n2);
         }
+    }
+
+    private void marker(double[] p, int group) {
+        r.mesh(group, p[0], p[1], p[2]);
+        r.cylinder(p[0], p[1], p[2] + 0.05, 3.6, 0.15, INK);
+        r.cylinder(p[0], p[1], p[2] + 0.21, 0.65, 0.1, WHITE);
     }
 
     private void frame() {
@@ -184,6 +203,13 @@ final class MachineSceneModel {
     }
 
     void gantry(double[] p, double[] n1, double[] n2) {
+        if (CadAssembly.INSTANCE != null) {
+            r.mesh(CadAssembly.GANTRY, CX, p[1], 0);
+            r.mesh(CadAssembly.HEAD, p[0], p[1], 0);
+            spindle(CadAssembly.LEFT, p[0]+n1[0], p[1]+n1[1], p[2]+n1[2], p[3], RED);
+            spindle(CadAssembly.RIGHT, p[0]+n2[0], p[1]+n2[1], 63-p[2]+n2[2], p[4], BLUE);
+            return;
+        }
         double x = p[0], y = p[1], gy = y + 32;
         for (int d : new int[] { -1, 1 }) {
             double sx = CX + 290 * d;
@@ -216,6 +242,18 @@ final class MachineSceneModel {
         r.box(x, y - 52, 111, 6, 2, 23, MINT);
         nozzle(x + n1[0], y + n1[1], p[2] + n1[2], p[3], RED);
         nozzle(x + n2[0], y + n2[1], 63 - p[2] + n2[2], p[4], BLUE);
+    }
+
+    private void spindle(int side, double x, double y, double z, double angle, int color) {
+        r.mesh(side, x, y, z);
+        // Replaceable tip and angle witness are schematic. The slide body does not rotate.
+        r.cylinder(x, y, z, 1.4, 5, STEEL);
+        r.cylinder(x, y, z + 5, 5, 5, color);
+        r.cylinder(x, y, z + 128.5, 6.5, 1, color);
+        r.local(x, y, angle);
+        r.box(0, -4, z + 129.5, 2, 7, 0.8, WHITE);
+        r.box(0, -5, z + 5.5, 2, 3, 3.5, AMBER);
+        r.local(0, 0, 0);
     }
 
     private void nozzle(double x, double y, double z, double angle, int color) {

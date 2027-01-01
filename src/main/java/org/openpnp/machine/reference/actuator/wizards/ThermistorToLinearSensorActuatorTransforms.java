@@ -1,5 +1,7 @@
 package org.openpnp.machine.reference.actuator.wizards;
 
+import static org.openpnp.Translations.getStringOrDefault;
+
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.border.TitledBorder;
@@ -48,7 +50,7 @@ public class ThermistorToLinearSensorActuatorTransforms extends AbstractConfigur
     private void createUi() {
         
         panel = new JPanel();
-        panel.setBorder(new TitledBorder(null, "Thermistor", TitledBorder.LEADING, TitledBorder.TOP, null, null));
+        panel.setBorder(new TitledBorder(null, getStringOrDefault("Studio.UI.Thermistor", "Thermistor"), TitledBorder.LEADING, TitledBorder.TOP, null, null));
         contentPanel.add(panel);
         panel.setLayout(new FormLayout(new ColumnSpec[] {
                 FormSpecs.RELATED_GAP_COLSPEC,
@@ -99,7 +101,7 @@ public class ThermistorToLinearSensorActuatorTransforms extends AbstractConfigur
         panel.add(r1, "4, 8, fill, default");
         r1.setColumns(10);
         
-        lblNewLabel_9 = new JLabel("(Not yet supported)");
+        lblNewLabel_9 = new JLabel(getStringOrDefault("Studio.UI.NotYetSupported", "(Not yet supported)"));
         panel.add(lblNewLabel_9, "6, 8");
         
         lblNewLabel_4 = new JLabel("R2");
@@ -123,14 +125,14 @@ public class ThermistorToLinearSensorActuatorTransforms extends AbstractConfigur
                 FormSpecs.RELATED_GAP_ROWSPEC,
                 FormSpecs.DEFAULT_ROWSPEC,}));
         
-        lblNewLabel_5 = new JLabel("Maximum Value");
+        lblNewLabel_5 = new JLabel(getStringOrDefault("Studio.UI.MaximumValue", "Maximum Value"));
         panel_1.add(lblNewLabel_5, "2, 2, right, default");
         
         adcMax = new JTextField();
         panel_1.add(adcMax, "4, 2, fill, default");
         adcMax.setColumns(10);
         
-        lblNewLabel_6 = new JLabel("Voltage Reference");
+        lblNewLabel_6 = new JLabel(getStringOrDefault("Studio.UI.VoltageReference", "Voltage Reference"));
         panel_1.add(lblNewLabel_6, "2, 4, right, default");
         
         vRef = new JTextField();
@@ -138,7 +140,7 @@ public class ThermistorToLinearSensorActuatorTransforms extends AbstractConfigur
         vRef.setColumns(10);
         
         panel_2 = new JPanel();
-        panel_2.setBorder(new TitledBorder(null, "Linear Transform", TitledBorder.LEADING, TitledBorder.TOP, null, null));
+        panel_2.setBorder(new TitledBorder(null, getStringOrDefault("Studio.UI.LinearTransform", "Linear Transform"), TitledBorder.LEADING, TitledBorder.TOP, null, null));
         contentPanel.add(panel_2);
         panel_2.setLayout(new FormLayout(new ColumnSpec[] {
                 FormSpecs.RELATED_GAP_COLSPEC,
@@ -151,14 +153,14 @@ public class ThermistorToLinearSensorActuatorTransforms extends AbstractConfigur
                 FormSpecs.RELATED_GAP_ROWSPEC,
                 FormSpecs.DEFAULT_ROWSPEC,}));
         
-        lblNewLabel_7 = new JLabel("Scale");
+        lblNewLabel_7 = new JLabel(getStringOrDefault("Studio.UI.Scale", "Scale"));
         panel_2.add(lblNewLabel_7, "2, 2, right, default");
         
         scale = new JTextField();
         panel_2.add(scale, "4, 2, fill, default");
         scale.setColumns(10);
         
-        lblNewLabel_8 = new JLabel("Offset");
+        lblNewLabel_8 = new JLabel(getStringOrDefault("Studio.UI.Offset", "Offset"));
         panel_2.add(lblNewLabel_8, "2, 4, right, default");
         
         offset = new JTextField();

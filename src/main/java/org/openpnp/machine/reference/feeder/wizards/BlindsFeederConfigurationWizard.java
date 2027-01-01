@@ -22,6 +22,8 @@
 
 package org.openpnp.machine.reference.feeder.wizards;
 
+import static org.openpnp.Translations.getStringOrDefault;
+
 import java.awt.Color;
 import java.awt.event.ActionEvent;
 
@@ -71,7 +73,7 @@ public class BlindsFeederConfigurationWizard extends AbstractConfigurationWizard
 
         panelPart = new JPanel();
         panelPart.setBorder(new TitledBorder(null,
-                "General Settings", TitledBorder.LEADING, TitledBorder.TOP, null,
+                getStringOrDefault("Studio.UI.GeneralSettings", "General Settings"), TitledBorder.LEADING, TitledBorder.TOP, null,
                 new Color(0, 0, 0)));
         contentPanel.add(panelPart);
         panelPart.setLayout(new FormLayout(new ColumnSpec[] {
@@ -103,7 +105,7 @@ public class BlindsFeederConfigurationWizard extends AbstractConfigurationWizard
                 FormSpecs.RELATED_GAP_ROWSPEC,
                 FormSpecs.DEFAULT_ROWSPEC,}));
 
-        lblPart = new JLabel("Part");
+        lblPart = new JLabel(getStringOrDefault("Studio.UI.Part", "Part"));
         panelPart.add(lblPart, "2, 2, right, default");
 
         comboBoxPart = new JComboBox();
@@ -114,16 +116,16 @@ public class BlindsFeederConfigurationWizard extends AbstractConfigurationWizard
         btnOcrDetect = new JButton(performOcrAction);
         panelPart.add(btnOcrDetect, "14, 2");
 
-        lblRotationInTape = new JLabel("Rotation in Tape");
-        lblRotationInTape.setToolTipText("<html>\n<p>The <strong>Rotation in Tape</strong> setting must be interpreted relative to the tape's orientation, <br/>\nregardless of how the feeder/tape is oriented on the machine. </p>\n<ol>\n<li>\n<p>Look at the <strong>neutral</strong> upright orientation of the part package/footprint <br/>\nas drawn inside your E-CAD <strong>library</strong>.</p>\n</li>\n<li>\n<p>Note how pin 1, polarity, cathode etc. are oriented.  <br/>\nThis is your 0° for the part.</p>\n</li>\n<li>\n<p>Look at the tape so that the sprocket holes are at the top. <br/>\nThis is your 0° tape orientation (per EIA-481 industry standard).</p>\n</li>\n<li>\n<p>Determine how the part is rotated inside the tape pocket, <em>relative</em> from  <br/>\nits upright orientation in (1).  Positive rotation goes counter-clockwise.<br/>\nThis is your <strong>Rotation in Tape</strong>.</p>\n</li>\n</ol>\n</html>");
+        lblRotationInTape = new JLabel(getStringOrDefault("Studio.UI.RotationInTape", "Rotation in Tape"));
+        lblRotationInTape.setToolTipText(getStringOrDefault("Studio.UI.TheRotationInTapeSetting", "<html>\n<p>The <strong>Rotation in Tape</strong> setting must be interpreted relative to the tape's orientation, <br/>\nregardless of how the feeder/tape is oriented on the machine. </p>\n<ol>\n<li>\n<p>Look at the <strong>neutral</strong> upright orientation of the part package/footprint <br/>\nas drawn inside your E-CAD <strong>library</strong>.</p>\n</li>\n<li>\n<p>Note how pin 1, polarity, cathode etc. are oriented.  <br/>\nThis is your 0° for the part.</p>\n</li>\n<li>\n<p>Look at the tape so that the sprocket holes are at the top. <br/>\nThis is your 0° tape orientation (per EIA-481 industry standard).</p>\n</li>\n<li>\n<p>Determine how the part is rotated inside the tape pocket, <em>relative</em> from  <br/>\nits upright orientation in (1).  Positive rotation goes counter-clockwise.<br/>\nThis is your <strong>Rotation in Tape</strong>.</p>\n</li>\n</ol>\n</html>"));
         panelPart.add(lblRotationInTape, "2, 4, right, default");
 
         textFieldLocationRotation = new JTextField();
         panelPart.add(textFieldLocationRotation, "4, 4, fill, default");
         textFieldLocationRotation.setColumns(4);
 
-        lblPartTopZ = new JLabel("Part Z");
-        lblPartTopZ.setToolTipText("Part pickup Z");
+        lblPartTopZ = new JLabel(getStringOrDefault("Studio.UI.PartZ", "Part Z"));
+        lblPartTopZ.setToolTipText(getStringOrDefault("Studio.UI.PartPickupZ", "Part pickup Z"));
         panelPart.add(lblPartTopZ, "8, 4, right, default");
 
         textFieldPartZ = new JTextField();
@@ -134,7 +136,7 @@ public class BlindsFeederConfigurationWizard extends AbstractConfigurationWizard
         btnCaptureToolZ.setHideActionText(true);
         panelPart.add(btnCaptureToolZ, "14, 4, left, default");
 
-        lblRetryCount = new JLabel("Retry Count");
+        lblRetryCount = new JLabel(getStringOrDefault("Studio.UI.RetryCount", "Retry Count"));
         panelPart.add(lblRetryCount, "2, 6, right, default");
 
         retryCountTf = new JTextField();
@@ -144,7 +146,7 @@ public class BlindsFeederConfigurationWizard extends AbstractConfigurationWizard
         panelTapeSettings = new JPanel();
         contentPanel.add(panelTapeSettings);
         panelTapeSettings.setBorder(new TitledBorder(
-                null, "Tape Settings",
+                null, getStringOrDefault("Studio.UI.TapeSettings", "Tape Settings"),
                 TitledBorder.LEADING, TitledBorder.TOP, null, new Color(0, 0, 0)));
         panelTapeSettings.setLayout(new FormLayout(new ColumnSpec[] {
                 FormSpecs.RELATED_GAP_COLSPEC,
@@ -176,8 +178,8 @@ public class BlindsFeederConfigurationWizard extends AbstractConfigurationWizard
                         FormSpecs.RELATED_GAP_ROWSPEC,
                         FormSpecs.DEFAULT_ROWSPEC,}));
 
-        lblTapeLength = new JLabel("Tape Length");
-        lblTapeLength.setToolTipText("Length of the tape.");
+        lblTapeLength = new JLabel(getStringOrDefault("Studio.UI.TapeLength", "Tape Length"));
+        lblTapeLength.setToolTipText(getStringOrDefault("Studio.UI.LengthOfTheTape", "Length of the tape."));
         panelTapeSettings.add(lblTapeLength, "2, 2, right, default");
 
         textFieldTapeLength = new JTextField();
@@ -185,8 +187,8 @@ public class BlindsFeederConfigurationWizard extends AbstractConfigurationWizard
         textFieldTapeLength.setColumns(10);
         panelTapeSettings.add(textFieldTapeLength, "4, 2");
 
-        lblFeederExtent = new JLabel("Feeder Extent");
-        lblFeederExtent.setToolTipText("Total feeder holder extent (all tapes).");
+        lblFeederExtent = new JLabel(getStringOrDefault("Studio.UI.FeederExtent", "Feeder Extent"));
+        lblFeederExtent.setToolTipText(getStringOrDefault("Studio.UI.TotalFeederHolderExtentAll", "Total feeder holder extent (all tapes)."));
         panelTapeSettings.add(lblFeederExtent, "8, 2, right, default");
 
         textFieldFeederExtent = new JTextField();
@@ -199,26 +201,26 @@ public class BlindsFeederConfigurationWizard extends AbstractConfigurationWizard
         panelTapeSettings.add(btnShowInfo, "14, 2");
 
         btnAutoSetup = new JButton(autoSetup);
-        btnAutoSetup.setToolTipText("Capture the pocket pitch, size and centerline from the current camera position.");
+        btnAutoSetup.setToolTipText(getStringOrDefault("Studio.UI.CaptureThePocketPitchSize", "Capture the pocket pitch, size and centerline from the current camera position."));
         panelTapeSettings.add(btnAutoSetup, "14, 4, 1, 3");
 
-        lblPocketPitch = new JLabel("Pocket Pitch");
-        lblPocketPitch.setToolTipText("Picth of the part pockets in the tape.");
+        lblPocketPitch = new JLabel(getStringOrDefault("Studio.UI.PocketPitch", "Pocket Pitch"));
+        lblPocketPitch.setToolTipText(getStringOrDefault("Studio.UI.PicthOfThePartPockets", "Picth of the part pockets in the tape."));
         panelTapeSettings.add(lblPocketPitch, "2, 4, right, default");
 
         textFieldPocketPitch = new JTextField();
         panelTapeSettings.add(textFieldPocketPitch, "4, 4");
         textFieldPocketPitch.setColumns(5);
 
-        lblPartSize = new JLabel("Pocket Size");
-        lblPartSize.setToolTipText("Size of the pocket across the tape.");
+        lblPartSize = new JLabel(getStringOrDefault("Studio.UI.PocketSize", "Pocket Size"));
+        lblPartSize.setToolTipText(getStringOrDefault("Studio.UI.SizeOfThePocketAcross", "Size of the pocket across the tape."));
         panelTapeSettings.add(lblPartSize, "8, 4, right, default");
 
         textFieldPocketSize = new JTextField();
         textFieldPocketSize.setColumns(5);
         panelTapeSettings.add(textFieldPocketSize, "10, 4");
 
-        lblPocketCount = new JLabel("Pocket Count");
+        lblPocketCount = new JLabel(getStringOrDefault("Studio.UI.PocketCount", "Pocket Count"));
         panelTapeSettings.add(lblPocketCount, "2, 6, right, default");
 
         textFieldPocketCount = new JTextField();
@@ -226,49 +228,49 @@ public class BlindsFeederConfigurationWizard extends AbstractConfigurationWizard
         panelTapeSettings.add(textFieldPocketCount, "4, 6");
         textFieldPocketCount.setColumns(10);
 
-        lblPocketCenterline = new JLabel("Pocket Centerline");
-        lblPocketCenterline.setToolTipText("Centerline of the pockets i.e. the perpendicular distance between the tape pocket centerline and fiducial 1.");
+        lblPocketCenterline = new JLabel(getStringOrDefault("Studio.UI.PocketCenterline", "Pocket Centerline"));
+        lblPocketCenterline.setToolTipText(getStringOrDefault("Studio.UI.CenterlineOfThePocketsI", "Centerline of the pockets i.e. the perpendicular distance between the tape pocket centerline and fiducial 1."));
         panelTapeSettings.add(lblPocketCenterline, "8, 6, right, default");
 
         textFieldPocketCenterline = new JTextField();
         panelTapeSettings.add(textFieldPocketCenterline, "10, 6");
         textFieldPocketCenterline.setColumns(5);
 
-        lblFirstPocket = new JLabel("First Pocket");
-        lblFirstPocket.setToolTipText("First pocket of the tape that contains a part. Use the Show Features Button to indicate pocket numbers.");
+        lblFirstPocket = new JLabel(getStringOrDefault("Studio.UI.FirstPocket", "First Pocket"));
+        lblFirstPocket.setToolTipText(getStringOrDefault("Studio.UI.FirstPocketOfTheTape", "First pocket of the tape that contains a part. Use the Show Features Button to indicate pocket numbers."));
         panelTapeSettings.add(lblFirstPocket, "2, 8, right, default");
 
         textFieldFirstPocket = new JTextField();
         panelTapeSettings.add(textFieldFirstPocket, "4, 8, fill, default");
         textFieldFirstPocket.setColumns(10);
 
-        lblFeederNo = new JLabel("Feeder No.");
+        lblFeederNo = new JLabel(getStringOrDefault("Studio.UI.FeederNo", "Feeder No."));
         panelTapeSettings.add(lblFeederNo, "8, 8, right, default");
-        lblFeederNo.setToolTipText("Feeder lane number inside the same holder.");
+        lblFeederNo.setToolTipText(getStringOrDefault("Studio.UI.FeederLaneNumberInsideThe", "Feeder lane number inside the same holder."));
 
         textFieldFeederNo = new JTextField();
         panelTapeSettings.add(textFieldFeederNo, "10, 8");
         textFieldFeederNo.setEditable(false);
         textFieldFeederNo.setColumns(10);
 
-        lblLastPocket = new JLabel("Last Pocket");
-        lblLastPocket.setToolTipText("Last pocket of the tape that contains a part. Use the Show Features Button to indicate pocket numbers.");
+        lblLastPocket = new JLabel(getStringOrDefault("Studio.UI.LastPocket", "Last Pocket"));
+        lblLastPocket.setToolTipText(getStringOrDefault("Studio.UI.LastPocketOfTheTape", "Last pocket of the tape that contains a part. Use the Show Features Button to indicate pocket numbers."));
         panelTapeSettings.add(lblLastPocket, "2, 10, right, default");
 
         textFieldLastPocket = new JTextField();
         panelTapeSettings.add(textFieldLastPocket, "4, 10");
         textFieldLastPocket.setColumns(5);
 
-        lblFeedersTotal = new JLabel("Feeders Total");
+        lblFeedersTotal = new JLabel(getStringOrDefault("Studio.UI.FeedersTotal", "Feeders Total"));
         panelTapeSettings.add(lblFeedersTotal, "8, 10, right, default");
-        lblFeedersTotal.setToolTipText("Total number of feeder lanes in the same holder. ");
+        lblFeedersTotal.setToolTipText(getStringOrDefault("Studio.UI.TotalNumberOfFeederLanes", "Total number of feeder lanes in the same holder. "));
 
         textFieldFeedersTotal = new JTextField();
         panelTapeSettings.add(textFieldFeedersTotal, "10, 10");
         textFieldFeedersTotal.setEditable(false);
         textFieldFeedersTotal.setColumns(5);
 
-        lblFeedCount = new JLabel("Feed Count");
+        lblFeedCount = new JLabel(getStringOrDefault("Studio.UI.FeedCount", "Feed Count"));
         panelTapeSettings.add(lblFeedCount, "2, 12, right, default");
 
         textFieldFeedCount = new JTextField();
@@ -279,7 +281,7 @@ public class BlindsFeederConfigurationWizard extends AbstractConfigurationWizard
         panelTapeSettings.add(btnResetFeedCount, "14, 12");
 
         panelCover = new JPanel();
-        panelCover.setBorder(new TitledBorder(null, "Cover Settings", TitledBorder.LEADING,
+        panelCover.setBorder(new TitledBorder(null, getStringOrDefault("Studio.UI.CoverSettings", "Cover Settings"), TitledBorder.LEADING,
                 TitledBorder.TOP, null, null));
         contentPanel.add(panelCover);
         panelCover.setLayout(new FormLayout(new ColumnSpec[] {
@@ -311,13 +313,13 @@ public class BlindsFeederConfigurationWizard extends AbstractConfigurationWizard
                         FormSpecs.RELATED_GAP_ROWSPEC,
                         FormSpecs.DEFAULT_ROWSPEC,}));
 
-        lblCoverType = new JLabel("Cover Type");
+        lblCoverType = new JLabel(getStringOrDefault("Studio.UI.CoverType", "Cover Type"));
         panelCover.add(lblCoverType, "2, 2, right, default");
 
         comboBoxCoverType = new JComboBox(BlindsFeeder.CoverType.values());
         panelCover.add(comboBoxCoverType, "4, 2, fill, default");
 
-        lblCoverOpenClose = new JLabel("Cover Open/Close");
+        lblCoverOpenClose = new JLabel(getStringOrDefault("Studio.UI.CoverOpenClose", "Cover Open/Close"));
         panelCover.add(lblCoverOpenClose, "8, 2, right, default");
 
         comboBoxCoverActuation = new JComboBox(BlindsFeeder.CoverActuation.values());
@@ -326,15 +328,15 @@ public class BlindsFeederConfigurationWizard extends AbstractConfigurationWizard
         btnOpenCover = new JButton(openCover);
         panelCover.add(btnOpenCover, "14, 2");
 
-        lblPushSpeed = new JLabel("Push speed");
-        lblPushSpeed.setToolTipText("Speed factor when pushing the cover.");
+        lblPushSpeed = new JLabel(getStringOrDefault("Studio.UI.PushSpeed", "Push speed"));
+        lblPushSpeed.setToolTipText(getStringOrDefault("Studio.UI.SpeedFactorWhenPushingThe", "Speed factor when pushing the cover."));
         panelCover.add(lblPushSpeed, "2, 4, right, default");
 
         textFieldPushSpeed = new JTextField();
         panelCover.add(textFieldPushSpeed, "4, 4");
         textFieldPushSpeed.setColumns(10);
 
-        lblPushZOffset = new JLabel("Push Z Offset");
+        lblPushZOffset = new JLabel(getStringOrDefault("Studio.UI.PushZOffset", "Push Z Offset"));
         panelCover.add(lblPushZOffset, "8, 4, right, default");
 
         textFieldPushZOffset = new JTextField();
@@ -345,24 +347,24 @@ public class BlindsFeederConfigurationWizard extends AbstractConfigurationWizard
         panelCover.add(btnCloseThis, "14, 4");
 
         btnOpenAll = new JButton(openAllCovers);
-        btnOpenAll.setText("Open all Covers");
+        btnOpenAll.setText(getStringOrDefault("Studio.UI.OpenAllCovers.3dbebb7", "Open all Covers"));
         panelCover.add(btnOpenAll, "14, 6");
 
         btnCloseAll = new JButton(closeAllCovers);
-        btnCloseAll.setText("Close all Covers");
-        btnCloseAll.setToolTipText("Close the opened covers of all the feeders of the machine (including those of enabled feeders where the cover state is unknown).");
+        btnCloseAll.setText(getStringOrDefault("Studio.UI.CloseAllCovers.3c5e100", "Close all Covers"));
+        btnCloseAll.setToolTipText(getStringOrDefault("Studio.UI.CloseTheOpenedCoversOf.c231253", "Close the opened covers of all the feeders of the machine (including those of enabled feeders where the cover state is unknown)."));
         panelCover.add(btnCloseAll, "14, 8");
 
-        lblEdgeBeginDistance = new JLabel("Edge Distance Open");
-        lblEdgeBeginDistance.setToolTipText("Distance from sprocket to the edge used for opening the cover (default: 2mm).");
+        lblEdgeBeginDistance = new JLabel(getStringOrDefault("Studio.UI.EdgeDistanceOpen", "Edge Distance Open"));
+        lblEdgeBeginDistance.setToolTipText(getStringOrDefault("Studio.UI.DistanceFromSprocketToThe.ee408bd", "Distance from sprocket to the edge used for opening the cover (default: 2mm)."));
         panelCover.add(lblEdgeBeginDistance, "2, 10, right, default");
 
         textFieldEdgeOpeningDistance = new JTextField();
         panelCover.add(textFieldEdgeOpeningDistance, "4, 10");
         textFieldEdgeOpeningDistance.setColumns(10);
 
-        lblEdgeEnd = new JLabel("Edge Distance Closed");
-        lblEdgeEnd.setToolTipText("Distance from sprocket to the edge used for closing the cover (default: 2mm).");
+        lblEdgeEnd = new JLabel(getStringOrDefault("Studio.UI.EdgeDistanceClosed", "Edge Distance Closed"));
+        lblEdgeEnd.setToolTipText(getStringOrDefault("Studio.UI.DistanceFromSprocketToThe", "Distance from sprocket to the edge used for closing the cover (default: 2mm)."));
         panelCover.add(lblEdgeEnd, "8, 10, right, default");
 
         textFieldEdgeClosingDistance = new JTextField();
@@ -432,10 +434,10 @@ public class BlindsFeederConfigurationWizard extends AbstractConfigurationWizard
     }
 
     private Action performOcrAction =
-            new AbstractAction("OCR Detect") {
+            new AbstractAction(getStringOrDefault("Studio.UI.OCRDetect", "OCR Detect")) {
         {
             putValue(Action.SHORT_DESCRIPTION,
-                    "Try to detect and set the part by OCR.");
+                    getStringOrDefault("Studio.UI.TryToDetectAndSet", "Try to detect and set the part by OCR."));
         }
 
         @Override
@@ -448,10 +450,10 @@ public class BlindsFeederConfigurationWizard extends AbstractConfigurationWizard
     };
 
     private Action captureToolCoordinatesAction =
-            new AbstractAction("Get Tool Z", Icons.captureTool) {
+            new AbstractAction(getStringOrDefault("Studio.UI.GetToolZ", "Get Tool Z"), Icons.captureTool) {
         {
             putValue(Action.SHORT_DESCRIPTION,
-                    "Capture the Z height that the tool is at.");
+                    getStringOrDefault("Studio.UI.CaptureTheZHeightThat", "Capture the Z height that the tool is at."));
         }
 
         @Override
@@ -464,10 +466,10 @@ public class BlindsFeederConfigurationWizard extends AbstractConfigurationWizard
     };
 
     private Action showFeaturesAction =
-            new AbstractAction("Show Features") {
+            new AbstractAction(getStringOrDefault("Studio.UI.ShowFeatures", "Show Features")) {
         {
             putValue(Action.SHORT_DESCRIPTION,
-                    "Show the features recognized by vision, taking the camera center and/or already set feeder properties into consideration.");
+                    getStringOrDefault("Studio.UI.ShowTheFeaturesRecognizedBy", "Show the features recognized by vision, taking the camera center and/or already set feeder properties into consideration."));
         }
 
         @Override
@@ -479,10 +481,10 @@ public class BlindsFeederConfigurationWizard extends AbstractConfigurationWizard
     };
 
     private Action calibrateEdgesAction =
-            new AbstractAction("Calibrate Cover Edges") {
+            new AbstractAction(getStringOrDefault("Studio.UI.CalibrateCoverEdges", "Calibrate Cover Edges")) {
         {
             putValue(Action.SHORT_DESCRIPTION,
-                    "Calibrate the cover edges against the nozzle tip to get precise open/close positioning.");
+                    getStringOrDefault("Studio.UI.CalibrateTheCoverEdgesAgainst", "Calibrate the cover edges against the nozzle tip to get precise open/close positioning."));
         }
 
         @Override
@@ -495,10 +497,10 @@ public class BlindsFeederConfigurationWizard extends AbstractConfigurationWizard
     };
 
     private Action resetFeedCountAction =
-            new AbstractAction("Reset") {
+            new AbstractAction(getStringOrDefault("Studio.UI.Reset", "Reset")) {
         {
             putValue(Action.SHORT_DESCRIPTION,
-                    "Reset the Feed Count to 0 (for a newly loaded tape).");
+                    getStringOrDefault("Studio.UI.ResetTheFeedCountTo", "Reset the Feed Count to 0 (for a newly loaded tape)."));
         }
         @Override
         public void actionPerformed(ActionEvent e) {
@@ -511,10 +513,10 @@ public class BlindsFeederConfigurationWizard extends AbstractConfigurationWizard
         }
     };
 
-    private Action autoSetup = new AbstractAction("Auto Setup", Icons.captureCamera) {
+    private Action autoSetup = new AbstractAction(getStringOrDefault("Studio.UI.AutoSetup", "Auto Setup"), Icons.captureCamera) {
         {
             putValue(Action.SHORT_DESCRIPTION,
-                    "Capture the blinds pitch, size and centerline from the current camera position.");
+                    getStringOrDefault("Studio.UI.CaptureTheBlindsPitchSize", "Capture the blinds pitch, size and centerline from the current camera position."));
         }
 
         @Override
@@ -531,10 +533,10 @@ public class BlindsFeederConfigurationWizard extends AbstractConfigurationWizard
         }
     };
 
-    private Action openCover = new AbstractAction("Open Cover", Icons.lockOpenOutline) {
+    private Action openCover = new AbstractAction(getStringOrDefault("Studio.UI.OpenCover", "Open Cover"), Icons.lockOpenOutline) {
         {
             putValue(Action.SHORT_DESCRIPTION,
-                    "Open this cover using the nozzle tip.");
+                    getStringOrDefault("Studio.UI.OpenThisCoverUsingThe", "Open this cover using the nozzle tip."));
         }
 
         @Override
@@ -546,10 +548,10 @@ public class BlindsFeederConfigurationWizard extends AbstractConfigurationWizard
         }
     };
 
-    private Action closeCover = new AbstractAction("Close Cover", Icons.lockOutline) {
+    private Action closeCover = new AbstractAction(getStringOrDefault("Studio.UI.CloseCover", "Close Cover"), Icons.lockOutline) {
         {
             putValue(Action.SHORT_DESCRIPTION,
-                    "Close this cover using the nozzle tip.");
+                    getStringOrDefault("Studio.UI.CloseThisCoverUsingThe", "Close this cover using the nozzle tip."));
         }
 
         @Override
@@ -561,10 +563,10 @@ public class BlindsFeederConfigurationWizard extends AbstractConfigurationWizard
         }
     };
 
-    private Action openAllCovers = new AbstractAction("Open All Covers") {
+    private Action openAllCovers = new AbstractAction(getStringOrDefault("Studio.UI.OpenAllCovers", "Open All Covers")) {
         {
             putValue(Action.SHORT_DESCRIPTION,
-                    "Open the covers of all the enabled feeders of the machine.");
+                    getStringOrDefault("Studio.UI.OpenTheCoversOfAll", "Open the covers of all the enabled feeders of the machine."));
         }
 
         @Override
@@ -576,10 +578,10 @@ public class BlindsFeederConfigurationWizard extends AbstractConfigurationWizard
         }
     };
 
-    private Action closeAllCovers = new AbstractAction("Close All Covers") {
+    private Action closeAllCovers = new AbstractAction(getStringOrDefault("Studio.UI.CloseAllCovers", "Close All Covers")) {
         {
             putValue(Action.SHORT_DESCRIPTION,
-                    "Close the opened covers of all the feeders of the machine.");
+                    getStringOrDefault("Studio.UI.CloseTheOpenedCoversOf", "Close the opened covers of all the feeders of the machine."));
         }
 
         @Override

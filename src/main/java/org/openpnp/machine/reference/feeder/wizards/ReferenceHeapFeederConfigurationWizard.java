@@ -21,6 +21,8 @@
 
 package org.openpnp.machine.reference.feeder.wizards;
 
+import static org.openpnp.Translations.getStringOrDefault;
+
 import java.awt.Color;
 import java.awt.FlowLayout;
 import java.awt.event.ActionEvent;
@@ -115,7 +117,7 @@ public class ReferenceHeapFeederConfigurationWizard
         this.feeder = feeder;
         
         JPanel heapPanel = new JPanel();
-        heapPanel.setBorder(new TitledBorder(null, "Heap", TitledBorder.LEADING, TitledBorder.TOP, null, null));
+        heapPanel.setBorder(new TitledBorder(null, getStringOrDefault("Studio.UI.Heap", "Heap"), TitledBorder.LEADING, TitledBorder.TOP, null, null));
         contentPanel.add(heapPanel);
         heapPanel.setLayout(new BoxLayout(heapPanel, BoxLayout.Y_AXIS));
         
@@ -175,7 +177,7 @@ public class ReferenceHeapFeederConfigurationWizard
         flowLayout_1.setAlignment(FlowLayout.LEFT);
         whateverPanel.add(panel_1, "11, 2");
         
-        JLabel lblDropBox = new JLabel("DropBox");
+        JLabel lblDropBox = new JLabel(getStringOrDefault("Studio.UI.DropBox", "DropBox"));
         whateverPanel.add(lblDropBox, "2, 2, right, default");
         
         dropBoxCb = new JComboBox<DropBox>();
@@ -183,7 +185,7 @@ public class ReferenceHeapFeederConfigurationWizard
         whateverPanel.add(dropBoxCb, "4, 2, 2, 1");
         
         JPanel dropBoxPanel = new JPanel();
-        dropBoxPanel.setBorder(new TitledBorder(null, "DropBox", TitledBorder.LEADING, TitledBorder.TOP, null, new Color(0, 0, 0)));
+        dropBoxPanel.setBorder(new TitledBorder(null, getStringOrDefault("Studio.UI.DropBox", "DropBox"), TitledBorder.LEADING, TitledBorder.TOP, null, new Color(0, 0, 0)));
         contentPanel.add(dropBoxPanel);
         FormLayout fl_dropBoxPanel = new FormLayout(new ColumnSpec[] {
                 FormSpecs.RELATED_GAP_COLSPEC,
@@ -224,7 +226,7 @@ public class ReferenceHeapFeederConfigurationWizard
         JLabel lblZ_1 = new JLabel("Z");
         dropBoxPanel.add(lblZ_1, "8, 2");
         
-        JLabel lblDropBoxCenterBottom = new JLabel("Center Bottom");
+        JLabel lblDropBoxCenterBottom = new JLabel(getStringOrDefault("Studio.UI.CenterBottom", "Center Bottom"));
         dropBoxPanel.add(lblDropBoxCenterBottom, "2, 4, right, default");
         
         tfCenterBottomLocation_x = new JTextField();
@@ -244,7 +246,7 @@ public class ReferenceHeapFeederConfigurationWizard
         flowLayout_5.setAlignment(FlowLayout.LEFT);
         dropBoxPanel.add(dropBoxLocButtons, "10, 4, default, fill");
         
-        lblDropLocation = new JLabel("Drop Location");
+        lblDropLocation = new JLabel(getStringOrDefault("Studio.UI.DropLocation", "Drop Location"));
         dropBoxPanel.add(lblDropLocation, "2, 6");
         
         tfDropLocation_x = new JTextField();
@@ -264,7 +266,7 @@ public class ReferenceHeapFeederConfigurationWizard
         fl_dropBoxDropLocButtons.setAlignment(FlowLayout.LEFT);
         dropBoxPanel.add(dropBoxDropLocButtons, "10, 6, left, fill");
         
-        lblPartsPipeline = new JLabel("Parts Pipeline");
+        lblPartsPipeline = new JLabel(getStringOrDefault("Studio.UI.PartsPipeline", "Parts Pipeline"));
         dropBoxPanel.add(lblPartsPipeline, "2, 8, right, default");
         
         btnEditPartsPipeline = new JButton(actionPipelineEditDropBox);
@@ -273,14 +275,14 @@ public class ReferenceHeapFeederConfigurationWizard
         btnResetPartsPipeline = new JButton(actionPipelineResetDropBox);
         dropBoxPanel.add(btnResetPartsPipeline, "6, 8");
         
-        lblDummyPart = new JLabel("Dummy Part");
+        lblDummyPart = new JLabel(getStringOrDefault("Studio.UI.DummyPart", "Dummy Part"));
         lblDummyPart.setToolTipText("");
         dropBoxPanel.add(lblDummyPart, "2, 10, right, default");
         
         cbDummyPartForUnknownParts = new JComboBox<Part>();
         cbDummyPartForUnknownParts.setModel(new PartsComboBoxModel());
         cbDummyPartForUnknownParts.setRenderer(new IdentifiableListCellRenderer<Part>());
-        cbDummyPartForUnknownParts.setToolTipText("Dummy part for moving unknown parts (e.g. to the trash). Is also used to determine the used nozzle.");
+        cbDummyPartForUnknownParts.setToolTipText(getStringOrDefault("Studio.UI.DummyPartForMovingUnknown", "Dummy part for moving unknown parts (e.g. to the trash). Is also used to determine the used nozzle."));
         dropBoxPanel.add(cbDummyPartForUnknownParts, "4, 10, fill, default");
         
         btnCleanDropbox = new JButton(actionCleanDropbox);
@@ -295,7 +297,7 @@ public class ReferenceHeapFeederConfigurationWizard
         JLabel lblZ = new JLabel("Z");
         whateverPanel.add(lblZ, "8, 4, center, default");
         
-        JLabel lblHeapCenter = new JLabel("Center (Top)");
+        JLabel lblHeapCenter = new JLabel(getStringOrDefault("Studio.UI.CenterTop", "Center (Top)"));
         whateverPanel.add(lblHeapCenter, "2, 6, right, default");
         
         tfCenter_x = new JTextField();
@@ -315,7 +317,7 @@ public class ReferenceHeapFeederConfigurationWizard
         flowLayout.setAlignment(FlowLayout.LEFT);
         whateverPanel.add(centerLocButtons, "10, 6");
         
-        JLabel lblMove1 = new JLabel("Move 1");
+        JLabel lblMove1 = new JLabel(getStringOrDefault("Studio.UI.Move1", "Move 1"));
         whateverPanel.add(lblMove1, "2, 8, right, default");
         
         tfMove1_x = new JTextField();
@@ -331,7 +333,7 @@ public class ReferenceHeapFeederConfigurationWizard
         flowLayout_2.setAlignment(FlowLayout.LEFT);
         whateverPanel.add(move1LocButtons, "10, 8, fill, default");
         
-        JLabel lblMove2 = new JLabel("Move 2");
+        JLabel lblMove2 = new JLabel(getStringOrDefault("Studio.UI.Move2", "Move 2"));
         whateverPanel.add(lblMove2, "2, 10, right, default");
         
         tfMove2_x = new JTextField();
@@ -347,7 +349,7 @@ public class ReferenceHeapFeederConfigurationWizard
         flowLayout_3.setAlignment(FlowLayout.LEFT);
         whateverPanel.add(move2LocButtons, "10, 10, fill, fill");
         
-        JLabel lblMove3 = new JLabel("Move 3");
+        JLabel lblMove3 = new JLabel(getStringOrDefault("Studio.UI.Move3", "Move 3"));
         whateverPanel.add(lblMove3, "2, 12, right, default");
         
         tfMove3_x = new JTextField();
@@ -363,28 +365,28 @@ public class ReferenceHeapFeederConfigurationWizard
         flowLayout_4.setAlignment(FlowLayout.LEFT);
         whateverPanel.add(move3LocButtons, "10, 12, fill, fill");
         
-        JLabel lblFeedRetryCount = new JLabel("Feed Retry Count");
+        JLabel lblFeedRetryCount = new JLabel(getStringOrDefault("Studio.UI.FeedRetryCount", "Feed Retry Count"));
         whateverPanel.add(lblFeedRetryCount, "2, 14, right, default");
         
         retryCountTf = new JTextField();
         whateverPanel.add(retryCountTf, "4, 14");
         retryCountTf.setColumns(10);
         
-        lblDepth = new JLabel("Depth");
+        lblDepth = new JLabel(getStringOrDefault("Studio.UI.Depth", "Depth"));
         whateverPanel.add(lblDepth, "6, 14, right, default");
         
         binDepthTf = new JTextField();
         whateverPanel.add(binDepthTf, "8, 14, fill, default");
         binDepthTf.setColumns(10);
         
-        JLabel lblPickRetryCount = new JLabel("Pick Retry Count");
+        JLabel lblPickRetryCount = new JLabel(getStringOrDefault("Studio.UI.PickRetryCount", "Pick Retry Count"));
         whateverPanel.add(lblPickRetryCount, "2, 16, right, default");
         
         pickRetryCount = new JTextField();
         pickRetryCount.setColumns(10);
         whateverPanel.add(pickRetryCount, "4, 16, fill, default");
         
-        lblLastFeedDepth = new JLabel("Last Feed Depth");
+        lblLastFeedDepth = new JLabel(getStringOrDefault("Studio.UI.LastFeedDepth", "Last Feed Depth"));
         whateverPanel.add(lblLastFeedDepth, "6, 16, right, default");
         
         lastFeedDepthTf = new JTextField();
@@ -394,22 +396,22 @@ public class ReferenceHeapFeederConfigurationWizard
         btnResetLastFeedDepth = new JButton(actionLastFeedDepthReset);
         whateverPanel.add(btnResetLastFeedDepth, "10, 16");
         
-        JLabel lblFlipAttempts = new JLabel("Max flip attempts");
+        JLabel lblFlipAttempts = new JLabel(getStringOrDefault("Studio.UI.MaxFlipAttempts", "Max flip attempts"));
         whateverPanel.add(lblFlipAttempts, "2, 18, right, default");
         
         maxFlipAttemptsTf = new JTextField();
-        maxFlipAttemptsTf.setToolTipText("After this numer of feed, mark the parts as disposable. So the next feed is done with new parts.");
+        maxFlipAttemptsTf.setToolTipText(getStringOrDefault("Studio.UI.AfterThisNumerOfFeed", "After this numer of feed, mark the parts as disposable. So the next feed is done with new parts."));
         whateverPanel.add(maxFlipAttemptsTf, "4, 18, fill, default");
         maxFlipAttemptsTf.setColumns(10);
         
-        lblVacuumDifference = new JLabel("Vacuum Difference");
+        lblVacuumDifference = new JLabel(getStringOrDefault("Studio.UI.VacuumDifference", "Vacuum Difference"));
         whateverPanel.add(lblVacuumDifference, "6, 18, right, default");
         
         vacuumDifferenceTf = new JTextField();
         whateverPanel.add(vacuumDifferenceTf, "8, 18, fill, default");
         vacuumDifferenceTf.setColumns(10);
         
-        JLabel lblPart = new JLabel("Part");
+        JLabel lblPart = new JLabel(getStringOrDefault("Studio.UI.Part", "Part"));
         whateverPanel.add(lblPart, "2, 20, right, default");
         
         partCb = new JComboBox<Part>();
@@ -417,11 +419,11 @@ public class ReferenceHeapFeederConfigurationWizard
         partCb.setRenderer(new IdentifiableListCellRenderer<Part>());
         whateverPanel.add(partCb, "4, 20");
         
-        chckbxPokeForParts = new JCheckBox("Poke for Parts");
-        chckbxPokeForParts.setToolTipText("If enabled the nozzle is lifted for each move inside the heap. Reduces the risk to damage (large) parts, but slower.");
+        chckbxPokeForParts = new JCheckBox(getStringOrDefault("Studio.UI.PokeForParts", "Poke for Parts"));
+        chckbxPokeForParts.setToolTipText(getStringOrDefault("Studio.UI.IfEnabledTheNozzleIs", "If enabled the nozzle is lifted for each move inside the heap. Reduces the risk to damage (large) parts, but slower."));
         whateverPanel.add(chckbxPokeForParts, "8, 20");
         
-        lblDetectionPipeline = new JLabel("Detection Pipeline");
+        lblDetectionPipeline = new JLabel(getStringOrDefault("Studio.UI.DetectionPipeline", "Detection Pipeline"));
         whateverPanel.add(lblDetectionPipeline, "2, 22");
         
         btnEditDetectionPipeline = new JButton(actionPipelineEditFeeder);
@@ -430,7 +432,7 @@ public class ReferenceHeapFeederConfigurationWizard
         btnResetDetectionPipeline = new JButton(actionPipelineResetFeeder);
         whateverPanel.add(btnResetDetectionPipeline, "6, 22");
         
-        lblTemplatePipeline = new JLabel("Template Pipeline");
+        lblTemplatePipeline = new JLabel(getStringOrDefault("Studio.UI.TemplatePipeline", "Template Pipeline"));
         whateverPanel.add(lblTemplatePipeline, "2, 24");
         
         btnEditTemplatePipeline = new JButton(actionPipelineEditTraining);
@@ -570,7 +572,7 @@ public class ReferenceHeapFeederConfigurationWizard
         dialog.setVisible(true);
 }
 
-    private Action actionPipelineEditFeeder = new AbstractAction("Edit") {
+    private Action actionPipelineEditFeeder = new AbstractAction(getStringOrDefault("Studio.UI.Edit", "Edit")) {
         @Override
         public void actionPerformed(ActionEvent e) {
             UiUtils.messageBoxOnException(() -> {
@@ -579,7 +581,7 @@ public class ReferenceHeapFeederConfigurationWizard
         }
     };
     
-    private Action actionPipelineResetFeeder = new AbstractAction("Reset") {
+    private Action actionPipelineResetFeeder = new AbstractAction(getStringOrDefault("Studio.UI.Reset", "Reset")) {
         @Override
         public void actionPerformed(ActionEvent e) {
             UiUtils.messageBoxOnException(() -> {
@@ -598,7 +600,7 @@ public class ReferenceHeapFeederConfigurationWizard
         dialog.setVisible(true);
 }
 
-    private Action actionPipelineEditTraining= new AbstractAction("Edit") {
+    private Action actionPipelineEditTraining= new AbstractAction(getStringOrDefault("Studio.UI.Edit", "Edit")) {
         @Override
         public void actionPerformed(ActionEvent e) {
             UiUtils.messageBoxOnException(() -> {
@@ -607,7 +609,7 @@ public class ReferenceHeapFeederConfigurationWizard
         }
     };
     
-    private Action actionPipelineResetTraining = new AbstractAction("Reset") {
+    private Action actionPipelineResetTraining = new AbstractAction(getStringOrDefault("Studio.UI.Reset", "Reset")) {
         @Override        public void actionPerformed(ActionEvent e) {
             UiUtils.messageBoxOnException(() -> {
                 feeder.resetTrainingPipeline();
@@ -624,7 +626,7 @@ public class ReferenceHeapFeederConfigurationWizard
         dialog.setVisible(true);
 }
 
-    private Action actionPipelineEditDropBox = new AbstractAction("Edit") {
+    private Action actionPipelineEditDropBox = new AbstractAction(getStringOrDefault("Studio.UI.Edit", "Edit")) {
         @Override
         public void actionPerformed(ActionEvent e) {
             UiUtils.messageBoxOnException(() -> {
@@ -633,7 +635,7 @@ public class ReferenceHeapFeederConfigurationWizard
         }
     };
     
-    private Action actionPipelineResetDropBox = new AbstractAction("Reset") {
+    private Action actionPipelineResetDropBox = new AbstractAction(getStringOrDefault("Studio.UI.Reset", "Reset")) {
         @Override
         public void actionPerformed(ActionEvent e) {
             UiUtils.messageBoxOnException(() -> {
@@ -642,7 +644,7 @@ public class ReferenceHeapFeederConfigurationWizard
         }
     };
     
-    private Action actionLastFeedDepthReset = new AbstractAction("Reset") {
+    private Action actionLastFeedDepthReset = new AbstractAction(getStringOrDefault("Studio.UI.Reset", "Reset")) {
         @Override
         public void actionPerformed(ActionEvent e) {
             UiUtils.messageBoxOnException(() -> {
@@ -652,7 +654,7 @@ public class ReferenceHeapFeederConfigurationWizard
         }
     };
 
-    private Action actionCleanDropbox = new AbstractAction("Clean DropBox") {
+    private Action actionCleanDropbox = new AbstractAction(getStringOrDefault("Studio.UI.CleanDropBox", "Clean DropBox")) {
         @Override
         public void actionPerformed(ActionEvent e) {
             UiUtils.submitUiMachineTask(() -> {
@@ -662,7 +664,7 @@ public class ReferenceHeapFeederConfigurationWizard
         }
     };
 
-    private Action actionGetSamples = new AbstractAction("GetSamples") {
+    private Action actionGetSamples = new AbstractAction(getStringOrDefault("Studio.UI.GetSamples", "GetSamples")) {
         @Override
         public void actionPerformed(ActionEvent e) {
             UiUtils.submitUiMachineTask(() -> {
@@ -673,7 +675,7 @@ public class ReferenceHeapFeederConfigurationWizard
     };
 
     
-    private Action newDropBoxAction = new AbstractAction("New") {
+    private Action newDropBoxAction = new AbstractAction(getStringOrDefault("Studio.UI.New", "New")) {
         @Override
         public void actionPerformed(ActionEvent e) {
             DropBox box = new DropBox();
@@ -684,7 +686,7 @@ public class ReferenceHeapFeederConfigurationWizard
         }
     };
     
-    private Action deleteDropBoxAction = new AbstractAction("Delete") {
+    private Action deleteDropBoxAction = new AbstractAction(getStringOrDefault("Studio.UI.Delete", "Delete")) {
         @Override
         public void actionPerformed(ActionEvent e) {
             DropBox box = (DropBox) dropBoxCb.getSelectedItem();

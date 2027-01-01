@@ -19,6 +19,8 @@
 
 package org.openpnp.machine.reference.camera.wizards;
 
+import static org.openpnp.Translations.getStringOrDefault;
+
 import java.awt.Color;
 import java.awt.event.ActionEvent;
 
@@ -70,7 +72,7 @@ public class AutoFocusProviderConfigurationWizard extends AbstractConfigurationW
 
         panelGeneral = new JPanel();
         contentPanel.add(panelGeneral);
-        panelGeneral.setBorder(new TitledBorder(null, "Auto Focus Settings", TitledBorder.LEADING, TitledBorder.TOP, null, new Color(0, 0, 0)));
+        panelGeneral.setBorder(new TitledBorder(null, getStringOrDefault("Studio.UI.AutoFocusSettings", "Auto Focus Settings"), TitledBorder.LEADING, TitledBorder.TOP, null, new Color(0, 0, 0)));
         panelGeneral.setLayout(new FormLayout(new ColumnSpec[] {
                 FormSpecs.RELATED_GAP_COLSPEC,
                 ColumnSpec.decode("max(70dlu;default)"),
@@ -94,8 +96,8 @@ public class AutoFocusProviderConfigurationWizard extends AbstractConfigurationW
                         FormSpecs.RELATED_GAP_ROWSPEC,
                         FormSpecs.DEFAULT_ROWSPEC,}));
 
-        lblFocalResolution = new JLabel("Focal Resolution");
-        lblFocalResolution.setToolTipText("Finest step length to seek the best focus.");
+        lblFocalResolution = new JLabel(getStringOrDefault("Studio.UI.FocalResolution", "Focal Resolution"));
+        lblFocalResolution.setToolTipText(getStringOrDefault("Studio.UI.FinestStepLengthToSeek", "Finest step length to seek the best focus."));
         panelGeneral.add(lblFocalResolution, "2, 2, right, default");
 
         focalResolution = new JTextField();
@@ -105,30 +107,30 @@ public class AutoFocusProviderConfigurationWizard extends AbstractConfigurationW
         btnTest = new JButton(testAutoFocusAction);
         panelGeneral.add(btnTest, "6, 2, 1, 7");
 
-        lblAveragedFrames = new JLabel("Averaged Frames");
-        lblAveragedFrames.setToolTipText("Number of camera frames captured and averaged to reduce camera noise and improve the auto focus.");
+        lblAveragedFrames = new JLabel(getStringOrDefault("Studio.UI.AveragedFrames", "Averaged Frames"));
+        lblAveragedFrames.setToolTipText(getStringOrDefault("Studio.UI.NumberOfCameraFramesCaptured", "Number of camera frames captured and averaged to reduce camera noise and improve the auto focus."));
         panelGeneral.add(lblAveragedFrames, "2, 4, right, default");
 
         averagedFrames = new JTextField();
         panelGeneral.add(averagedFrames, "4, 4, fill, default");
         averagedFrames.setColumns(10);
 
-        lblFocusSpeed = new JLabel("Focus Speed");
-        lblFocusSpeed.setToolTipText("Focus motion speed factor.");
+        lblFocusSpeed = new JLabel(getStringOrDefault("Studio.UI.FocusSpeed", "Focus Speed"));
+        lblFocusSpeed.setToolTipText(getStringOrDefault("Studio.UI.FocusMotionSpeedFactor", "Focus motion speed factor."));
         panelGeneral.add(lblFocusSpeed, "2, 6, right, default");
 
         focusSpeed = new JTextField();
         panelGeneral.add(focusSpeed, "4, 6, fill, default");
         focusSpeed.setColumns(10);
 
-        lblShowDiagnostics = new JLabel("Show Diagnostics?");
-        lblShowDiagnostics.setToolTipText("Show detected edges and Auto Focus status text in the camera view.");
+        lblShowDiagnostics = new JLabel(getStringOrDefault("Studio.UI.ShowDiagnostics", "Show Diagnostics?"));
+        lblShowDiagnostics.setToolTipText(getStringOrDefault("Studio.UI.ShowDetectedEdgesAndAuto", "Show detected edges and Auto Focus status text in the camera view."));
         panelGeneral.add(lblShowDiagnostics, "2, 8, right, default");
 
         showDiagnostics = new JCheckBox("");
         panelGeneral.add(showDiagnostics, "4, 8");
 
-        lblLastFocusDistance = new JLabel("Last Focus Distance");
+        lblLastFocusDistance = new JLabel(getStringOrDefault("Studio.UI.LastFocusDistance", "Last Focus Distance"));
         panelGeneral.add(lblLastFocusDistance, "2, 12, right, default");
 
         txtLastFocusDistance = new JTextField();
@@ -170,7 +172,7 @@ public class AutoFocusProviderConfigurationWizard extends AbstractConfigurationW
 
     private Action testAutoFocusAction = new AbstractAction("", Icons.centerPin) {
         {
-            putValue(Action.SHORT_DESCRIPTION, "<html>Auto-Focus the selected nozzle in this camera.<br/>If a part is on the nozzle, its height will be determined.</html>");
+            putValue(Action.SHORT_DESCRIPTION, getStringOrDefault("Studio.UI.AutoFocusTheSelectedNozzle", "<html>Auto-Focus the selected nozzle in this camera.<br/>If a part is on the nozzle, its height will be determined.</html>"));
         }
 
         @Override
@@ -199,9 +201,9 @@ public class AutoFocusProviderConfigurationWizard extends AbstractConfigurationW
         }
     };
 
-    private Action adjustCameraZAction = new AbstractAction("Adjust Camera Z") {
+    private Action adjustCameraZAction = new AbstractAction(getStringOrDefault("Studio.UI.AdjustCameraZ", "Adjust Camera Z")) {
         {
-            putValue(Action.SHORT_DESCRIPTION, "<html>After having auto-focused, adjust the camera Z coordinate<br/>to match the focal distance i.e. make sure the camera is focused.</html>");
+            putValue(Action.SHORT_DESCRIPTION, getStringOrDefault("Studio.UI.AfterHavingAutoFocusedAdjust", "<html>After having auto-focused, adjust the camera Z coordinate<br/>to match the focal distance i.e. make sure the camera is focused.</html>"));
         }
 
         @Override

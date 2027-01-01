@@ -16,7 +16,7 @@ public final class WindowProbeRun {
     public static void main(String[] args) throws Exception {
         if (!"true".equals(System.getenv("GITHUB_ACTIONS")) || !"true".equals(System.getenv("CI"))
                 || !"Windows".equals(System.getenv("RUNNER_OS"))
-                || args.length != 1 || !args[0].matches("[12]-[1-3]")) {
+                || args.length != 1 || !args[0].matches("[123]-[1-3]")) {
             throw new IllegalStateException("GitHub Windows runner only");
         }
         Path dir = Files.createTempDirectory(Path.of(System.getenv("RUNNER_TEMP")), "comparison");

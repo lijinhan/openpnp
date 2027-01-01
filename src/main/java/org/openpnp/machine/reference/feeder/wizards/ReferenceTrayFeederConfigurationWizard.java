@@ -19,6 +19,8 @@
 
 package org.openpnp.machine.reference.feeder.wizards;
 
+import static org.openpnp.Translations.getStringOrDefault;
+
 import java.awt.event.ActionEvent;
 
 import javax.swing.AbstractAction;
@@ -86,7 +88,7 @@ public class ReferenceTrayFeederConfigurationWizard
         JLabel lblY = new JLabel("Y");
         panelFields.add(lblY, "6, 2");
 
-        JLabel lblFeedStartLocation = new JLabel("Offsets");
+        JLabel lblFeedStartLocation = new JLabel(getStringOrDefault("Studio.UI.Offsets", "Offsets"));
         panelFields.add(lblFeedStartLocation, "2, 4, right, default");
 
         textFieldOffsetsX = new JTextField();
@@ -97,7 +99,7 @@ public class ReferenceTrayFeederConfigurationWizard
         panelFields.add(textFieldOffsetsY, "6, 4, 2, 1, fill, default");
         textFieldOffsetsY.setColumns(10);
 
-        JLabel lblTrayCount = new JLabel("Tray Count");
+        JLabel lblTrayCount = new JLabel(getStringOrDefault("Studio.UI.TrayCount", "Tray Count"));
         panelFields.add(lblTrayCount, "2, 6, right, default");
 
         textFieldTrayCountX = new JTextField();
@@ -111,7 +113,7 @@ public class ReferenceTrayFeederConfigurationWizard
         JSeparator separator = new JSeparator();
         panelFields.add(separator, "4, 8, 4, 1");
 
-        JLabel lblFeedCount = new JLabel("Feed Count");
+        JLabel lblFeedCount = new JLabel(getStringOrDefault("Studio.UI.FeedCount", "Feed Count"));
         panelFields.add(lblFeedCount, "2, 10, right, default");
 
         textFieldFeedCount = new JTextField();
@@ -120,7 +122,7 @@ public class ReferenceTrayFeederConfigurationWizard
 
         contentPanel.add(panelFields);
         
-        JButton btnResetFeedCount = new JButton(new AbstractAction("Reset") {
+        JButton btnResetFeedCount = new JButton(new AbstractAction(getStringOrDefault("Studio.UI.Reset", "Reset")) {
             @Override
             public void actionPerformed(ActionEvent e) {
                 textFieldFeedCount.setText("0");

@@ -19,6 +19,7 @@
  */
 
  package org.openpnp.spi.base;
+import static org.openpnp.Translations.getStringOrDefault;
 
 import java.awt.event.ActionEvent;
 
@@ -147,10 +148,10 @@ public abstract class AbstractAxis extends AbstractModelObject implements Axis {
     }
 
     @SuppressWarnings("serial")
-    public Action deleteAction = new AbstractAction("Delete Axis") {
+    public Action deleteAction = new AbstractAction(getStringOrDefault("Studio.UI.DeleteAxis", "Delete Axis")) {
         {
             putValue(SMALL_ICON, Icons.delete);
-            putValue(NAME, "Delete Axis");
+            putValue(NAME, getStringOrDefault("Studio.UI.DeleteAxis", "Delete Axis"));
             putValue(SHORT_DESCRIPTION, Translations.getString("AbstractAxis.Action.Delete.Description")); //$NON-NLS-1$
         }
 
@@ -184,7 +185,7 @@ public abstract class AbstractAxis extends AbstractModelObject implements Axis {
     public Action permutateUpAction = new AbstractAction() {
         {
             putValue(SMALL_ICON, Icons.arrowUp);
-            putValue(NAME, "Permutate Up");
+            putValue(NAME, getStringOrDefault("Studio.UI.PermutateUp", "Permutate Up"));
             putValue(SHORT_DESCRIPTION, Translations.getString("AbstractAxis.Action.PermutateUp.Description")); //$NON-NLS-1$
         }
 
@@ -198,7 +199,7 @@ public abstract class AbstractAxis extends AbstractModelObject implements Axis {
     public Action permutateDownAction = new AbstractAction() {
         {
             putValue(SMALL_ICON, Icons.arrowDown);
-            putValue(NAME, "Permutate Down");
+            putValue(NAME, getStringOrDefault("Studio.UI.PermutateDown", "Permutate Down"));
             putValue(SHORT_DESCRIPTION, Translations.getString("AbstractAxis.Action.PermutateDown.Description")); //$NON-NLS-1$
         }
 

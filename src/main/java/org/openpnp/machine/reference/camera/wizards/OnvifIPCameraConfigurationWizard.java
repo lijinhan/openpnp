@@ -19,6 +19,8 @@
 
 package org.openpnp.machine.reference.camera.wizards;
 
+import static org.openpnp.Translations.getStringOrDefault;
+
 import java.util.List;
 
 import javax.swing.JComboBox;
@@ -51,7 +53,7 @@ public class OnvifIPCameraConfigurationWizard extends AbstractConfigurationWizar
         panelGeneral = new JPanel();
         contentPanel.add(panelGeneral);
         panelGeneral.setBorder(new TitledBorder(null,
-                "General", TitledBorder.LEADING, TitledBorder.TOP, null));
+                getStringOrDefault("Studio.UI.General", "General"), TitledBorder.LEADING, TitledBorder.TOP, null));
         panelGeneral.setLayout(new FormLayout(new ColumnSpec[] {
                 FormSpecs.RELATED_GAP_COLSPEC,
                 FormSpecs.DEFAULT_COLSPEC,
@@ -73,64 +75,64 @@ public class OnvifIPCameraConfigurationWizard extends AbstractConfigurationWizar
                 FormSpecs.RELATED_GAP_ROWSPEC,
                 FormSpecs.DEFAULT_ROWSPEC,}));
 
-        lblIP = new JLabel("Camera IP");
+        lblIP = new JLabel(getStringOrDefault("Studio.UI.CameraIP", "Camera IP"));
         panelGeneral.add(lblIP, "2, 2, right, default");
 
         ipTextField = new JTextField();
         panelGeneral.add(ipTextField, "4, 2");
         ipTextField.setColumns(16);
 
-        lbluseFor_ip = new JLabel("(IP:port)");
+        lbluseFor_ip = new JLabel(getStringOrDefault("Studio.UI.IPPort", "(IP:port)"));
         panelGeneral.add(lbluseFor_ip, "6, 2");
 
-        lblUsername = new JLabel("Username");
+        lblUsername = new JLabel(getStringOrDefault("Studio.UI.Username", "Username"));
         panelGeneral.add(lblUsername, "2, 4, right, default");
 
         usernameTextField = new JTextField();
         panelGeneral.add(usernameTextField, "4, 4");
         usernameTextField.setColumns(16);
 
-        lbluseFor_un = new JLabel("(normally required)");
+        lbluseFor_un = new JLabel(getStringOrDefault("Studio.UI.NormallyRequired", "(normally required)"));
         panelGeneral.add(lbluseFor_un, "6, 4");
 
-        lblPassword = new JLabel("Password");
+        lblPassword = new JLabel(getStringOrDefault("Studio.UI.Password", "Password"));
         panelGeneral.add(lblPassword, "2, 6, right, default");
 
         passwordTextField = new JTextField();
         panelGeneral.add(passwordTextField, "4, 6");
         passwordTextField.setColumns(16);
 
-        lbluseFor_pw = new JLabel("(leave blank for none)");
+        lbluseFor_pw = new JLabel(getStringOrDefault("Studio.UI.LeaveBlankForNone", "(leave blank for none)"));
         panelGeneral.add(lbluseFor_pw, "6, 6");
 
-        lblSupportedResolutions = new JLabel("Resolution");
+        lblSupportedResolutions = new JLabel(getStringOrDefault("Studio.UI.Resolution", "Resolution"));
         panelGeneral.add(lblSupportedResolutions, "2, 8, right, default");
 
         cboSupportedResolutions = new JComboBox<String>();
         refreshResolutionList();
         panelGeneral.add(cboSupportedResolutions, "4, 8, fill, default");
 
-        lbluseFor_res = new JLabel("(only supported resolutions shown)");
+        lbluseFor_res = new JLabel(getStringOrDefault("Studio.UI.OnlySupportedResolutionsShown", "(only supported resolutions shown)"));
         panelGeneral.add(lbluseFor_res, "6, 8");
 
-        lblResizeWidth = new JLabel("Target Width");
+        lblResizeWidth = new JLabel(getStringOrDefault("Studio.UI.TargetWidth", "Target Width"));
         panelGeneral.add(lblResizeWidth, "2, 10, right, default");
 
         resizeWidthTextField = new JTextField();
         panelGeneral.add(resizeWidthTextField, "4, 10");
         resizeWidthTextField.setColumns(10);
 
-        lbluseFor_rw = new JLabel("(Use 0 for no resizing)");
+        lbluseFor_rw = new JLabel(getStringOrDefault("Studio.UI.Use0ForNoResizing", "(Use 0 for no resizing)"));
         panelGeneral.add(lbluseFor_rw, "6, 10");
 
-        lblResizeHeight = new JLabel("Target Height");
+        lblResizeHeight = new JLabel(getStringOrDefault("Studio.UI.TargetHeight", "Target Height"));
         panelGeneral.add(lblResizeHeight, "2, 12, right, default");
 
         resizeHeightTextField = new JTextField();
         panelGeneral.add(resizeHeightTextField, "4, 12");
         resizeHeightTextField.setColumns(10);
 
-        lbluseFor_rh = new JLabel("(Use 0 for no resizing)");
+        lbluseFor_rh = new JLabel(getStringOrDefault("Studio.UI.Use0ForNoResizing", "(Use 0 for no resizing)"));
         panelGeneral.add(lbluseFor_rh, "6, 12");
     }
     

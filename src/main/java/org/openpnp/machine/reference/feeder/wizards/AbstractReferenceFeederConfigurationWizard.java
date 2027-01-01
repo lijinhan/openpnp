@@ -19,6 +19,8 @@
 
 package org.openpnp.machine.reference.feeder.wizards;
 
+import static org.openpnp.Translations.getStringOrDefault;
+
 import javax.swing.JComboBox;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
@@ -165,7 +167,7 @@ public abstract class AbstractReferenceFeederConfigurationWizard
             lblZ = new JLabel("Z");
             panelLocation.add(lblZ, "6, 2");
 
-            lblRotation = new JLabel("Rotation");
+            lblRotation = new JLabel(getStringOrDefault("Studio.UI.Rotation", "Rotation"));
             panelLocation.add(lblRotation, "8, 2");
 
             textFieldLocationX = new JTextField();

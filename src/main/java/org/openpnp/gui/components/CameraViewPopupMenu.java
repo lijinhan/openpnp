@@ -19,6 +19,8 @@
 
 package org.openpnp.gui.components;
 
+import static org.openpnp.Translations.getStringOrDefault;
+
 import java.awt.Color;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
@@ -64,14 +66,14 @@ public class CameraViewPopupMenu extends JPopupMenu {
         // For cameras that have been calibrated at two different heights, add menu options to reset
         // the viewing plane and for estimating an object's height
         if (cameraView.isViewingPlaneChangable()) {
-            JMenuItem mntmEstimateZCoordinate = new JMenuItem("Estimate Z Coordinate of Object");
+            JMenuItem mntmEstimateZCoordinate = new JMenuItem(getStringOrDefault("Studio.UI.EstimateZCoordinateOfObject", "Estimate Z Coordinate of Object"));
             mntmEstimateZCoordinate.addActionListener(estimateZCoordinateAction);
             add(mntmEstimateZCoordinate);
         }
 
         // For non-movable cameras, add a menu option to move the selected nozzle to the camera
         if (cameraView.getCamera().getHead() == null) {
-            JMenuItem mntmMoveSelectedNozzleToCamera = new JMenuItem("Move Selected Nozzle to Camera");
+            JMenuItem mntmMoveSelectedNozzleToCamera = new JMenuItem(getStringOrDefault("Studio.UI.MoveSelectedNozzleToCamera", "Move Selected Nozzle to Camera"));
             mntmMoveSelectedNozzleToCamera.addActionListener(moveSelectedNozzleToCameraAction);
             add(mntmMoveSelectedNozzleToCamera);
         }
@@ -114,15 +116,15 @@ public class CameraViewPopupMenu extends JPopupMenu {
     }
 
     private JMenu createZoomIncMenu() {
-        JMenu subMenu = new JMenu("Zoom Sensitivity");
+        JMenu subMenu = new JMenu(getStringOrDefault("Studio.UI.ZoomSensitivity", "Zoom Sensitivity"));
         ButtonGroup buttonGroup = new ButtonGroup();
-        JRadioButtonMenuItem menuItem = new JRadioButtonMenuItem("High");
+        JRadioButtonMenuItem menuItem = new JRadioButtonMenuItem(getStringOrDefault("Studio.UI.High", "High"));
         buttonGroup.add(menuItem);
         if (cameraView.getZoomIncPerMouseWheelTick()
                 == CameraView.zoomIncrements.get(ZoomSensitivity.High)) {
             menuItem.setSelected(true);
         }
-        menuItem.setToolTipText("One mouse wheel tick changes the zoom by 2x.");
+        menuItem.setToolTipText(getStringOrDefault("Studio.UI.OneMouseWheelTickChanges", "One mouse wheel tick changes the zoom by 2x."));
         menuItem.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
@@ -131,13 +133,13 @@ public class CameraViewPopupMenu extends JPopupMenu {
             }
         });
         subMenu.add(menuItem);
-        menuItem = new JRadioButtonMenuItem("Medium");
+        menuItem = new JRadioButtonMenuItem(getStringOrDefault("Studio.UI.Medium", "Medium"));
         buttonGroup.add(menuItem);
         if (cameraView.getZoomIncPerMouseWheelTick()
                 == CameraView.zoomIncrements.get(ZoomSensitivity.Medium)) {
             menuItem.setSelected(true);
         }
-        menuItem.setToolTipText("Two mouse wheel ticks change the zoom by 2x.");
+        menuItem.setToolTipText(getStringOrDefault("Studio.UI.TwoMouseWheelTicksChange", "Two mouse wheel ticks change the zoom by 2x."));
         menuItem.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
@@ -146,13 +148,13 @@ public class CameraViewPopupMenu extends JPopupMenu {
             }
         });
         subMenu.add(menuItem);
-        menuItem = new JRadioButtonMenuItem("Low");
+        menuItem = new JRadioButtonMenuItem(getStringOrDefault("Studio.UI.Low", "Low"));
         buttonGroup.add(menuItem);
         if (cameraView.getZoomIncPerMouseWheelTick()
                 == CameraView.zoomIncrements.get(ZoomSensitivity.Low)) {
             menuItem.setSelected(true);
         }
-        menuItem.setToolTipText("Four mouse wheel ticks change the zoom by 2x.");
+        menuItem.setToolTipText(getStringOrDefault("Studio.UI.FourMouseWheelTicksChange", "Four mouse wheel ticks change the zoom by 2x."));
         menuItem.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
@@ -166,11 +168,11 @@ public class CameraViewPopupMenu extends JPopupMenu {
     }
 
     private JMenu createRenderingQualityMenu() {
-        JMenu subMenu = new JMenu("Rendering Quality");
+        JMenu subMenu = new JMenu(getStringOrDefault("Studio.UI.RenderingQuality", "Rendering Quality"));
         ButtonGroup buttonGroup = new ButtonGroup();
         JRadioButtonMenuItem menuItem;
         
-        menuItem = new JRadioButtonMenuItem("Low Quality");
+        menuItem = new JRadioButtonMenuItem(getStringOrDefault("Studio.UI.LowQuality", "Low Quality"));
         buttonGroup.add(menuItem);
         if (cameraView.getRenderingQuality() == RenderingQuality.Low) {
             menuItem.setSelected(true);
@@ -183,7 +185,7 @@ public class CameraViewPopupMenu extends JPopupMenu {
         });
         subMenu.add(menuItem);
         
-        menuItem = new JRadioButtonMenuItem("High Quality");
+        menuItem = new JRadioButtonMenuItem(getStringOrDefault("Studio.UI.HighQuality", "High Quality"));
         buttonGroup.add(menuItem);
         if (cameraView.getRenderingQuality() == RenderingQuality.High) {
             menuItem.setSelected(true);
@@ -196,7 +198,7 @@ public class CameraViewPopupMenu extends JPopupMenu {
         });
         subMenu.add(menuItem);
         
-        menuItem = new JRadioButtonMenuItem("Highest Quality (best scale)");
+        menuItem = new JRadioButtonMenuItem(getStringOrDefault("Studio.UI.HighestQualityBestScale", "Highest Quality (best scale)"));
         buttonGroup.add(menuItem);
         if (cameraView.getRenderingQuality() == RenderingQuality.BestScale) {
             menuItem.setSelected(true);
@@ -213,7 +215,7 @@ public class CameraViewPopupMenu extends JPopupMenu {
     }
 
     private JMenu createReticleMenu() {
-        JMenu menu = new JMenu("Reticle");
+        JMenu menu = new JMenu(getStringOrDefault("Studio.UI.Reticle", "Reticle"));
 
         ButtonGroup buttonGroup = new ButtonGroup();
 
@@ -260,7 +262,7 @@ public class CameraViewPopupMenu extends JPopupMenu {
     }
     
     private JMenuItem createColorMenuItem(String name, Color color, ButtonGroup buttonGroup, CrosshairReticle reticle) {
-        JMenuItem menuItem = new JRadioButtonMenuItem(name);
+        JMenuItem menuItem = new JRadioButtonMenuItem(getStringOrDefault("Studio.UI.Color." + name, name));
         buttonGroup.add(menuItem);
         if (reticle.getColor().equals(color)) {
             menuItem.setSelected(true);
@@ -276,7 +278,7 @@ public class CameraViewPopupMenu extends JPopupMenu {
     }
 
     private JMenu createCrosshairReticleOptionsMenu(final CrosshairReticle reticle) {
-        JMenu menu = new JMenu("Options");
+        JMenu menu = new JMenu(getStringOrDefault("Studio.UI.Options", "Options"));
 
         ButtonGroup buttonGroup = new ButtonGroup();
 
@@ -292,13 +294,13 @@ public class CameraViewPopupMenu extends JPopupMenu {
     }
 
     private JMenu createRulerReticleOptionsMenu(final RulerReticle reticle) {
-        JMenu menu = new JMenu("Options");
+        JMenu menu = new JMenu(getStringOrDefault("Studio.UI.Options", "Options"));
 
         JMenu subMenu;
         JRadioButtonMenuItem menuItem;
         ButtonGroup buttonGroup;
 
-        subMenu = new JMenu("Color");
+        subMenu = new JMenu(getStringOrDefault("Studio.UI.Color", "Color"));
         buttonGroup = new ButtonGroup();
         subMenu.add(createColorMenuItem("Red", Color.red, buttonGroup, reticle));
         subMenu.add(createColorMenuItem("Green", Color.green, buttonGroup, reticle));
@@ -308,9 +310,9 @@ public class CameraViewPopupMenu extends JPopupMenu {
         subMenu.add(createColorMenuItem("White", Color.white, buttonGroup, reticle));
         menu.add(subMenu);
 
-        subMenu = new JMenu("Units");
+        subMenu = new JMenu(getStringOrDefault("Studio.UI.Units", "Units"));
         buttonGroup = new ButtonGroup();
-        menuItem = new JRadioButtonMenuItem("Millimeters");
+        menuItem = new JRadioButtonMenuItem(getStringOrDefault("Studio.UI.Millimeters", "Millimeters"));
         buttonGroup.add(menuItem);
         if (reticle.getUnits() == LengthUnit.Millimeters) {
             menuItem.setSelected(true);
@@ -323,7 +325,7 @@ public class CameraViewPopupMenu extends JPopupMenu {
             }
         });
         subMenu.add(menuItem);
-        menuItem = new JRadioButtonMenuItem("Inches");
+        menuItem = new JRadioButtonMenuItem(getStringOrDefault("Studio.UI.Inches", "Inches"));
         buttonGroup.add(menuItem);
         if (reticle.getUnits() == LengthUnit.Inches) {
             menuItem.setSelected(true);
@@ -338,7 +340,7 @@ public class CameraViewPopupMenu extends JPopupMenu {
         subMenu.add(menuItem);
         menu.add(subMenu);
 
-        subMenu = new JMenu("Units Per Tick");
+        subMenu = new JMenu(getStringOrDefault("Studio.UI.UnitsPerTick", "Units Per Tick"));
         buttonGroup = new ButtonGroup();
         menuItem = new JRadioButtonMenuItem("0.1");
         buttonGroup.add(menuItem);
@@ -437,13 +439,13 @@ public class CameraViewPopupMenu extends JPopupMenu {
     }
 
     private JMenu createFiducialReticleOptionsMenu(final FiducialReticle reticle) {
-        JMenu menu = new JMenu("Options");
+        JMenu menu = new JMenu(getStringOrDefault("Studio.UI.Options", "Options"));
 
         JMenu subMenu;
         JRadioButtonMenuItem menuItem;
         ButtonGroup buttonGroup;
 
-        subMenu = new JMenu("Color");
+        subMenu = new JMenu(getStringOrDefault("Studio.UI.Color", "Color"));
         buttonGroup = new ButtonGroup();
         subMenu.add(createColorMenuItem("Red", Color.red, buttonGroup, reticle));
         subMenu.add(createColorMenuItem("Green", Color.green, buttonGroup, reticle));
@@ -453,9 +455,9 @@ public class CameraViewPopupMenu extends JPopupMenu {
         subMenu.add(createColorMenuItem("White", Color.white, buttonGroup, reticle));
         menu.add(subMenu);
 
-        subMenu = new JMenu("Units");
+        subMenu = new JMenu(getStringOrDefault("Studio.UI.Units", "Units"));
         buttonGroup = new ButtonGroup();
-        menuItem = new JRadioButtonMenuItem("Millimeters");
+        menuItem = new JRadioButtonMenuItem(getStringOrDefault("Studio.UI.Millimeters", "Millimeters"));
         buttonGroup.add(menuItem);
         if (reticle.getUnits() == LengthUnit.Millimeters) {
             menuItem.setSelected(true);
@@ -468,7 +470,7 @@ public class CameraViewPopupMenu extends JPopupMenu {
             }
         });
         subMenu.add(menuItem);
-        menuItem = new JRadioButtonMenuItem("Inches");
+        menuItem = new JRadioButtonMenuItem(getStringOrDefault("Studio.UI.Inches", "Inches"));
         buttonGroup.add(menuItem);
         if (reticle.getUnits() == LengthUnit.Inches) {
             menuItem.setSelected(true);
@@ -483,9 +485,9 @@ public class CameraViewPopupMenu extends JPopupMenu {
         subMenu.add(menuItem);
         menu.add(subMenu);
 
-        subMenu = new JMenu("Shape");
+        subMenu = new JMenu(getStringOrDefault("Studio.UI.Shape", "Shape"));
         buttonGroup = new ButtonGroup();
-        menuItem = new JRadioButtonMenuItem("Circle");
+        menuItem = new JRadioButtonMenuItem(getStringOrDefault("Studio.UI.Circle", "Circle"));
         buttonGroup.add(menuItem);
         if (reticle.getShape() == FiducialReticle.Shape.Circle) {
             menuItem.setSelected(true);
@@ -498,7 +500,7 @@ public class CameraViewPopupMenu extends JPopupMenu {
             }
         });
         subMenu.add(menuItem);
-        menuItem = new JRadioButtonMenuItem("Square");
+        menuItem = new JRadioButtonMenuItem(getStringOrDefault("Studio.UI.Square", "Square"));
         buttonGroup.add(menuItem);
         if (reticle.getShape() == FiducialReticle.Shape.Square) {
             menuItem.setSelected(true);
@@ -513,7 +515,7 @@ public class CameraViewPopupMenu extends JPopupMenu {
         subMenu.add(menuItem);
         menu.add(subMenu);
 
-        JCheckBoxMenuItem chkMenuItem = new JCheckBoxMenuItem("Filled");
+        JCheckBoxMenuItem chkMenuItem = new JCheckBoxMenuItem(getStringOrDefault("Studio.UI.Filled", "Filled"));
         chkMenuItem.setSelected(reticle.isFilled());
         chkMenuItem.addActionListener(new ActionListener() {
             @Override
@@ -524,13 +526,14 @@ public class CameraViewPopupMenu extends JPopupMenu {
         });
         menu.add(chkMenuItem);
 
-        JMenuItem inputMenuItem = new JMenuItem("Size");
+        JMenuItem inputMenuItem = new JMenuItem(getStringOrDefault("Studio.UI.Size", "Size"));
         inputMenuItem.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
                 String result = JOptionPane.showInputDialog(cameraView,
-                        String.format("Enter the size in %s",
-                                reticle.getUnits().toString().toLowerCase()),
+                        String.format(getStringOrDefault("Studio.UI.SizeInUnits", "Enter the size in %s"),
+                                getStringOrDefault("Studio.UI." + reticle.getUnits().name(),
+                                        reticle.getUnits().toString().toLowerCase())),
                         reticle.getSize() + "");
                 if (result != null) {
                     reticle.setSize(Double.valueOf(result));
@@ -555,14 +558,14 @@ public class CameraViewPopupMenu extends JPopupMenu {
         reticleOptionsMenu = menu;
     }
 
-    private Action showImageInfoAction = new AbstractAction("Show Image Info?") {
+    private Action showImageInfoAction = new AbstractAction(getStringOrDefault("Studio.UI.ShowImageInfo", "Show Image Info?")) {
         @Override
         public void actionPerformed(ActionEvent e) {
             cameraView.setShowImageInfo(((JCheckBoxMenuItem) e.getSource()).isSelected());
         }
     };
 
-    private Action noReticleAction = new AbstractAction("None") {
+    private Action noReticleAction = new AbstractAction(getStringOrDefault("Studio.UI.None", "None")) {
         @Override
         public void actionPerformed(ActionEvent arg0) {
             setReticleOptionsMenu(null);
@@ -570,7 +573,7 @@ public class CameraViewPopupMenu extends JPopupMenu {
         }
     };
 
-    private Action crosshairReticleAction = new AbstractAction("Crosshair") {
+    private Action crosshairReticleAction = new AbstractAction(getStringOrDefault("Studio.UI.Crosshair", "Crosshair")) {
         @Override
         public void actionPerformed(ActionEvent arg0) {
             CrosshairReticle reticle = new CrosshairReticle();
@@ -580,7 +583,7 @@ public class CameraViewPopupMenu extends JPopupMenu {
         }
     };
 
-    private Action gridReticleAction = new AbstractAction("Grid") {
+    private Action gridReticleAction = new AbstractAction(getStringOrDefault("Studio.UI.Grid", "Grid")) {
         @Override
         public void actionPerformed(ActionEvent arg0) {
             GridReticle reticle = new GridReticle();
@@ -590,7 +593,7 @@ public class CameraViewPopupMenu extends JPopupMenu {
         }
     };
 
-    private Action rulerReticleAction = new AbstractAction("Ruler") {
+    private Action rulerReticleAction = new AbstractAction(getStringOrDefault("Studio.UI.Ruler", "Ruler")) {
         @Override
         public void actionPerformed(ActionEvent arg0) {
             RulerReticle reticle = new RulerReticle();
@@ -600,7 +603,7 @@ public class CameraViewPopupMenu extends JPopupMenu {
         }
     };
 
-    private Action fiducialReticleAction = new AbstractAction("Fiducial") {
+    private Action fiducialReticleAction = new AbstractAction(getStringOrDefault("Studio.UI.Fiducial", "Fiducial")) {
         @Override
         public void actionPerformed(ActionEvent arg0) {
             FiducialReticle reticle = new FiducialReticle();

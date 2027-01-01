@@ -1,5 +1,7 @@
 package org.openpnp.machine.reference.psh;
 
+import static org.openpnp.Translations.getStringOrDefault;
+
 import java.awt.event.ActionEvent;
 import java.util.List;
 
@@ -35,7 +37,7 @@ public class ActuatorsPropertySheetHolder extends SimplePropertySheetHolder {
     public Action newAction = new AbstractAction() {
         {
             putValue(SMALL_ICON, Icons.add);
-            putValue(NAME, "New Actuator...");
+            putValue(NAME, getStringOrDefault("Studio.UI.NewActuator", "New Actuator..."));
             putValue(SHORT_DESCRIPTION, Translations.getString("ActuatorsPropertySheetHolder.Action.NewActuator")); //$NON-NLS-1$
         }
 

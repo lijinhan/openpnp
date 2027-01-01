@@ -1,5 +1,7 @@
 package org.openpnp.gui.importer;
 
+import static org.openpnp.Translations.getStringOrDefault;
+
 import java.awt.FileDialog;
 import java.awt.FlowLayout;
 import java.awt.Frame;
@@ -109,7 +111,7 @@ class KicadPosImporterDialog extends JDialog {
 
         chckbxCreateMissingParts = new JCheckBox(Translations.getString("KicadPosImporterDialog.OptionsPanel.createMissingPartsChkbox.text")); //$NON-NLS-1$
         chckbxCreateMissingParts.setSelected(false);
-        chckbxCreateMissingParts.setToolTipText("PartId = 'Package'-'Value'"); //$NON-NLS-1$
+        chckbxCreateMissingParts.setToolTipText(getStringOrDefault("Studio.UI.PartIdPackageValue", "PartId = 'Package'-'Value'")); //$NON-NLS-1$
         panel_1.add(chckbxCreateMissingParts, "2, 4"); //$NON-NLS-1$
 
         chckbxUseValueOnlyAsPartId = new JCheckBox(Translations.getString("KicadPosImporterDialog.OptionsPanel.useValueOnlyAsPartIdChkbox.text")); //$NON-NLS-1$

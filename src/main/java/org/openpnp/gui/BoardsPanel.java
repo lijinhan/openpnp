@@ -19,6 +19,8 @@
 
 package org.openpnp.gui;
 
+import static org.openpnp.Translations.getStringOrDefault;
+
 import java.awt.BorderLayout;
 import java.awt.FileDialog;
 import java.awt.Rectangle;
@@ -420,7 +422,7 @@ public class BoardsPanel extends JPanel {
         return boardPlacementsPanel;
     }
 
-    public final Action removeBoardAction = new AbstractAction("Remove Board") { //$NON-NLS-1$
+    public final Action removeBoardAction = new AbstractAction(getStringOrDefault("Studio.UI.RemoveBoard", "Remove Board")) { //$NON-NLS-1$
         {
             putValue(SMALL_ICON, Icons.delete);
             putValue(NAME, Translations.getString("BoardsPanel.Action.RemoveBoard")); //$NON-NLS-1$

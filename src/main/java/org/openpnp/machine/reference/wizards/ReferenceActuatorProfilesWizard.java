@@ -21,6 +21,8 @@
 
 package org.openpnp.machine.reference.wizards;
 
+import static org.openpnp.Translations.getStringOrDefault;
+
 import java.awt.Color;
 import java.awt.event.ActionEvent;
 import java.awt.event.ItemEvent;
@@ -130,7 +132,7 @@ public class ReferenceActuatorProfilesWizard extends AbstractConfigurationWizard
                         FormSpecs.RELATED_GAP_ROWSPEC,
                         FormSpecs.DEFAULT_ROWSPEC,}));
 
-        lblActuator_1 = new JLabel("Actuator 1");
+        lblActuator_1 = new JLabel(getStringOrDefault("Studio.UI.Actuator1", "Actuator 1"));
         panelInterlock.add(lblActuator_1, "2, 2, right, default");
 
         actuator1 = new JComboBox(new ActuatorsComboBoxModel(actuator.getHead() != null ? actuator.getHead() : machine));
@@ -141,7 +143,7 @@ public class ReferenceActuatorProfilesWizard extends AbstractConfigurationWizard
         });
         panelInterlock.add(actuator1, "4, 2, fill, default");
 
-        lblActuator_2 = new JLabel("Actuator 2");
+        lblActuator_2 = new JLabel(getStringOrDefault("Studio.UI.Actuator2", "Actuator 2"));
         panelInterlock.add(lblActuator_2, "2, 4, right, default");
 
         actuator2 = new JComboBox(new ActuatorsComboBoxModel(actuator.getHead() != null ? actuator.getHead() : machine));
@@ -152,7 +154,7 @@ public class ReferenceActuatorProfilesWizard extends AbstractConfigurationWizard
         });
         panelInterlock.add(actuator2, "4, 4, fill, default");
 
-        lblActuator_3 = new JLabel("Actuator 3");
+        lblActuator_3 = new JLabel(getStringOrDefault("Studio.UI.Actuator3", "Actuator 3"));
         panelInterlock.add(lblActuator_3, "2, 6, right, default");
 
         actuator3 = new JComboBox(new ActuatorsComboBoxModel(actuator.getHead() != null ? actuator.getHead() : machine));
@@ -163,7 +165,7 @@ public class ReferenceActuatorProfilesWizard extends AbstractConfigurationWizard
         });
         panelInterlock.add(actuator3, "4, 6, fill, default");
 
-        lblActuator_4 = new JLabel("Actuator 4");
+        lblActuator_4 = new JLabel(getStringOrDefault("Studio.UI.Actuator4", "Actuator 4"));
         panelInterlock.add(lblActuator_4, "2, 8, right, default");
 
         actuator4 = new JComboBox(new ActuatorsComboBoxModel(actuator.getHead() != null ? actuator.getHead() : machine));
@@ -174,7 +176,7 @@ public class ReferenceActuatorProfilesWizard extends AbstractConfigurationWizard
         });
         panelInterlock.add(actuator4, "4, 8, fill, default");
 
-        lblActuator_5 = new JLabel("Actuator 5");
+        lblActuator_5 = new JLabel(getStringOrDefault("Studio.UI.Actuator5", "Actuator 5"));
         panelInterlock.add(lblActuator_5, "2, 10, right, default");
 
         actuator5 = new JComboBox(new ActuatorsComboBoxModel(actuator.getHead() != null ? actuator.getHead() : machine));
@@ -185,7 +187,7 @@ public class ReferenceActuatorProfilesWizard extends AbstractConfigurationWizard
         });
         panelInterlock.add(actuator5, "4, 10, fill, default");
 
-        lblActuator_6 = new JLabel("Actuator 6");
+        lblActuator_6 = new JLabel(getStringOrDefault("Studio.UI.Actuator6", "Actuator 6"));
         panelInterlock.add(lblActuator_6, "2, 12, right, default");
 
         actuator6 = new JComboBox(new ActuatorsComboBoxModel(actuator.getHead() != null ? actuator.getHead() : machine));
@@ -321,7 +323,7 @@ public class ReferenceActuatorProfilesWizard extends AbstractConfigurationWizard
             new AbstractAction("", Icons.add) {
         {
             putValue(Action.SHORT_DESCRIPTION,
-                    "<html>Add a new profile.</html>");
+                    getStringOrDefault("Studio.UI.AddANewProfile", "<html>Add a new profile.</html>"));
         }
 
         @Override
@@ -336,7 +338,7 @@ public class ReferenceActuatorProfilesWizard extends AbstractConfigurationWizard
             new AbstractAction("", Icons.delete) {
         {
             putValue(Action.SHORT_DESCRIPTION,
-                    "<html>Delete the selected profile.</html>");
+                    getStringOrDefault("Studio.UI.DeleteTheSelectedProfile", "<html>Delete the selected profile.</html>"));
         }
 
         @Override
@@ -354,7 +356,7 @@ public class ReferenceActuatorProfilesWizard extends AbstractConfigurationWizard
             new AbstractAction("", Icons.arrowUp) {
         {
             putValue(Action.SHORT_DESCRIPTION,
-                    "<html>Move the profile up one position.</html>");
+                    getStringOrDefault("Studio.UI.MoveTheProfileUpOne", "<html>Move the profile up one position.</html>"));
         }
 
         @Override
@@ -382,7 +384,7 @@ public class ReferenceActuatorProfilesWizard extends AbstractConfigurationWizard
             new AbstractAction("", Icons.arrowDown) {
         {
             putValue(Action.SHORT_DESCRIPTION,
-                    "<html>Move the profile down one position.</html>");
+                    getStringOrDefault("Studio.UI.MoveTheProfileDownOne", "<html>Move the profile down one position.</html>"));
         }
 
         @Override

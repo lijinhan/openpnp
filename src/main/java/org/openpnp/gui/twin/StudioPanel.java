@@ -106,7 +106,10 @@ public final class StudioPanel extends JPanel {
 
         JPanel view = card(false);
         JPanel heading = panel(new BorderLayout());
-        heading.add(label("整机视图",17,true,INK),BorderLayout.WEST);
+        JLabel model = label(CadAssembly.INSTANCE == null ? "参考简模" : "整机视图",17,true,INK);
+        model.setToolTipText(CadAssembly.INSTANCE == null ? "简化参考模型，仅供示意"
+                : "原厂 v4.1.0 总装 · CAD 轻量模型 · 不用于碰撞检测");
+        heading.add(model, BorderLayout.WEST);
         JPanel views=row(4);
         views.add(button("设备核对","只读检查驱动、相机、双吸嘴与校准片",false,() ->
                 JOptionPane.showMessageDialog(this,new ProfileCheckPanel(profile),

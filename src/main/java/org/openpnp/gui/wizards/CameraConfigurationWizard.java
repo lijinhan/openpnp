@@ -19,6 +19,8 @@
 
 package org.openpnp.gui.wizards;
 
+import static org.openpnp.Translations.getStringOrDefault;
+
 import java.awt.Color;
 import java.awt.Component;
 import java.awt.Rectangle;
@@ -615,7 +617,7 @@ public class CameraConfigurationWizard extends AbstractConfigurationWizard {
     private Action captureToolZAction = new AbstractAction("", Icons.captureTool) {
         {
             putValue(Action.SHORT_DESCRIPTION,
-                    "Capture the Z height that the selected tool is at.");
+                    getStringOrDefault("Studio.UI.CaptureTheZHeightThat.ae9027d", "Capture the Z height that the selected tool is at."));
         }
 
         @Override

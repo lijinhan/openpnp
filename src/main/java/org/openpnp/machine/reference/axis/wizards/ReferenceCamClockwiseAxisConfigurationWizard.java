@@ -21,6 +21,8 @@
 
 package org.openpnp.machine.reference.axis.wizards;
 
+import static org.openpnp.Translations.getStringOrDefault;
+
 import javax.swing.JComboBox;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
@@ -51,7 +53,7 @@ public class ReferenceCamClockwiseAxisConfigurationWizard extends AbstractAxisCo
     public ReferenceCamClockwiseAxisConfigurationWizard(AbstractMachine machine, ReferenceCamClockwiseAxis axis) {
         super(axis);
         panelTransformation = new JPanel();
-        panelTransformation.setBorder(new TitledBorder(null, "Cam Clockwise Axis", TitledBorder.LEADING, TitledBorder.TOP, null, null));
+        panelTransformation.setBorder(new TitledBorder(null, getStringOrDefault("Studio.UI.CamClockwiseAxis", "Cam Clockwise Axis"), TitledBorder.LEADING, TitledBorder.TOP, null, null));
         contentPanel.add(panelTransformation);
         panelTransformation.setLayout(new FormLayout(new ColumnSpec[] {
                 FormSpecs.RELATED_GAP_COLSPEC,
@@ -84,7 +86,7 @@ public class ReferenceCamClockwiseAxisConfigurationWizard extends AbstractAxisCo
                 FormSpecs.RELATED_GAP_ROWSPEC,
                 FormSpecs.DEFAULT_ROWSPEC,}));
 
-        lblInputAxis = new JLabel("Counter-Clockwise Axis");
+        lblInputAxis = new JLabel(getStringOrDefault("Studio.UI.CounterClockwiseAxis", "Counter-Clockwise Axis"));
         panelTransformation.add(lblInputAxis, "2, 2, right, default");
 
         inputAxisModel = new AxesComboBoxModel(machine, ReferenceCamCounterClockwiseAxis.class, null, true);

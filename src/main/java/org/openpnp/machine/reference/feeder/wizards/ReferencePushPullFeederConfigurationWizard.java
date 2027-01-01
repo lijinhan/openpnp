@@ -21,6 +21,8 @@
 
 package org.openpnp.machine.reference.feeder.wizards;
 
+import static org.openpnp.Translations.getStringOrDefault;
+
 import java.awt.Dimension;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
@@ -85,7 +87,7 @@ extends AbstractReferenceFeederConfigurationWizard {
         this.feeder = feeder;
 
         panelLocations = new JPanel();
-        panelLocations.setBorder(new TitledBorder(null, "Locations", TitledBorder.LEADING,
+        panelLocations.setBorder(new TitledBorder(null, getStringOrDefault("Studio.UI.Locations", "Locations"), TitledBorder.LEADING,
                 TitledBorder.TOP, null, null));
 
         contentPanel.add(panelLocations);
@@ -119,8 +121,8 @@ extends AbstractReferenceFeederConfigurationWizard {
                 FormSpecs.DEFAULT_ROWSPEC,}));
 
         btnShowVisionFeatures = new JButton(showVisionFeaturesAction);
-        btnShowVisionFeatures.setToolTipText("Preview the features recognized by Computer Vision.");
-        btnShowVisionFeatures.setText("Preview Vision Features");
+        btnShowVisionFeatures.setToolTipText(getStringOrDefault("Studio.UI.PreviewTheFeaturesRecognizedBy", "Preview the features recognized by Computer Vision."));
+        btnShowVisionFeatures.setText(getStringOrDefault("Studio.UI.PreviewVisionFeatures", "Preview Vision Features"));
         panelLocations.add(btnShowVisionFeatures, "2, 2, default, fill");
 
         btnAutoSetup = new JButton(autoSetupAction);
@@ -138,8 +140,8 @@ extends AbstractReferenceFeederConfigurationWizard {
         lblZ_1 = new JLabel("Z");
         panelLocations.add(lblZ_1, "8, 4");
 
-        lblPickLocation = new JLabel("Pick Location");
-        lblPickLocation.setToolTipText("<html>Pick Location of the part. If multiple are produced by a feed operation<br/>\r\nthis must be the last one picked i.e. the one closest to the the tape reel.</html>");
+        lblPickLocation = new JLabel(getStringOrDefault("Studio.UI.PickLocation", "Pick Location"));
+        lblPickLocation.setToolTipText(getStringOrDefault("Studio.UI.PickLocationOfThePart", "<html>Pick Location of the part. If multiple are produced by a feed operation<br/>\r\nthis must be the last one picked i.e. the one closest to the the tape reel.</html>"));
         panelLocations.add(lblPickLocation, "2, 6, right, default");
 
         textFieldPickLocationX = new JTextField();
@@ -157,16 +159,16 @@ extends AbstractReferenceFeederConfigurationWizard {
         locationButtonsPanelFirstPick = new LocationButtonsPanel(textFieldPickLocationX, textFieldPickLocationY, textFieldPickLocationZ, null);
         panelLocations.add(locationButtonsPanelFirstPick, "10, 6");
 
-        lblNormalizePickLocation = new JLabel("Normalize?");
-        lblNormalizePickLocation.setToolTipText("Normalize the pick location relative to the sprocket holes according to the EIA-481 standard.");
+        lblNormalizePickLocation = new JLabel(getStringOrDefault("Studio.UI.Normalize.c8dc58b", "Normalize?"));
+        lblNormalizePickLocation.setToolTipText(getStringOrDefault("Studio.UI.NormalizeThePickLocationRelative", "Normalize the pick location relative to the sprocket holes according to the EIA-481 standard."));
         panelLocations.add(lblNormalizePickLocation, "2, 8, right, default");
 
         checkBoxNormalizePickLocation = new JCheckBox("");
         panelLocations.add(checkBoxNormalizePickLocation, "4, 8");
         checkBoxNormalizePickLocation.setSelected(true);
 
-        lblHole1Location = new JLabel("Hole 1 Location");
-        lblHole1Location.setToolTipText("<html>Choose Hole 1 closer to the tape reel.<br/>\r\nIf possible choose two holes that bracket the part(s) to be picked.\r\n</html>");
+        lblHole1Location = new JLabel(getStringOrDefault("Studio.UI.Hole1Location", "Hole 1 Location"));
+        lblHole1Location.setToolTipText(getStringOrDefault("Studio.UI.ChooseHole1CloserTo", "<html>Choose Hole 1 closer to the tape reel.<br/>\r\nIf possible choose two holes that bracket the part(s) to be picked.\r\n</html>"));
         panelLocations.add(lblHole1Location, "2, 10, right, default");
 
         textFieldHole1LocationX = new JTextField();
@@ -180,8 +182,8 @@ extends AbstractReferenceFeederConfigurationWizard {
         locationButtonsPanelHole1 = new LocationButtonsPanel(textFieldHole1LocationX, textFieldHole1LocationY, (JTextField) null, (JTextField) null);
         panelLocations.add(locationButtonsPanelHole1, "10, 10");
 
-        lblHole2Location = new JLabel("Hole 2 Location");
-        lblHole2Location.setToolTipText("<html>Choose Hole 2 further away from the tape reel.<br/>\r\nIf possible choose two holes that bracket the part(s) to be picked.\r\n</html>");
+        lblHole2Location = new JLabel(getStringOrDefault("Studio.UI.Hole2Location", "Hole 2 Location"));
+        lblHole2Location.setToolTipText(getStringOrDefault("Studio.UI.ChooseHole2FurtherAway", "<html>Choose Hole 2 further away from the tape reel.<br/>\r\nIf possible choose two holes that bracket the part(s) to be picked.\r\n</html>"));
         panelLocations.add(lblHole2Location, "2, 12, right, default");
 
         textFieldHole2LocationX = new JTextField();
@@ -195,20 +197,20 @@ extends AbstractReferenceFeederConfigurationWizard {
         locationButtonsPanelHole2 = new LocationButtonsPanel(textFieldHole2LocationX, textFieldHole2LocationY, (JTextField) null, (JTextField) null);
         panelLocations.add(locationButtonsPanelHole2, "10, 12");
 
-        lblSnapToAxis = new JLabel("Snap to Axis?");
-        lblSnapToAxis.setToolTipText("Snap rows of sprocket holes to the Axis parallel.");
+        lblSnapToAxis = new JLabel(getStringOrDefault("Studio.UI.SnapToAxis", "Snap to Axis?"));
+        lblSnapToAxis.setToolTipText(getStringOrDefault("Studio.UI.SnapRowsOfSprocketHoles", "Snap rows of sprocket holes to the Axis parallel."));
         panelLocations.add(lblSnapToAxis, "2, 14, right, default");
 
         checkBoxSnapToAxis = new JCheckBox("");
-        checkBoxSnapToAxis.setToolTipText("Snap rows of sprocket holes to the Axis parallel.");
+        checkBoxSnapToAxis.setToolTipText(getStringOrDefault("Studio.UI.SnapRowsOfSprocketHoles", "Snap rows of sprocket holes to the Axis parallel."));
         panelLocations.add(checkBoxSnapToAxis, "4, 14");
         panelLocations = new JPanel();
-        panelLocations.setBorder(new TitledBorder(null, "Tape Settings", TitledBorder.LEADING,
+        panelLocations.setBorder(new TitledBorder(null, getStringOrDefault("Studio.UI.TapeSettings", "Tape Settings"), TitledBorder.LEADING,
                 TitledBorder.TOP, null, null));
 
         panelTape = new JPanel();
         contentPanel.add(panelTape);
-        panelTape.setBorder(new TitledBorder(null, "Tape Settings", TitledBorder.LEADING, TitledBorder.TOP, null));
+        panelTape.setBorder(new TitledBorder(null, getStringOrDefault("Studio.UI.TapeSettings", "Tape Settings"), TitledBorder.LEADING, TitledBorder.TOP, null));
         panelTape.setLayout(new FormLayout(new ColumnSpec[] {
                 FormSpecs.RELATED_GAP_COLSPEC,
                 FormSpecs.DEFAULT_COLSPEC,
@@ -228,53 +230,53 @@ extends AbstractReferenceFeederConfigurationWizard {
                 FormSpecs.RELATED_GAP_ROWSPEC,
                 FormSpecs.DEFAULT_ROWSPEC,}));
 
-        lblPartPitch = new JLabel("Part Pitch");
+        lblPartPitch = new JLabel(getStringOrDefault("Studio.UI.PartPitch", "Part Pitch"));
         panelTape.add(lblPartPitch, "2, 2, right, default");
-        lblPartPitch.setToolTipText("Pitch of the parts in the tape (2mm, 4mm, 8mm, 12mm, etc.)");
+        lblPartPitch.setToolTipText(getStringOrDefault("Studio.UI.PitchOfThePartsIn", "Pitch of the parts in the tape (2mm, 4mm, 8mm, 12mm, etc.)"));
 
         textFieldPartPitch = new JTextField();
         panelTape.add(textFieldPartPitch, "4, 2");
-        textFieldPartPitch.setToolTipText("Pitch of the parts in the tape (2mm, 4mm, 8mm, 12mm, etc.)");
+        textFieldPartPitch.setToolTipText(getStringOrDefault("Studio.UI.PitchOfThePartsIn", "Pitch of the parts in the tape (2mm, 4mm, 8mm, 12mm, etc.)"));
         textFieldPartPitch.setColumns(5);
 
-        lblRotation = new JLabel("Rotation in Tape");
+        lblRotation = new JLabel(getStringOrDefault("Studio.UI.RotationInTape", "Rotation in Tape"));
         panelTape.add(lblRotation, "6, 2, right, default");
-        lblRotation.setToolTipText("<html>Rotation of the part inside the tape as seen when the sprocket holes <br/>\r\nare on top. Your E-CAD part orientation is the reference.<br/>\r\nSee also: \r\n<ul>\r\n<li>EIA-481</li>\r\n<li>Component Zero Orientations for CAD Libraries</li>\r\n</ul>\r\n</html>");
+        lblRotation.setToolTipText(getStringOrDefault("Studio.UI.RotationOfThePartInside", "<html>Rotation of the part inside the tape as seen when the sprocket holes <br/>\r\nare on top. Your E-CAD part orientation is the reference.<br/>\r\nSee also: \r\n<ul>\r\n<li>EIA-481</li>\r\n<li>Component Zero Orientations for CAD Libraries</li>\r\n</ul>\r\n</html>"));
 
         textFieldRotationInTape = new JTextField();
         panelTape.add(textFieldRotationInTape, "8, 2");
-        textFieldRotationInTape.setToolTipText("<html>\n<p>The <strong>Rotation in Tape</strong> setting must be interpreted relative to the tape's orientation, <br/>\nregardless of how the feeder/tape is oriented on the machine. </p>\n<ol>\n<li>\n<p>Look at the <strong>neutral</strong> upright orientation of the part package/footprint <br/>\nas drawn inside your E-CAD <strong>library</strong>.</p>\n</li>\n<li>\n<p>Note how pin 1, polarity, cathode etc. are oriented.  <br/>\nThis is your 0° for the part.</p>\n</li>\n<li>\n<p>Look at the tape so that the sprocket holes are at the top. <br/>\nThis is your 0° tape orientation (per EIA-481 industry standard).</p>\n</li>\n<li>\n<p>Determine how the part is rotated inside the tape pocket, <em>relative</em> from  <br/>\nits upright orientation in (1).  Positive rotation goes counter-clockwise.<br/>\nThis is your <strong>Rotation in Tape</strong>.</p>\n</li>\n</ol>\n</html>");
+        textFieldRotationInTape.setToolTipText(getStringOrDefault("Studio.UI.TheRotationInTapeSetting", "<html>\n<p>The <strong>Rotation in Tape</strong> setting must be interpreted relative to the tape's orientation, <br/>\nregardless of how the feeder/tape is oriented on the machine. </p>\n<ol>\n<li>\n<p>Look at the <strong>neutral</strong> upright orientation of the part package/footprint <br/>\nas drawn inside your E-CAD <strong>library</strong>.</p>\n</li>\n<li>\n<p>Note how pin 1, polarity, cathode etc. are oriented.  <br/>\nThis is your 0° for the part.</p>\n</li>\n<li>\n<p>Look at the tape so that the sprocket holes are at the top. <br/>\nThis is your 0° tape orientation (per EIA-481 industry standard).</p>\n</li>\n<li>\n<p>Determine how the part is rotated inside the tape pocket, <em>relative</em> from  <br/>\nits upright orientation in (1).  Positive rotation goes counter-clockwise.<br/>\nThis is your <strong>Rotation in Tape</strong>.</p>\n</li>\n</ol>\n</html>"));
         textFieldRotationInTape.setColumns(10);
 
-        lblFeedPitch = new JLabel("Feed Pitch");
+        lblFeedPitch = new JLabel(getStringOrDefault("Studio.UI.FeedPitch", "Feed Pitch"));
         panelTape.add(lblFeedPitch, "2, 4, right, default");
-        lblFeedPitch.setToolTipText("How much the tape will be advanced by one lever actuation (usually multiples of 4mm)");
+        lblFeedPitch.setToolTipText(getStringOrDefault("Studio.UI.HowMuchTheTapeWill", "How much the tape will be advanced by one lever actuation (usually multiples of 4mm)"));
 
         textFieldFeedPitch = new JTextField();
         panelTape.add(textFieldFeedPitch, "4, 4");
-        textFieldFeedPitch.setToolTipText("How much the tape will be advanced by one lever actuation (usually multiples of 4mm)");
+        textFieldFeedPitch.setToolTipText(getStringOrDefault("Studio.UI.HowMuchTheTapeWill", "How much the tape will be advanced by one lever actuation (usually multiples of 4mm)"));
         textFieldFeedPitch.setColumns(10);
 
-        lblMultiplier = new JLabel("Multiplier");
+        lblMultiplier = new JLabel(getStringOrDefault("Studio.UI.Multiplier", "Multiplier"));
         panelTape.add(lblMultiplier, "6, 4, right, default");
-        lblMultiplier.setToolTipText("To improve efficiency you can actuate the feeder multiple times to feed more parts per feed cycle.");
+        lblMultiplier.setToolTipText(getStringOrDefault("Studio.UI.ToImproveEfficiencyYouCan", "To improve efficiency you can actuate the feeder multiple times to feed more parts per feed cycle."));
 
         textFieldFeedMultiplier = new JTextField();
         panelTape.add(textFieldFeedMultiplier, "8, 4");
-        textFieldFeedMultiplier.setToolTipText("To improve efficiency you can actuate the feeder multiple times to feed more parts per feed cycle.");
+        textFieldFeedMultiplier.setToolTipText(getStringOrDefault("Studio.UI.ToImproveEfficiencyYouCan", "To improve efficiency you can actuate the feeder multiple times to feed more parts per feed cycle."));
         textFieldFeedMultiplier.setColumns(10);
 
         btnDiscardParts = new JButton(discardPartsAction);
-        btnDiscardParts.setToolTipText("<html>Discard parts left over in the (multi-part) feed cycle.<br/>\r\nStarts with a fresh feed cycle including vision calibration (if enabled). \r\n</html>");
+        btnDiscardParts.setToolTipText(getStringOrDefault("Studio.UI.DiscardPartsLeftOverIn", "<html>Discard parts left over in the (multi-part) feed cycle.<br/>\r\nStarts with a fresh feed cycle including vision calibration (if enabled). \r\n</html>"));
         panelTape.add(btnDiscardParts, "10, 4");
 
-        lblFeedCount = new JLabel("Feed Count");
+        lblFeedCount = new JLabel(getStringOrDefault("Studio.UI.FeedCount", "Feed Count"));
         panelTape.add(lblFeedCount, "6, 6, right, default");
-        lblFeedCount.setToolTipText("Total feed count of the feeder.");
+        lblFeedCount.setToolTipText(getStringOrDefault("Studio.UI.TotalFeedCountOfThe", "Total feed count of the feeder."));
 
         textFieldFeedCount = new JTextField();
         panelTape.add(textFieldFeedCount, "8, 6");
-        textFieldFeedCount.setToolTipText("Total feed count of the feeder.");
+        textFieldFeedCount.setToolTipText(getStringOrDefault("Studio.UI.TotalFeedCountOfThe", "Total feed count of the feeder."));
         textFieldFeedCount.setColumns(10);
 
         btnReset = new JButton(resetFeedCountAction);
@@ -290,7 +292,7 @@ extends AbstractReferenceFeederConfigurationWizard {
 
         //
         panelVision = new JPanel();
-        panelVision.setBorder(new TitledBorder(null, "Vision", TitledBorder.LEADING,
+        panelVision.setBorder(new TitledBorder(null, getStringOrDefault("Studio.UI.Vision", "Vision"), TitledBorder.LEADING,
                 TitledBorder.TOP, null, null));
         contentPanel.add(panelVision);
         panelVision.setLayout(new BoxLayout(panelVision, BoxLayout.Y_AXIS));
@@ -330,23 +332,23 @@ extends AbstractReferenceFeederConfigurationWizard {
                 FormSpecs.RELATED_GAP_ROWSPEC,
                 FormSpecs.DEFAULT_ROWSPEC,}));
 
-        lblCalibrationTrigger = new JLabel("Calibration Trigger");
+        lblCalibrationTrigger = new JLabel(getStringOrDefault("Studio.UI.CalibrationTrigger", "Calibration Trigger"));
         panelVisionEnabled.add(lblCalibrationTrigger, "2, 2, right, default");
 
         comboBoxCalibrationTrigger = new JComboBox(ReferencePushPullFeeder.CalibrationTrigger.values());
         panelVisionEnabled.add(comboBoxCalibrationTrigger, "4, 2");
 
-        lblPrecisionAverage = new JLabel("Precision Average");
-        lblPrecisionAverage.setToolTipText("Obtained precision average i.e. offset of the pick location, as detected by the calibration");
+        lblPrecisionAverage = new JLabel(getStringOrDefault("Studio.UI.PrecisionAverage", "Precision Average"));
+        lblPrecisionAverage.setToolTipText(getStringOrDefault("Studio.UI.ObtainedPrecisionAverageIE", "Obtained precision average i.e. offset of the pick location, as detected by the calibration"));
         panelVisionEnabled.add(lblPrecisionAverage, "8, 2, right, default");
 
         textFieldPrecisionAverage = new JTextField();
-        textFieldPrecisionAverage.setToolTipText("Obtained precision average i.e. offset of the pick location, as detected by the calibration");
+        textFieldPrecisionAverage.setToolTipText(getStringOrDefault("Studio.UI.ObtainedPrecisionAverageIE", "Obtained precision average i.e. offset of the pick location, as detected by the calibration"));
         textFieldPrecisionAverage.setEditable(false);
         panelVisionEnabled.add(textFieldPrecisionAverage, "10, 2");
         textFieldPrecisionAverage.setColumns(10);
 
-        lblCalibrationCount = new JLabel("Calibration Count");
+        lblCalibrationCount = new JLabel(getStringOrDefault("Studio.UI.CalibrationCount", "Calibration Count"));
         panelVisionEnabled.add(lblCalibrationCount, "12, 2, right, default");
 
         textFieldCalibrationCount = new JTextField();
@@ -354,17 +356,17 @@ extends AbstractReferenceFeederConfigurationWizard {
         panelVisionEnabled.add(textFieldCalibrationCount, "14, 2");
         textFieldCalibrationCount.setColumns(10);
 
-        lblPrecisionWanted = new JLabel("Precision wanted");
-        lblPrecisionWanted.setToolTipText("Precision wanted i.e. the tolerable pick location offset");
+        lblPrecisionWanted = new JLabel(getStringOrDefault("Studio.UI.PrecisionWanted", "Precision wanted"));
+        lblPrecisionWanted.setToolTipText(getStringOrDefault("Studio.UI.PrecisionWantedIEThe", "Precision wanted i.e. the tolerable pick location offset"));
         panelVisionEnabled.add(lblPrecisionWanted, "2, 4, right, default");
 
         textFieldPrecisionWanted = new JTextField();
-        textFieldPrecisionWanted.setToolTipText("Precision wanted i.e. the tolerable pick location offset");
+        textFieldPrecisionWanted.setToolTipText(getStringOrDefault("Studio.UI.PrecisionWantedIEThe", "Precision wanted i.e. the tolerable pick location offset"));
         panelVisionEnabled.add(textFieldPrecisionWanted, "4, 4");
         textFieldPrecisionWanted.setColumns(10);
 
-        lblPrecisionConfidenceLimit = new JLabel("Precision Confidence Limit");
-        lblPrecisionConfidenceLimit.setToolTipText("Precision obtained with 95% confidence (assuming normal distribution)");
+        lblPrecisionConfidenceLimit = new JLabel(getStringOrDefault("Studio.UI.PrecisionConfidenceLimit", "Precision Confidence Limit"));
+        lblPrecisionConfidenceLimit.setToolTipText(getStringOrDefault("Studio.UI.PrecisionObtainedWith95Confidence", "Precision obtained with 95% confidence (assuming normal distribution)"));
         panelVisionEnabled.add(lblPrecisionConfidenceLimit, "8, 4, right, default");
 
         textFieldPrecisionConfidenceLimit = new JTextField();
@@ -375,8 +377,8 @@ extends AbstractReferenceFeederConfigurationWizard {
         btnResetStatistics = new JButton(resetStatisticsAction);
         panelVisionEnabled.add(btnResetStatistics, "12, 4, 3, 1");
 
-        lblOcrWrongPart = new JLabel("OCR Wrong Part Action");
-        lblOcrWrongPart.setToolTipText("<html>Determines what action should be taken when OCR detects the wrong Part ID in the feeder.<br/> \r\n<ul>\r\n<li>\r\n<strong>None</strong>: Use this setting if you don't want to use OCR.</li>\r\n<li>\r\n<strong>SwapFeeders</strong>: If a wrong part is detected but the right part is selected<br/>\r\nin a different ReferencePushPullFeeder, the locations of the two feeders are swapped. The<br/>\r\nswapped-in feeder will be enabled. This will happen, if you unload/reload/rearrange your<br/>\r\nfeeders on the machine.</li>\r\n<li>\r\n<strong>SwapOrCreate</strong>: Works like <strong>SwapFeeders</strong>, but if no<br/>\r\nother feeder with the right part is found, a new one will be created and swapped-in at the<br/>\r\ncurrent feeder's location. The current feeder is then disabled in turn (they are now sitting at<br/>\r\nthe same location and only one must be enabled).</li>\r\n<li>\r\n<strong>ChangePart</strong>: The part in the current feeder is changed. This will only<br/>\r\nwork correctly, if the tape settings etc. remain the same between the parts i.e. if you restrict<br/>\r\nany reloading/rearranging to groups of feeders with the same settings.</li>\r\n<li>\r\n<strong>ChangePartAndClone</strong>: The part in the current feeder is changed but<br/>\r\nsettings are cloned from a template feeder.</li>\r\n</ul>\r\n</html>\r\n");
+        lblOcrWrongPart = new JLabel(getStringOrDefault("Studio.UI.OCRWrongPartAction", "OCR Wrong Part Action"));
+        lblOcrWrongPart.setToolTipText(getStringOrDefault("Studio.UI.DeterminesWhatActionShouldBe", "<html>Determines what action should be taken when OCR detects the wrong Part ID in the feeder.<br/> \r\n<ul>\r\n<li>\r\n<strong>None</strong>: Use this setting if you don't want to use OCR.</li>\r\n<li>\r\n<strong>SwapFeeders</strong>: If a wrong part is detected but the right part is selected<br/>\r\nin a different ReferencePushPullFeeder, the locations of the two feeders are swapped. The<br/>\r\nswapped-in feeder will be enabled. This will happen, if you unload/reload/rearrange your<br/>\r\nfeeders on the machine.</li>\r\n<li>\r\n<strong>SwapOrCreate</strong>: Works like <strong>SwapFeeders</strong>, but if no<br/>\r\nother feeder with the right part is found, a new one will be created and swapped-in at the<br/>\r\ncurrent feeder's location. The current feeder is then disabled in turn (they are now sitting at<br/>\r\nthe same location and only one must be enabled).</li>\r\n<li>\r\n<strong>ChangePart</strong>: The part in the current feeder is changed. This will only<br/>\r\nwork correctly, if the tape settings etc. remain the same between the parts i.e. if you restrict<br/>\r\nany reloading/rearranging to groups of feeders with the same settings.</li>\r\n<li>\r\n<strong>ChangePartAndClone</strong>: The part in the current feeder is changed but<br/>\r\nsettings are cloned from a template feeder.</li>\r\n</ul>\r\n</html>\r\n"));
         panelVisionEnabled.add(lblOcrWrongPart, "2, 8, right, default");
 
         comboBoxWrongPartAction = new JComboBox(ReferencePushPullFeeder.OcrWrongPartAction.values());
@@ -384,8 +386,8 @@ extends AbstractReferenceFeederConfigurationWizard {
 
         List<String> fontList = OcrUtils.createFontSelectionList(feeder.getOcrFontName(), true);
 
-        lblOcrFontName = new JLabel("OCR Font Name");
-        lblOcrFontName.setToolTipText("<html>Name of the OCR font to be recognized or [Barcode].<br/>\r\nMonospace fonts work much better, allow lower resolution and therefore faster <br/>\r\noperation. Use a font where all the used characters are easily distinguishable.<br/>\r\nFonts with clear separation between glyphs are much preferred.</html>");
+        lblOcrFontName = new JLabel(getStringOrDefault("Studio.UI.OCRFontName", "OCR Font Name"));
+        lblOcrFontName.setToolTipText(getStringOrDefault("Studio.UI.NameOfTheOCRFont", "<html>Name of the OCR font to be recognized or [Barcode].<br/>\r\nMonospace fonts work much better, allow lower resolution and therefore faster <br/>\r\noperation. Use a font where all the used characters are easily distinguishable.<br/>\r\nFonts with clear separation between glyphs are much preferred.</html>"));
         panelVisionEnabled.add(lblOcrFontName, "8, 8, right, default");
         comboBoxFontName = new JComboBox(fontList.toArray());
         panelVisionEnabled.add(comboBoxFontName, "10, 8");
@@ -393,14 +395,14 @@ extends AbstractReferenceFeederConfigurationWizard {
         btnSetupocrregion = new JButton(setupOcrRegionAction);
         panelVisionEnabled.add(btnSetupocrregion, "12, 8, 3, 1");
 
-        lblStopAfterWrong = new JLabel("Stop after wrong part?");
+        lblStopAfterWrong = new JLabel(getStringOrDefault("Studio.UI.StopAfterWrongPart", "Stop after wrong part?"));
         panelVisionEnabled.add(lblStopAfterWrong, "2, 10, right, default");
 
         checkBoxStopAfterWrongPart = new JCheckBox("");
         panelVisionEnabled.add(checkBoxStopAfterWrongPart, "4, 10");
 
-        lblFontSizept = new JLabel("OCR Font Size [pt]");
-        lblFontSizept.setToolTipText("The OCR font size in typographic points (1 pt = 1/72 in).");
+        lblFontSizept = new JLabel(getStringOrDefault("Studio.UI.OCRFontSizePt", "OCR Font Size [pt]"));
+        lblFontSizept.setToolTipText(getStringOrDefault("Studio.UI.TheOCRFontSizeIn", "The OCR font size in typographic points (1 pt = 1/72 in)."));
         panelVisionEnabled.add(lblFontSizept, "8, 10, right, default");
 
         textFieldFontSizePt = new JTextField();
@@ -416,8 +418,8 @@ extends AbstractReferenceFeederConfigurationWizard {
         btnSetPartByOcr = new JButton(performOcrAction);
         panelVisionEnabled.add(btnSetPartByOcr, "12, 10, 3, 1");
 
-        lblDiscoverOnJobStart = new JLabel("Check on Job Start?");
-        lblDiscoverOnJobStart.setToolTipText("<html>On Job Start, check that the correct parts are selected in OCR-enabled feeders at their locations. <br/>\r\nOtherwise the Job is stopped.<br/>\r\nThis will also vision-calibrate the feeders' locations, if calibration is enabled.</html>");
+        lblDiscoverOnJobStart = new JLabel(getStringOrDefault("Studio.UI.CheckOnJobStart", "Check on Job Start?"));
+        lblDiscoverOnJobStart.setToolTipText(getStringOrDefault("Studio.UI.OnJobStartCheckThat", "<html>On Job Start, check that the correct parts are selected in OCR-enabled feeders at their locations. <br/>\r\nOtherwise the Job is stopped.<br/>\r\nThis will also vision-calibrate the feeders' locations, if calibration is enabled.</html>"));
         panelVisionEnabled.add(lblDiscoverOnJobStart, "2, 12, right, default");
 
         checkBoxDiscoverOnJobStart = new JCheckBox("");
@@ -427,8 +429,8 @@ extends AbstractReferenceFeederConfigurationWizard {
         panelVisionEnabled.add(btnOcrAllFeeders, "12, 12, 3, 1");
         panelVisionEnabled.add(btnEditPipeline, "2, 16");
 
-        lblVisionType = new JLabel("Vision Type");
-        lblVisionType.setToolTipText("<html>\r\n<p>Choose the vision type, then press <strong>Reset Pipeline</strong> to assign the<br/>\r\ndefault pipeline of that type. Sprocket holes are detected as follows:</p>\r\n<ul>\r\n<li><strong>ColorKeyed</strong>: the background under the holes must be of a vivid color<br/>\r\n(green by default).</li>\r\n<li><strong>CircularSymmetry</strong>: the shape of the holes must be circular, their<br/>\r\ninside/outside must be plain.</li>\r\n</ul>\r\n<p>Both types of pipeline will further assess detected holes by size, alignment, pitch<br/>\r\nand expected distance.</p>\r\n</html>");
+        lblVisionType = new JLabel(getStringOrDefault("Studio.UI.VisionType", "Vision Type"));
+        lblVisionType.setToolTipText(getStringOrDefault("Studio.UI.ChooseTheVisionTypeThen", "<html>\r\n<p>Choose the vision type, then press <strong>Reset Pipeline</strong> to assign the<br/>\r\ndefault pipeline of that type. Sprocket holes are detected as follows:</p>\r\n<ul>\r\n<li><strong>ColorKeyed</strong>: the background under the holes must be of a vivid color<br/>\r\n(green by default).</li>\r\n<li><strong>CircularSymmetry</strong>: the shape of the holes must be circular, their<br/>\r\ninside/outside must be plain.</li>\r\n</ul>\r\n<p>Both types of pipeline will further assess detected holes by size, alignment, pitch<br/>\r\nand expected distance.</p>\r\n</html>"));
         panelVisionEnabled.add(lblVisionType, "8, 16, right, default");
 
         pipelineType = new JComboBox(PipelineType.values());
@@ -439,7 +441,7 @@ extends AbstractReferenceFeederConfigurationWizard {
         panelVisionEnabled.add(btnResetPipeline, "12, 16, 3, 1");
 
         panelCloning = new JPanel();
-        panelCloning.setBorder(new TitledBorder(null, "Clone Settings", TitledBorder.LEADING, TitledBorder.TOP, null, null));
+        panelCloning.setBorder(new TitledBorder(null, getStringOrDefault("Studio.UI.CloneSettings", "Clone Settings"), TitledBorder.LEADING, TitledBorder.TOP, null, null));
         contentPanel.add(panelCloning);
         panelCloning.setLayout(new FormLayout(new ColumnSpec[] {
                 FormSpecs.RELATED_GAP_COLSPEC,
@@ -466,12 +468,12 @@ extends AbstractReferenceFeederConfigurationWizard {
                 FormSpecs.RELATED_GAP_ROWSPEC,
                 FormSpecs.DEFAULT_ROWSPEC,}));
 
-        lblUsedAsTemplate = new JLabel("Use this one as Template?");
+        lblUsedAsTemplate = new JLabel(getStringOrDefault("Studio.UI.UseThisOneAsTemplate", "Use this one as Template?"));
         panelCloning.add(lblUsedAsTemplate, "2, 2, right, default");
-        lblUsedAsTemplate.setToolTipText("<html>Use this feeder as a template for cloning settings to other feeders. <br/>\r\nThe templates are matched by tape & reel specification or package of the parts <br/>\r\nloaded in feeders. <br/>\r\nWhen no template matches formally, the feeder \nwith the greatest similarities <br/>\r\nis taken (feed pitch, tape width, proximity, etc.).</html>");
+        lblUsedAsTemplate.setToolTipText(getStringOrDefault("Studio.UI.UseThisFeederAsA", "<html>Use this feeder as a template for cloning settings to other feeders. <br/>\r\nThe templates are matched by tape & reel specification or package of the parts <br/>\r\nloaded in feeders. <br/>\r\nWhen no template matches formally, the feeder \nwith the greatest similarities <br/>\r\nis taken (feed pitch, tape width, proximity, etc.).</html>"));
 
         checkBoxUsedAsTemplate = new JCheckBox("");
-        checkBoxUsedAsTemplate.setToolTipText("<html>Use this feeder as a template for cloning settings to other feeders. <br/>\r\nThe templates are matched by tape & reel specification or package of the parts <br/>\r\nloaded in feeders. <br/>\r\nWhen no template matches formally, the feeder \nwith the greatest similarities <br/>\r\nis taken (feed pitch, tape width, proximity, etc.).</html>");
+        checkBoxUsedAsTemplate.setToolTipText(getStringOrDefault("Studio.UI.UseThisFeederAsA", "<html>Use this feeder as a template for cloning settings to other feeders. <br/>\r\nThe templates are matched by tape & reel specification or package of the parts <br/>\r\nloaded in feeders. <br/>\r\nWhen no template matches formally, the feeder \nwith the greatest similarities <br/>\r\nis taken (feed pitch, tape width, proximity, etc.).</html>"));
         checkBoxUsedAsTemplate.addActionListener(new ActionListener() {
 
             @Override
@@ -482,19 +484,19 @@ extends AbstractReferenceFeederConfigurationWizard {
             }});
         panelCloning.add(checkBoxUsedAsTemplate, "4, 2");
 
-        lblCloneLocationSettings = new JLabel("Clone Location Settings?");
-        lblCloneLocationSettings.setToolTipText("Clone the X/Y-invariable Location settings, i.e. Pick Location Z and options. ");
+        lblCloneLocationSettings = new JLabel(getStringOrDefault("Studio.UI.CloneLocationSettings", "Clone Location Settings?"));
+        lblCloneLocationSettings.setToolTipText(getStringOrDefault("Studio.UI.CloneTheXYInvariable", "Clone the X/Y-invariable Location settings, i.e. Pick Location Z and options. "));
         panelCloning.add(lblCloneLocationSettings, "8, 2, right, default");
 
         checkBoxCloneLocationSettings = new JCheckBox("");
         checkBoxCloneLocationSettings.setSelected(true);
-        checkBoxCloneLocationSettings.setToolTipText("Clone the X/Y-invariable Location settings, i.e. Pick Location Z and options. ");
+        checkBoxCloneLocationSettings.setToolTipText(getStringOrDefault("Studio.UI.CloneTheXYInvariable", "Clone the X/Y-invariable Location settings, i.e. Pick Location Z and options. "));
         panelCloning.add(checkBoxCloneLocationSettings, "10, 2");
 
         btnSmartClone = new JButton(feeder.isUsedAsTemplate() ? feederCloneToAllAction : feederCloneFromTemplate);
         panelCloning.add(btnSmartClone, "14, 2, 1, 7");
 
-        lblTemplate = new JLabel("Template:");
+        lblTemplate = new JLabel(getStringOrDefault("Studio.UI.Template", "Template:"));
         panelCloning.add(lblTemplate, "2, 4, right, default");
 
         textPaneCloneTemplateStatus = new JTextPane();
@@ -507,30 +509,30 @@ extends AbstractReferenceFeederConfigurationWizard {
         textScrollPane.setPreferredSize(new Dimension(400, 70));
         panelCloning.add(textScrollPane, "4, 4, 1, 5, default, top");
 
-        lblCloneTapeSetting = new JLabel("Clone Tape Setting?");
-        lblCloneTapeSetting.setToolTipText("Clone the Tape Settings. ");
+        lblCloneTapeSetting = new JLabel(getStringOrDefault("Studio.UI.CloneTapeSetting", "Clone Tape Setting?"));
+        lblCloneTapeSetting.setToolTipText(getStringOrDefault("Studio.UI.CloneTheTapeSettings", "Clone the Tape Settings. "));
         panelCloning.add(lblCloneTapeSetting, "8, 4, right, default");
 
         checkBoxCloneTapeSettings = new JCheckBox("");
         checkBoxCloneTapeSettings.setSelected(true);
-        checkBoxCloneTapeSettings.setToolTipText("Clone the Tape Settings. ");
+        checkBoxCloneTapeSettings.setToolTipText(getStringOrDefault("Studio.UI.CloneTheTapeSettings", "Clone the Tape Settings. "));
         panelCloning.add(checkBoxCloneTapeSettings, "10, 4");
 
-        lblCloneVisionSettings = new JLabel("Clone Vision Settings?");
-        lblCloneVisionSettings.setToolTipText("Clone the Vision settings, including the pipeline.");
+        lblCloneVisionSettings = new JLabel(getStringOrDefault("Studio.UI.CloneVisionSettings", "Clone Vision Settings?"));
+        lblCloneVisionSettings.setToolTipText(getStringOrDefault("Studio.UI.CloneTheVisionSettingsIncluding", "Clone the Vision settings, including the pipeline."));
         panelCloning.add(lblCloneVisionSettings, "8, 6, right, default");
 
         checkBoxCloneVisionSettings = new JCheckBox("");
-        checkBoxCloneVisionSettings.setToolTipText("Clone the Vision settings, including the pipeline.");
+        checkBoxCloneVisionSettings.setToolTipText(getStringOrDefault("Studio.UI.CloneTheVisionSettingsIncluding", "Clone the Vision settings, including the pipeline."));
         checkBoxCloneVisionSettings.setSelected(true);
         panelCloning.add(checkBoxCloneVisionSettings, "10, 6");
 
-        lblClonePushpullSettings = new JLabel("Clone Push-Pull Settings?");
-        lblClonePushpullSettings.setToolTipText("Clone the Push-Pull Motion Settings.");
+        lblClonePushpullSettings = new JLabel(getStringOrDefault("Studio.UI.ClonePushPullSettings", "Clone Push-Pull Settings?"));
+        lblClonePushpullSettings.setToolTipText(getStringOrDefault("Studio.UI.CloneThePushPullMotion", "Clone the Push-Pull Motion Settings."));
         panelCloning.add(lblClonePushpullSettings, "8, 8, right, default");
 
         checkBoxClonePushPullSettings = new JCheckBox("");
-        checkBoxClonePushPullSettings.setToolTipText("Clone the Push-Pull Motion Settings.");
+        checkBoxClonePushPullSettings.setToolTipText(getStringOrDefault("Studio.UI.CloneThePushPullMotion", "Clone the Push-Pull Motion Settings."));
         checkBoxClonePushPullSettings.setSelected(true);
         panelCloning.add(checkBoxClonePushPullSettings, "10, 8");
     }
@@ -611,10 +613,10 @@ extends AbstractReferenceFeederConfigurationWizard {
     }
 
     private Action editPipelineAction =
-            new AbstractAction("Edit Pipeline") {
+            new AbstractAction(getStringOrDefault("Studio.UI.EditPipeline", "Edit Pipeline")) {
         {
             putValue(Action.SHORT_DESCRIPTION,
-                    "Edit the Pipeline to be used for all vision operations of this feeder.");
+                    getStringOrDefault("Studio.UI.EditThePipelineToBe", "Edit the Pipeline to be used for all vision operations of this feeder."));
         }
 
         @Override
@@ -633,10 +635,10 @@ extends AbstractReferenceFeederConfigurationWizard {
     };
 
     private Action resetPipelineAction =
-            new AbstractAction("Reset Pipeline") {
+            new AbstractAction(getStringOrDefault("Studio.UI.ResetPipeline", "Reset Pipeline")) {
         {
             putValue(Action.SHORT_DESCRIPTION,
-                    "Reset the Pipeline for this feeder to the selected type default.");
+                    getStringOrDefault("Studio.UI.ResetThePipelineForThis.927d389", "Reset the Pipeline for this feeder to the selected type default."));
         }
 
         @Override
@@ -655,10 +657,10 @@ extends AbstractReferenceFeederConfigurationWizard {
     };
 
     private Action resetStatisticsAction =
-            new AbstractAction("Reset Statistics") {
+            new AbstractAction(getStringOrDefault("Studio.UI.ResetStatistics", "Reset Statistics")) {
         {
             putValue(Action.SHORT_DESCRIPTION,
-                    "Reset the average obtained precision statistics.");
+                    getStringOrDefault("Studio.UI.ResetTheAverageObtainedPrecision", "Reset the average obtained precision statistics."));
         }
 
         @Override
@@ -670,10 +672,10 @@ extends AbstractReferenceFeederConfigurationWizard {
     };
 
     private Action resetFeedCountAction =
-            new AbstractAction("Reset Feed Count") {
+            new AbstractAction(getStringOrDefault("Studio.UI.ResetFeedCount", "Reset Feed Count")) {
         {
             putValue(Action.SHORT_DESCRIPTION,
-                    "Reset the feed count e.g. when a tape has been changed.");
+                    getStringOrDefault("Studio.UI.ResetTheFeedCountE", "Reset the feed count e.g. when a tape has been changed."));
         }
 
         @Override
@@ -692,10 +694,10 @@ extends AbstractReferenceFeederConfigurationWizard {
         }
     };
     private Action discardPartsAction =
-            new AbstractAction("Discard Parts") {
+            new AbstractAction(getStringOrDefault("Studio.UI.DiscardParts", "Discard Parts")) {
         {
             putValue(Action.SHORT_DESCRIPTION,
-                    "Discard parts that have been produced by the last tape transport.");
+                    getStringOrDefault("Studio.UI.DiscardPartsThatHaveBeen", "Discard parts that have been produced by the last tape transport."));
         }
 
         @Override
@@ -708,10 +710,10 @@ extends AbstractReferenceFeederConfigurationWizard {
         }
     };
     private Action showVisionFeaturesAction =
-            new AbstractAction("Preview Vision Features") {
+            new AbstractAction(getStringOrDefault("Studio.UI.PreviewVisionFeatures", "Preview Vision Features")) {
         {
             putValue(Action.SHORT_DESCRIPTION,
-                    "Preview the features recognized by Computer Vision.");
+                    getStringOrDefault("Studio.UI.PreviewTheFeaturesRecognizedBy", "Preview the features recognized by Computer Vision."));
         }
 
         @Override
@@ -722,11 +724,11 @@ extends AbstractReferenceFeederConfigurationWizard {
         }
     };
     private Action autoSetupAction =
-            new AbstractAction("Auto-Setup with Camera at Pick Location", Icons.captureCamera) {
+            new AbstractAction(getStringOrDefault("Studio.UI.AutoSetupWithCameraAt", "Auto-Setup with Camera at Pick Location"), Icons.captureCamera) {
         {
             putValue(Action.SHORT_DESCRIPTION,
-                    "<html>Center the camera on the pick location and press this button to Auto-Setup <br/>"
-                            +"If there are multiple picks per feed cycle, choose the one closest to the tape reel.</html>");
+                    getStringOrDefault("Studio.UI.CenterTheCameraOnThe", "<html>Center the camera on the pick location and press this button to Auto-Setup <br/>"
+                            +"If there are multiple picks per feed cycle, choose the one closest to the tape reel.</html>"));
         }
 
         @Override
@@ -757,10 +759,10 @@ extends AbstractReferenceFeederConfigurationWizard {
         }
     };
     private Action allFeederOcrAction =
-            new AbstractAction("All Feeder OCR") {
+            new AbstractAction(getStringOrDefault("Studio.UI.AllFeederOCR", "All Feeder OCR")) {
         {
             putValue(Action.SHORT_DESCRIPTION,
-                    "<html>Go to all the feeders with OCR and rediscover the parts loaded in them. </html>");
+                    getStringOrDefault("Studio.UI.GoToAllTheFeeders", "<html>Go to all the feeders with OCR and rediscover the parts loaded in them. </html>"));
         }
 
         @Override
@@ -780,10 +782,10 @@ extends AbstractReferenceFeederConfigurationWizard {
     };
 
     private Action setupOcrRegionAction =
-            new AbstractAction("Setup OCR Region") {
+            new AbstractAction(getStringOrDefault("Studio.UI.SetupOCRRegion", "Setup OCR Region")) {
         {
             putValue(Action.SHORT_DESCRIPTION,
-                    "<html>Moves the camera to the vision location and lets you select the OCR region of interest.</html>");
+                    getStringOrDefault("Studio.UI.MovesTheCameraToThe", "<html>Moves the camera to the vision location and lets you select the OCR region of interest.</html>"));
         }
 
         @Override
@@ -807,10 +809,10 @@ extends AbstractReferenceFeederConfigurationWizard {
     };
 
     private Action performOcrAction =
-            new AbstractAction("Part by OCR") {
+            new AbstractAction(getStringOrDefault("Studio.UI.PartByOCR", "Part by OCR")) {
         {
             putValue(Action.SHORT_DESCRIPTION,
-                    "<html>Perform OCR and assign the recognized part.</html>");
+                    getStringOrDefault("Studio.UI.PerformOCRAndAssignThe", "<html>Perform OCR and assign the recognized part.</html>"));
         }
 
         @Override
@@ -830,10 +832,10 @@ extends AbstractReferenceFeederConfigurationWizard {
     };
 
     private Action feederCloneFromTemplate =
-            new AbstractAction("Clone from Template", Icons.importt) {
+            new AbstractAction(getStringOrDefault("Studio.UI.CloneFromTemplate", "Clone from Template"), Icons.importt) {
         {
             putValue(Action.SHORT_DESCRIPTION,
-                    "<html>Clone the settings from the selected template feeder, <br/>transforming any coordinates to the pick location and orientation.</html>");
+                    getStringOrDefault("Studio.UI.CloneTheSettingsFromThe", "<html>Clone the settings from the selected template feeder, <br/>transforming any coordinates to the pick location and orientation.</html>"));
         }
 
         @Override
@@ -868,10 +870,10 @@ extends AbstractReferenceFeederConfigurationWizard {
     };
 
     private Action feederCloneToAllAction =
-            new AbstractAction("Clone to Feeders", Icons.export) {
+            new AbstractAction(getStringOrDefault("Studio.UI.CloneToFeeders", "Clone to Feeders"), Icons.export) {
         {
             putValue(Action.SHORT_DESCRIPTION,
-                    "<html>Clone the settings from this feeder to all compatible feeders.</html>");
+                    getStringOrDefault("Studio.UI.CloneTheSettingsFromThis", "<html>Clone the settings from this feeder to all compatible feeders.</html>"));
         }
 
         @Override
@@ -912,7 +914,7 @@ extends AbstractReferenceFeederConfigurationWizard {
             new AbstractAction("", Icons.add) {
         {
             putValue(Action.SHORT_DESCRIPTION,
-                    "<html>Add one more feeder like this one, advancing in a row.</html>");
+                    getStringOrDefault("Studio.UI.AddOneMoreFeederLike", "<html>Add one more feeder like this one, advancing in a row.</html>"));
         }
 
         @Override

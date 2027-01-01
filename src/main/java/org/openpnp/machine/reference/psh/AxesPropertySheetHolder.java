@@ -1,5 +1,7 @@
 package org.openpnp.machine.reference.psh;
 
+import static org.openpnp.Translations.getStringOrDefault;
+
 import java.awt.event.ActionEvent;
 import java.util.List;
 
@@ -35,7 +37,7 @@ public class AxesPropertySheetHolder extends SimplePropertySheetHolder {
     public Action newAxisAction = new AbstractAction() {
         {
             putValue(SMALL_ICON, Icons.add);
-            putValue(NAME, "New Axis...");
+            putValue(NAME, getStringOrDefault("Studio.UI.NewAxis", "New Axis..."));
             putValue(SHORT_DESCRIPTION, Translations.getString("AxisPropertySheetHolder.Action.NewAxis.Description")); //$NON-NLS-1$
         }
 

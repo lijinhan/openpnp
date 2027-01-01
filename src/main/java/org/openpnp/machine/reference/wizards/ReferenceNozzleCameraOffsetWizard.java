@@ -1,5 +1,7 @@
 package org.openpnp.machine.reference.wizards;
 
+import static org.openpnp.Translations.getStringOrDefault;
+
 import java.awt.Cursor;
 import java.awt.event.ActionEvent;
 import java.util.List;
@@ -291,7 +293,7 @@ public class ReferenceNozzleCameraOffsetWizard extends AbstractConfigurationWiza
                         instructionPanel.add(step10Label, "2, 37");
     }
 
-    private Action openAdviceUrl = new AbstractAction("Open Advice Url") {
+    private Action openAdviceUrl = new AbstractAction(getStringOrDefault("Studio.UI.OpenAdviceUrl", "Open Advice Url")) {
         @Override
         public void actionPerformed(ActionEvent e) {
             UiUtils.browseUri("https://github.com/openpnp/openpnp/wiki/Setup-and-Calibration_Nozzle-Setup#head-offsets");

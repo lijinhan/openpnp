@@ -19,6 +19,8 @@
 
 package org.openpnp.machine.reference.feeder.wizards;
 
+import static org.openpnp.Translations.getStringOrDefault;
+
 import java.awt.Color;
 import java.awt.event.ActionEvent;
 
@@ -91,7 +93,7 @@ public class ReferenceSlotAutoFeederConfigurationWizard
         this.feeder = feeder;
         
         JPanel slotPanel = new JPanel();
-        slotPanel.setBorder(new TitledBorder(null, "Slot", TitledBorder.LEADING, TitledBorder.TOP, null, null));
+        slotPanel.setBorder(new TitledBorder(null, getStringOrDefault("Studio.UI.Slot", "Slot"), TitledBorder.LEADING, TitledBorder.TOP, null, null));
         contentPanel.add(slotPanel);
         slotPanel.setLayout(new BoxLayout(slotPanel, BoxLayout.Y_AXIS));
         
@@ -141,14 +143,14 @@ public class ReferenceSlotAutoFeederConfigurationWizard
         JButton deleteFeederBtn = new JButton(deleteFeederAction);
         panel_1.add(deleteFeederBtn);
         
-        JLabel lblPickRetryCount = new JLabel("Pick Retry Count");
+        JLabel lblPickRetryCount = new JLabel(getStringOrDefault("Studio.UI.PickRetryCount", "Pick Retry Count"));
         whateverPanel.add(lblPickRetryCount, "2, 10, right, default");
         
         pickRetryCount = new JTextField();
         pickRetryCount.setColumns(10);
         whateverPanel.add(pickRetryCount, "4, 10, fill, default");
         
-        JLabel lblBank = new JLabel("Bank");
+        JLabel lblBank = new JLabel(getStringOrDefault("Studio.UI.Bank", "Bank"));
         whateverPanel.add(lblBank, "2, 12, right, default");
         
         bankCb = new JComboBox();
@@ -164,14 +166,14 @@ public class ReferenceSlotAutoFeederConfigurationWizard
             }
         });
         
-        JLabel lblFeeder = new JLabel("Feeder");
+        JLabel lblFeeder = new JLabel(getStringOrDefault("Studio.UI.Feeder", "Feeder"));
         whateverPanel.add(lblFeeder, "2, 2, right, default");
         
         feederCb = new JComboBox();
         whateverPanel.add(feederCb, "4, 2, 3, 1");
         
         JPanel feederPanel = new JPanel();
-        feederPanel.setBorder(new TitledBorder(null, "Feeder", TitledBorder.LEADING, TitledBorder.TOP, null));
+        feederPanel.setBorder(new TitledBorder(null, getStringOrDefault("Studio.UI.Feeder", "Feeder"), TitledBorder.LEADING, TitledBorder.TOP, null));
         contentPanel.add(feederPanel);
         FormLayout fl_feederPanel = new FormLayout(new ColumnSpec[] {
                 FormSpecs.RELATED_GAP_COLSPEC,
@@ -205,10 +207,10 @@ public class ReferenceSlotAutoFeederConfigurationWizard
         JLabel lblZ_1 = new JLabel("Z");
         feederPanel.add(lblZ_1, "8, 2");
         
-        JLabel lblRotation_1 = new JLabel("Rotation");
+        JLabel lblRotation_1 = new JLabel(getStringOrDefault("Studio.UI.Rotation", "Rotation"));
         feederPanel.add(lblRotation_1, "10, 2");
         
-        JLabel lblOffsets = new JLabel("Offsets");
+        JLabel lblOffsets = new JLabel(getStringOrDefault("Studio.UI.Offsets", "Offsets"));
         feederPanel.add(lblOffsets, "2, 4");
         
         xOffsetTf = new JTextField();
@@ -230,7 +232,7 @@ public class ReferenceSlotAutoFeederConfigurationWizard
         offsetLocButtons = new LocationButtonsPanel(xOffsetTf, yOffsetTf, zOffsetTf, rotOffsetTf);
         feederPanel.add(offsetLocButtons, "12, 4");
         
-        JLabel lblPart = new JLabel("Part");
+        JLabel lblPart = new JLabel(getStringOrDefault("Studio.UI.Part", "Part"));
         feederPanel.add(lblPart, "2, 6, right, default");
         
         feederPartCb = new JComboBox();
@@ -240,7 +242,7 @@ public class ReferenceSlotAutoFeederConfigurationWizard
 
         JPanel panelActuator = new JPanel();
         panelActuator.setBorder(new TitledBorder(null,
-                "Actuators", TitledBorder.LEADING, TitledBorder.TOP, null));
+                getStringOrDefault("Studio.UI.Actuators", "Actuators"), TitledBorder.LEADING, TitledBorder.TOP, null));
         contentPanel.add(panelActuator);
         panelActuator.setLayout(new FormLayout(new ColumnSpec[] {
                 FormSpecs.RELATED_GAP_COLSPEC,
@@ -263,13 +265,13 @@ public class ReferenceSlotAutoFeederConfigurationWizard
                 FormSpecs.RELATED_GAP_ROWSPEC,
                 FormSpecs.DEFAULT_ROWSPEC,}));
 
-        JLabel lblActuator = new JLabel("Actuator");
+        JLabel lblActuator = new JLabel(getStringOrDefault("Studio.UI.Actuator", "Actuator"));
         panelActuator.add(lblActuator, "4, 2, left, default");
 
-        JLabel lblActuatorValue = new JLabel("Actuator Value");
+        JLabel lblActuatorValue = new JLabel(getStringOrDefault("Studio.UI.ActuatorValue", "Actuator Value"));
         panelActuator.add(lblActuatorValue, "6, 2, left, default");
 
-        JLabel lblFeed = new JLabel("Feed");
+        JLabel lblFeed = new JLabel(getStringOrDefault("Studio.UI.Feed", "Feed"));
         panelActuator.add(lblFeed, "2, 4, right, default");
 
         comboBoxFeedActuator = new JComboBox();
@@ -280,13 +282,13 @@ public class ReferenceSlotAutoFeederConfigurationWizard
         panelActuator.add(actuatorValue, "6, 4");
         actuatorValue.setColumns(10);
         
-        JLabel lblForBoolean = new JLabel("For Boolean: 1 = True, 0 = False");
+        JLabel lblForBoolean = new JLabel(getStringOrDefault("Studio.UI.ForBoolean1True0", "For Boolean: 1 = True, 0 = False"));
         panelActuator.add(lblForBoolean, "8, 4");
 
         btnTestFeedActuator = new JButton(testFeedActuatorAction);
         panelActuator.add(btnTestFeedActuator, "10, 4");
 
-        JLabel lblPostPick = new JLabel("Post Pick");
+        JLabel lblPostPick = new JLabel(getStringOrDefault("Studio.UI.PostPick", "Post Pick"));
         panelActuator.add(lblPostPick, "2, 6, right, default");
 
         comboBoxPostPickActuator = new JComboBox();
@@ -297,15 +299,15 @@ public class ReferenceSlotAutoFeederConfigurationWizard
         postPickActuatorValue.setColumns(10);
         panelActuator.add(postPickActuatorValue, "6, 6");
         
-        JLabel lblForBoolean_1 = new JLabel("For Boolean: 1 = True, 0 = False");
+        JLabel lblForBoolean_1 = new JLabel(getStringOrDefault("Studio.UI.ForBoolean1True0", "For Boolean: 1 = True, 0 = False"));
         panelActuator.add(lblForBoolean_1, "8, 6");
 
         btnTestPostPickActuator = new JButton(testPostPickActuatorAction);
         panelActuator.add(btnTestPostPickActuator, "10, 6");
         
-        JLabel lblMoveBeforeFeed = new JLabel("Move before feed");
+        JLabel lblMoveBeforeFeed = new JLabel(getStringOrDefault("Studio.UI.MoveBeforeFeed", "Move before feed"));
         panelActuator.add(lblMoveBeforeFeed, "2, 8, right, default");
-        lblMoveBeforeFeed.setToolTipText("Move nozzle to pick location before actuating feed actuator");
+        lblMoveBeforeFeed.setToolTipText(getStringOrDefault("Studio.UI.MoveNozzleToPickLocation", "Move nozzle to pick location before actuating feed actuator"));
         
         ckBoxMoveBeforeFeed = new JCheckBox();
         panelActuator.add(ckBoxMoveBeforeFeed, "4, 8, left, default");
@@ -331,10 +333,10 @@ public class ReferenceSlotAutoFeederConfigurationWizard
         JLabel lblZ = new JLabel("Z");
         whateverPanel.add(lblZ, "8, 4, center, default");
         
-        JLabel lblRotation = new JLabel("Rotation");
+        JLabel lblRotation = new JLabel(getStringOrDefault("Studio.UI.Rotation", "Rotation"));
         whateverPanel.add(lblRotation, "10, 4, center, default");
         
-        JLabel lblPickLocation = new JLabel("Location");
+        JLabel lblPickLocation = new JLabel(getStringOrDefault("Studio.UI.Location", "Location"));
         whateverPanel.add(lblPickLocation, "2, 6, right, default");
         
         xPickLocTf = new JTextField();
@@ -356,7 +358,7 @@ public class ReferenceSlotAutoFeederConfigurationWizard
         rotPickLocTf.setColumns(10);
         whateverPanel.add(pickLocButtons, "12, 6");
         
-        JLabel lblRetryCount = new JLabel("Feed Retry Count");
+        JLabel lblRetryCount = new JLabel(getStringOrDefault("Studio.UI.FeedRetryCount", "Feed Retry Count"));
         whateverPanel.add(lblRetryCount, "2, 8, right, default");
         
         retryCountTf = new JTextField();
@@ -479,7 +481,7 @@ public class ReferenceSlotAutoFeederConfigurationWizard
         });
     }
     
-    private Action newFeederAction = new AbstractAction("New") {
+    private Action newFeederAction = new AbstractAction(getStringOrDefault("Studio.UI.New", "New")) {
         @Override
         public void actionPerformed(ActionEvent e) {
             Bank bank = (Bank) bankCb.getSelectedItem();
@@ -490,7 +492,7 @@ public class ReferenceSlotAutoFeederConfigurationWizard
         }
     };
 
-    private Action deleteFeederAction = new AbstractAction("Delete") {
+    private Action deleteFeederAction = new AbstractAction(getStringOrDefault("Studio.UI.Delete", "Delete")) {
         @Override
         public void actionPerformed(ActionEvent e) {
             Feeder feeder = (Feeder) feederCb.getSelectedItem();
@@ -500,7 +502,7 @@ public class ReferenceSlotAutoFeederConfigurationWizard
         }
     };
 
-    private Action newBankAction = new AbstractAction("New") {
+    private Action newBankAction = new AbstractAction(getStringOrDefault("Studio.UI.New", "New")) {
         @Override
         public void actionPerformed(ActionEvent e) {
             Bank bank = new Bank();
@@ -510,7 +512,7 @@ public class ReferenceSlotAutoFeederConfigurationWizard
         }
     };
     
-    private Action deleteBankAction = new AbstractAction("Delete") {
+    private Action deleteBankAction = new AbstractAction(getStringOrDefault("Studio.UI.Delete", "Delete")) {
         @Override
         public void actionPerformed(ActionEvent e) {
             Bank bank = (Bank) bankCb.getSelectedItem();
@@ -523,7 +525,7 @@ public class ReferenceSlotAutoFeederConfigurationWizard
         }
     };
 
-    private Action testFeedActuatorAction = new AbstractAction("Test feed") {
+    private Action testFeedActuatorAction = new AbstractAction(getStringOrDefault("Studio.UI.TestFeed", "Test feed")) {
         @Override
         public void actionPerformed(ActionEvent arg0) {
             UiUtils.submitUiMachineTask(() -> {
@@ -542,7 +544,7 @@ public class ReferenceSlotAutoFeederConfigurationWizard
         }
     };
 
-    private Action testPostPickActuatorAction = new AbstractAction("Test post pick") {
+    private Action testPostPickActuatorAction = new AbstractAction(getStringOrDefault("Studio.UI.TestPostPick", "Test post pick")) {
         @Override
         public void actionPerformed(ActionEvent arg0) {
             UiUtils.submitUiMachineTask(() -> {

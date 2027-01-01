@@ -19,6 +19,8 @@
 
 package org.openpnp.machine.reference.feeder.wizards;
 
+import static org.openpnp.Translations.getStringOrDefault;
+
 import java.awt.Color;
 import java.awt.event.ActionEvent;
 
@@ -106,7 +108,7 @@ public class ReferenceAutoFeederConfigurationWizard extends AbstractReferenceFee
 
         actuatorValue = new JTextField();
         panelActuator.add(actuatorValue, "6, 4");
-        actuatorValue.setToolTipText("For Boolean: 1 = True, 0 = False");
+        actuatorValue.setToolTipText(getStringOrDefault("Studio.UI.ForBoolean1True0", "For Boolean: 1 = True, 0 = False"));
         actuatorValue.setColumns(10);
 
         btnTestFeedActuator = new JButton(testFeedActuatorAction);

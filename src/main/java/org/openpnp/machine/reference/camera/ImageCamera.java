@@ -39,6 +39,7 @@ import org.opencv.core.Scalar;
 import org.opencv.core.Size;
 import org.opencv.imgproc.Imgproc;
 import org.openpnp.Translations;
+import org.openpnp.util.StartupAssets;
 import org.openpnp.gui.support.Wizard;
 import org.openpnp.machine.reference.SimulationModeMachine;
 import org.openpnp.machine.reference.camera.wizards.ImageCameraConfigurationWizard;
@@ -255,8 +256,8 @@ public class ImageCamera extends ReferenceCamera {
     @Override 
     public synchronized void open() throws Exception {
         if (sourceUri.startsWith("classpath://")) {
-            source = ImageIO.read(getClass().getClassLoader()
-                    .getResourceAsStream(sourceUri.substring("classpath://".length())));
+            source = StartupAssets.image(getClass().getClassLoader(),
+                    sourceUri.substring("classpath://".length()));
         }
         else {
             source = ImageIO.read(new URL(sourceUri));

@@ -248,6 +248,18 @@
         </dependency>
 	</dependencies>
 	<build>
+		<resources>
+			<resource>
+				<directory>src/main/resources</directory>
+			</resource>
+			<resource>
+				<directory>${project.basedir}</directory>
+				<includes>
+					<include>OPENPNP_2_0.md</include>
+                    <include>VERSION.txt</include>
+				</includes>
+			</resource>
+		</resources>
 		<plugins>
 			<!-- Used to specify that the Maven Eclipse task should download sources
 				and JavaDocs and attach them to the Eclipse project. -->

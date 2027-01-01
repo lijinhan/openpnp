@@ -19,6 +19,8 @@
 
 package org.openpnp.machine.neoden4.wizards;
 
+import static org.openpnp.Translations.getStringOrDefault;
+
 import java.awt.Color;
 import java.util.List;
 
@@ -52,7 +54,7 @@ public class Neoden4CameraConfigurationWizard extends AbstractConfigurationWizar
         panelGeneral = new JPanel();
         contentPanel.add(panelGeneral);
         panelGeneral.setBorder(new TitledBorder(null,
-                "General", TitledBorder.LEADING, TitledBorder.TOP, null, new Color(0, 0, 0)));
+                getStringOrDefault("Studio.UI.General", "General"), TitledBorder.LEADING, TitledBorder.TOP, null, new Color(0, 0, 0)));
         panelGeneral.setLayout(new FormLayout(new ColumnSpec[] {
                 FormSpecs.RELATED_GAP_COLSPEC,
                 FormSpecs.DEFAULT_COLSPEC,
@@ -74,7 +76,7 @@ public class Neoden4CameraConfigurationWizard extends AbstractConfigurationWizar
                 FormSpecs.RELATED_GAP_ROWSPEC,
                 FormSpecs.DEFAULT_ROWSPEC,}));
 
-        lblTimeout = new JLabel("Timeout");
+        lblTimeout = new JLabel(getStringOrDefault("Studio.UI.Timeout", "Timeout"));
         lblTimeout.setHorizontalAlignment(SwingConstants.TRAILING);
         panelGeneral.add(lblTimeout, "2, 6, right, default");
         
@@ -82,13 +84,13 @@ public class Neoden4CameraConfigurationWizard extends AbstractConfigurationWizar
         timeoutMillisTextField.setColumns(16);
         panelGeneral.add(timeoutMillisTextField, "4, 6, fill, default");
         
-        lbluseForTimeout = new JLabel("(millisecs)");
+        lbluseForTimeout = new JLabel(getStringOrDefault("Studio.UI.Millisecs", "(millisecs)"));
         panelGeneral.add(lbluseForTimeout, "6, 6");
                 
         panelImage = new JPanel();
         contentPanel.add(panelImage);
         panelImage.setBorder(new TitledBorder(null, 
-        		"Image settings", TitledBorder.LEADING, TitledBorder.TOP, null, new Color(0, 0, 0)));
+                getStringOrDefault("Studio.UI.ImageSettings", "Image settings"), TitledBorder.LEADING, TitledBorder.TOP, null, new Color(0, 0, 0)));
         panelImage.setLayout(new FormLayout(new ColumnSpec[] {
         		FormSpecs.RELATED_GAP_COLSPEC,
         		FormSpecs.DEFAULT_COLSPEC,
@@ -114,7 +116,7 @@ public class Neoden4CameraConfigurationWizard extends AbstractConfigurationWizar
         		FormSpecs.RELATED_GAP_ROWSPEC,
         		FormSpecs.DEFAULT_ROWSPEC,}));
 
-        lblImageWidth = new JLabel("Width");
+        lblImageWidth = new JLabel(getStringOrDefault("Studio.UI.Width", "Width"));
         lblImageWidth.setHorizontalAlignment(SwingConstants.TRAILING);
         panelImage.add(lblImageWidth, "2, 2, right, default");
 
@@ -122,17 +124,17 @@ public class Neoden4CameraConfigurationWizard extends AbstractConfigurationWizar
         panelImage.add(imageWidthTextField, "4, 2");
         imageWidthTextField.setColumns(16);
         
-        lblShiftX = new JLabel("Shift X");
+        lblShiftX = new JLabel(getStringOrDefault("Studio.UI.ShiftX", "Shift X"));
         panelImage.add(lblShiftX, "8, 2, right, default");
         
         shiftXTextField = new JTextField();
         panelImage.add(shiftXTextField, "10, 2, fill, default");
         shiftXTextField.setColumns(10);
         
-        lblXPixels = new JLabel("(pixels)");
+        lblXPixels = new JLabel(getStringOrDefault("Studio.UI.Pixels", "(pixels)"));
         panelImage.add(lblXPixels, "12, 2");
 
-        lblImageHeight = new JLabel("Height");
+        lblImageHeight = new JLabel(getStringOrDefault("Studio.UI.Height", "Height"));
         lblImageHeight.setHorizontalAlignment(SwingConstants.TRAILING);
         panelImage.add(lblImageHeight, "2, 4, right, default");
 
@@ -140,14 +142,14 @@ public class Neoden4CameraConfigurationWizard extends AbstractConfigurationWizar
         panelImage.add(imageHeightTextField, "4, 4");
         imageHeightTextField.setColumns(16);
         
-        lblShiftY = new JLabel("Shift Y");
+        lblShiftY = new JLabel(getStringOrDefault("Studio.UI.ShiftY", "Shift Y"));
         panelImage.add(lblShiftY, "8, 4, right, default");
         
         shiftYTextField = new JTextField();
         panelImage.add(shiftYTextField, "10, 4, fill, default");
         shiftYTextField.setColumns(10);
         
-        lblYPixels = new JLabel("(pixels)");
+        lblYPixels = new JLabel(getStringOrDefault("Studio.UI.Pixels", "(pixels)"));
         panelImage.add(lblYPixels, "12, 4");
     }
     

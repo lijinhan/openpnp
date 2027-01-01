@@ -1,5 +1,7 @@
 package org.openpnp.machine.reference.vision.wizards;
 
+import static org.openpnp.Translations.getStringOrDefault;
+
 import java.awt.Color;
 import java.awt.Component;
 import java.util.List;
@@ -94,7 +96,7 @@ public class FiducialVisionSettingsConfigurationWizard extends AbstractConfigura
                 ColumnSpec.decode("min(70dlu;default):grow"),},
                 new RowSpec[] {
                         FormSpecs.DEFAULT_ROWSPEC,}));
-        usedIn = new JLabel("None");
+        usedIn = new JLabel(getStringOrDefault("Studio.UI.None", "None"));
         panelAssignedTo.add(usedIn, "1, 1, fill, fill");
 
         JLabel lblAssignedTo = new JLabel(Translations.getString(

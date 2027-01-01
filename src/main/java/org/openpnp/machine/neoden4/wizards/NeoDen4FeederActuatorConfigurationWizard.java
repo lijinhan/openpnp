@@ -19,6 +19,8 @@
 
 package org.openpnp.machine.neoden4.wizards;
 
+import static org.openpnp.Translations.getStringOrDefault;
+
 import java.awt.event.ActionEvent;
 
 import javax.swing.AbstractAction;
@@ -89,7 +91,7 @@ public class NeoDen4FeederActuatorConfigurationWizard extends AbstractActuatorCo
     @Override 
     protected void createUi(AbstractMachine machine) {
         panelProperties = new JPanel();
-        panelProperties.setBorder(new TitledBorder(null, "Properties", TitledBorder.LEADING, TitledBorder.TOP, null, null));
+        panelProperties.setBorder(new TitledBorder(null, getStringOrDefault("Studio.UI.Properties", "Properties"), TitledBorder.LEADING, TitledBorder.TOP, null, null));
         contentPanel.add(panelProperties);
         panelProperties.setLayout(new FormLayout(new ColumnSpec[] {
                 FormSpecs.RELATED_GAP_COLSPEC,
@@ -128,13 +130,13 @@ public class NeoDen4FeederActuatorConfigurationWizard extends AbstractActuatorCo
                 FormSpecs.DEFAULT_ROWSPEC
         }));
         
-        lblDriver = new JLabel("Driver");
+        lblDriver = new JLabel(getStringOrDefault("Studio.UI.Driver", "Driver"));
         panelProperties.add(lblDriver, "2, 2, right, default");
         
         driver = new JComboBox(new DriversComboBoxModel(machine, true));
         panelProperties.add(driver, "4, 2, fill, default");
         
-        lblName = new JLabel("Name");
+        lblName = new JLabel(getStringOrDefault("Studio.UI.Name", "Name"));
         panelProperties.add(lblName, "2, 4, right, default");
         
         nameTf = new JTextField();
@@ -144,42 +146,42 @@ public class NeoDen4FeederActuatorConfigurationWizard extends AbstractActuatorCo
         
         //===================
         
-        lblPeelerId = new JLabel("Peeler ID");
+        lblPeelerId = new JLabel(getStringOrDefault("Studio.UI.PeelerID", "Peeler ID"));
         panelProperties.add(lblPeelerId, "2, 6, right, default");
         
         peelerIdTextField = new JTextField();
         panelProperties.add(peelerIdTextField, "4, 6, fill, default");
         peelerIdTextField.setColumns(16);
         
-        lblFeederId = new JLabel("Feeder ID");
+        lblFeederId = new JLabel(getStringOrDefault("Studio.UI.FeederID", "Feeder ID"));
         panelProperties.add(lblFeederId, "2, 8, right, default");
         
         feederIdTextField = new JTextField();
         panelProperties.add(feederIdTextField, "4, 8, fill, default");
         feederIdTextField.setColumns(16);     
         
-        lblFeedStrength = new JLabel("Feed Strength");
+        lblFeedStrength = new JLabel(getStringOrDefault("Studio.UI.FeedStrength", "Feed Strength"));
         panelProperties.add(lblFeedStrength, "2, 10, right, default");
         
         feedStrengthTextField = new JTextField();
         panelProperties.add(feedStrengthTextField, "4, 10, fill, default");
         feedStrengthTextField.setColumns(16);     
         
-        lblPeelStrength = new JLabel("Peel Strength");
+        lblPeelStrength = new JLabel(getStringOrDefault("Studio.UI.PeelStrength", "Peel Strength"));
         panelProperties.add(lblPeelStrength, "2, 12, right, default");
         
         peelStrengthTextField = new JTextField();
         panelProperties.add(peelStrengthTextField, "4, 12, fill, default");
         peelStrengthTextField.setColumns(16);
         
-        lblFeedLength = new JLabel("Feed length");
+        lblFeedLength = new JLabel(getStringOrDefault("Studio.UI.FeedLength", "Feed length"));
         panelProperties.add(lblFeedLength, "2, 14, right, default");
         
         feedLengthTextField = new JTextField();
         panelProperties.add(feedLengthTextField, "4, 14, fill, default");
         feedLengthTextField.setColumns(16);
         
-        lblPeelLength = new JLabel("Peel length");
+        lblPeelLength = new JLabel(getStringOrDefault("Studio.UI.PeelLength", "Peel length"));
         panelProperties.add(lblPeelLength, "2, 16, right, default");
         
         peelLengthTextField = new JTextField();
@@ -190,22 +192,22 @@ public class NeoDen4FeederActuatorConfigurationWizard extends AbstractActuatorCo
         panelProperties.add(lblPeelLengthPercent, "6, 16, right, default");
         
         
-        lblChangeId = new JLabel("Change Feeder ID");
+        lblChangeId = new JLabel(getStringOrDefault("Studio.UI.ChangeFeederID", "Change Feeder ID"));
         panelProperties.add(lblChangeId, "2, 18, right, default");
         
-        lblChangeIdNote = new JLabel("(Stored in Feeder NVMEM)");
+        lblChangeIdNote = new JLabel(getStringOrDefault("Studio.UI.StoredInFeederNVMEM", "(Stored in Feeder NVMEM)"));
         panelProperties.add(lblChangeIdNote, "4, 18, center, default");
         
         newId = new JComboBox<Integer>();
         for(int i = 0; i <= 99; i++) {
             newId.addItem(i);        }
 
-        lblNewText = new JLabel("New ID");
+        lblNewText = new JLabel(getStringOrDefault("Studio.UI.NewID", "New ID"));
         panelProperties.add(lblNewText, "6, 18, right, default");
         
         panelProperties.add(newId, "8, 18, fill, default");
         
-        btnChangeFeederIdAction = new JButton(new AbstractAction("Change") {
+        btnChangeFeederIdAction = new JButton(new AbstractAction(getStringOrDefault("Studio.UI.Change", "Change")) {
             @Override
             public void actionPerformed(ActionEvent e) {
                 NeoDen4Driver driver = getNeoden4Driver();

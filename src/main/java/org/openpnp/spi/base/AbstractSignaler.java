@@ -1,5 +1,7 @@
 package org.openpnp.spi.base;
 
+import static org.openpnp.Translations.getStringOrDefault;
+
 import java.awt.event.ActionEvent;
 
 import javax.swing.AbstractAction;
@@ -80,12 +82,12 @@ public abstract class AbstractSignaler extends AbstractModelObject implements Si
         return new Action[] { deleteAction };
     }
     
-    public Action deleteAction = new AbstractAction("Delete Signaler") {
+    public Action deleteAction = new AbstractAction(getStringOrDefault("Studio.UI.DeleteSignaler", "Delete Signaler")) {
         private static final long serialVersionUID = 1L;
 
         {
             putValue(SMALL_ICON, Icons.delete);
-            putValue(NAME, "Delete Signaler");
+            putValue(NAME, getStringOrDefault("Studio.UI.DeleteSignaler", "Delete Signaler"));
             putValue(SHORT_DESCRIPTION, Translations.getString("AbstractSignaler.Action.Delete.Description")); //$NON-NLS-1$
         }
 

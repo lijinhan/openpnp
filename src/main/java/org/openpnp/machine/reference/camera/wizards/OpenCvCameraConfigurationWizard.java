@@ -19,6 +19,8 @@
 
 package org.openpnp.machine.reference.camera.wizards;
 
+import static org.openpnp.Translations.getStringOrDefault;
+
 import java.awt.event.ActionEvent;
 import java.util.ArrayList;
 import java.util.List;
@@ -69,7 +71,7 @@ public class OpenCvCameraConfigurationWizard extends AbstractConfigurationWizard
         panelGeneral = new JPanel();
         contentPanel.add(panelGeneral);
         panelGeneral.setBorder(new TitledBorder(null,
-                "General", TitledBorder.LEADING, TitledBorder.TOP, null));
+                getStringOrDefault("Studio.UI.General", "General"), TitledBorder.LEADING, TitledBorder.TOP, null));
         panelGeneral.setLayout(new FormLayout(new ColumnSpec[] {
                 FormSpecs.RELATED_GAP_COLSPEC,
                 FormSpecs.DEFAULT_COLSPEC,
@@ -85,7 +87,7 @@ public class OpenCvCameraConfigurationWizard extends AbstractConfigurationWizard
                 FormSpecs.RELATED_GAP_ROWSPEC,
                 FormSpecs.DEFAULT_ROWSPEC,}));
 
-        JLabel lblDeviceId = new JLabel("USB Device Index");
+        JLabel lblDeviceId = new JLabel(getStringOrDefault("Studio.UI.USBDeviceIndex", "USB Device Index"));
         panelGeneral.add(lblDeviceId, "2, 2, right, default");
 
         comboBoxDeviceIndex = new JComboBox();
@@ -94,31 +96,31 @@ public class OpenCvCameraConfigurationWizard extends AbstractConfigurationWizard
         }
         panelGeneral.add(comboBoxDeviceIndex, "4, 2, left, default");
 
-        lbluseFor_di = new JLabel("(physical camera to use)");
+        lbluseFor_di = new JLabel(getStringOrDefault("Studio.UI.PhysicalCameraToUse", "(physical camera to use)"));
         panelGeneral.add(lbluseFor_di, "6, 2");
 
-        lblPreferredWidth = new JLabel("Preferred Width");
+        lblPreferredWidth = new JLabel(getStringOrDefault("Studio.UI.PreferredWidth", "Preferred Width"));
         panelGeneral.add(lblPreferredWidth, "2, 4, right, default");
 
         textFieldPreferredWidth = new JTextField();
         panelGeneral.add(textFieldPreferredWidth, "4, 4, fill, default");
         textFieldPreferredWidth.setColumns(10);
 
-        lbluseFor_w = new JLabel("(Use 0 for native resolution)");
+        lbluseFor_w = new JLabel(getStringOrDefault("Studio.UI.Use0ForNativeResolution", "(Use 0 for native resolution)"));
         panelGeneral.add(lbluseFor_w, "6, 4");
 
-        lblPreferredHeight = new JLabel("Preferred Height");
+        lblPreferredHeight = new JLabel(getStringOrDefault("Studio.UI.PreferredHeight", "Preferred Height"));
         panelGeneral.add(lblPreferredHeight, "2, 6, right, default");
 
         textFieldPreferredHeight = new JTextField();
         panelGeneral.add(textFieldPreferredHeight, "4, 6, fill, default");
         textFieldPreferredHeight.setColumns(10);
 
-        lbluseFor_h = new JLabel("(Use 0 for native resolution)");
+        lbluseFor_h = new JLabel(getStringOrDefault("Studio.UI.Use0ForNativeResolution", "(Use 0 for native resolution)"));
         panelGeneral.add(lbluseFor_h, "6, 6");
 
         panel = new JPanel();
-        panel.setBorder(new TitledBorder(null, "Properties (Experimental)", TitledBorder.LEADING,
+        panel.setBorder(new TitledBorder(null, getStringOrDefault("Studio.UI.PropertiesExperimental", "Properties (Experimental)"), TitledBorder.LEADING,
                 TitledBorder.TOP, null, null));
         contentPanel.add(panel);
         panel.setLayout(new FormLayout(new ColumnSpec[] {
@@ -138,10 +140,10 @@ public class OpenCvCameraConfigurationWizard extends AbstractConfigurationWizard
                 FormSpecs.RELATED_GAP_ROWSPEC,
                 FormSpecs.DEFAULT_ROWSPEC,}));
 
-        lblProperty = new JLabel("Property");
+        lblProperty = new JLabel(getStringOrDefault("Studio.UI.Property", "Property"));
         panel.add(lblProperty, "2, 2");
 
-        lblValue = new JLabel("Value");
+        lblValue = new JLabel(getStringOrDefault("Studio.UI.Value", "Value"));
         panel.add(lblValue, "4, 2");
 
         propertyCb = new JComboBox(OpenCvCaptureProperty.values());
@@ -155,10 +157,10 @@ public class OpenCvCameraConfigurationWizard extends AbstractConfigurationWizard
         readPropertyValueBtn.setHideActionText(true);
         panel.add(readPropertyValueBtn, "6, 4");
         
-        setBeforeOpenCk = new JCheckBox("Set Before Open");
+        setBeforeOpenCk = new JCheckBox(getStringOrDefault("Studio.UI.SetBeforeOpen", "Set Before Open"));
         panel.add(setBeforeOpenCk, "8, 4");
         
-        setAfterOpenCk = new JCheckBox("Set After Open");
+        setAfterOpenCk = new JCheckBox(getStringOrDefault("Studio.UI.SetAfterOpen", "Set After Open"));
         panel.add(setAfterOpenCk, "10, 4");
 
         propertyCb.addItemListener(e -> propertyChanged());
@@ -311,8 +313,8 @@ public class OpenCvCameraConfigurationWizard extends AbstractConfigurationWizard
     public Action readPropertyValueAction = new AbstractAction() {
         {
             putValue(SMALL_ICON, Icons.refresh);
-            putValue(NAME, "Read Property Value");
-            putValue(SHORT_DESCRIPTION, "Read the current property value directly from the camera.");
+            putValue(NAME, getStringOrDefault("Studio.UI.ReadPropertyValue", "Read Property Value"));
+            putValue(SHORT_DESCRIPTION, getStringOrDefault("Studio.UI.ReadTheCurrentPropertyValue", "Read the current property value directly from the camera."));
         }
 
         @Override

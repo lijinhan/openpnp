@@ -26,9 +26,15 @@ import java.io.StringWriter;
 import javax.swing.JOptionPane;
 
 import org.openpnp.gui.MainFrame;
+import org.openpnp.Translations;
 import org.pmw.tinylog.Logger;
 
 public class MessageBoxes {
+
+    // Keep diagnostics intact and localize known captions at the display boundary only.
+    private static String caption(String title) {
+        return title == null ? null : Translations.getStringOrDefault("Studio.Message." + title.replace(" ", "_"), title);
+    }
 
     // prepare message for use in a message box
     static String prepareMessage(String message) {
@@ -55,7 +61,7 @@ public class MessageBoxes {
             }
         }
         if (message == null) {
-            message = "No message supplied.";
+            message = Translations.getStringOrDefault("Studio.Message.Empty", "No message supplied.");
         }
         Logger.debug("{}: {}", title, cause);
         message = message.replaceAll("<", "&lt;");
@@ -64,9 +70,9 @@ public class MessageBoxes {
 
         // if this errorBox shall ask for Continuation, show a ConfirmDialog and return if the user selected YES
         if (withContinuation) {
-            ret = JOptionPane.showConfirmDialog(parent, message, title, JOptionPane.OK_CANCEL_OPTION, JOptionPane.ERROR_MESSAGE) == JOptionPane.OK_OPTION;
+            ret = JOptionPane.showConfirmDialog(parent, message, caption(title), JOptionPane.OK_CANCEL_OPTION, JOptionPane.ERROR_MESSAGE) == JOptionPane.OK_OPTION;
         } else {
-            JOptionPane.showMessageDialog(parent, message, title, JOptionPane.ERROR_MESSAGE);
+            JOptionPane.showMessageDialog(parent, message, caption(title), JOptionPane.ERROR_MESSAGE);
         }
         
         return ret;
@@ -82,7 +88,7 @@ public class MessageBoxes {
         }
         Logger.debug("{}: {}", title, message);
         message = prepareMessage(message);
-        JOptionPane.showMessageDialog(parent, message, title, JOptionPane.ERROR_MESSAGE);
+        JOptionPane.showMessageDialog(parent, message, caption(title), JOptionPane.ERROR_MESSAGE);
     }
 
     public static boolean errorBoxWithRetry(Component parent, String title, String message) {
@@ -91,7 +97,7 @@ public class MessageBoxes {
         }
         Logger.debug("{}: {}", title, message);
         message = prepareMessage(message);
-        return JOptionPane.showConfirmDialog(parent, message, title, JOptionPane.YES_NO_OPTION) == JOptionPane.YES_OPTION;
+        return JOptionPane.showConfirmDialog(parent, message, caption(title), JOptionPane.YES_NO_OPTION) == JOptionPane.YES_OPTION;
     }
 
     public static void infoBox(String title, String message) {
@@ -99,7 +105,7 @@ public class MessageBoxes {
             message = "";
         }
         message = prepareMessage(message);
-        JOptionPane.showMessageDialog(MainFrame.get(), message, title, JOptionPane.INFORMATION_MESSAGE);
+        JOptionPane.showMessageDialog(MainFrame.get(), message, caption(title), JOptionPane.INFORMATION_MESSAGE);
     }
 
     public static void notYetImplemented(Component parent) {

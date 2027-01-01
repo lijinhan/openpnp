@@ -21,6 +21,8 @@
 
 package org.openpnp.machine.reference.axis.wizards;
 
+import static org.openpnp.Translations.getStringOrDefault;
+
 import java.awt.Color;
 
 import javax.swing.JComboBox;
@@ -69,7 +71,7 @@ public class ReferenceCamCounterClockwiseAxisConfigurationWizard extends Abstrac
     public ReferenceCamCounterClockwiseAxisConfigurationWizard(AbstractMachine machine, ReferenceCamCounterClockwiseAxis axis) {
         super(axis);
         panelTransformation = new JPanel();
-        panelTransformation.setBorder(new TitledBorder(null, "Cam Counter-Clockwise Axis", TitledBorder.LEADING, TitledBorder.TOP, null, null));
+        panelTransformation.setBorder(new TitledBorder(null, getStringOrDefault("Studio.UI.CamCounterClockwiseAxis", "Cam Counter-Clockwise Axis"), TitledBorder.LEADING, TitledBorder.TOP, null, null));
         contentPanel.add(panelTransformation);
         panelTransformation.setLayout(new FormLayout(new ColumnSpec[] {
                 FormSpecs.RELATED_GAP_COLSPEC,
@@ -94,21 +96,21 @@ public class ReferenceCamCounterClockwiseAxisConfigurationWizard extends Abstrac
                 FormSpecs.RELATED_GAP_ROWSPEC,
                 RowSpec.decode("bottom:default"),}));
         
-        lblInputAxis = new JLabel("Input Axis");
+        lblInputAxis = new JLabel(getStringOrDefault("Studio.UI.InputAxis", "Input Axis"));
         panelTransformation.add(lblInputAxis, "2, 2, right, default");
         inputAxisModel = new AxesComboBoxModel(machine, AbstractControllerAxis.class, null, true);
         inputAxis = new JComboBox(inputAxisModel);
         panelTransformation.add(inputAxis, "4, 2, fill, default");
         
-        lblCamRadius = new JLabel("Cam Radius");
+        lblCamRadius = new JLabel(getStringOrDefault("Studio.UI.CamRadius", "Cam Radius"));
         panelTransformation.add(lblCamRadius, "2, 4, right, default");
         
         camRadius = new JTextField();
         panelTransformation.add(camRadius, "4, 4, fill, default");
         camRadius.setColumns(10);
         
-        lblArmsAngle = new JLabel("Cam Arms Angle");
-        lblArmsAngle.setToolTipText("Angle between the two arms");
+        lblArmsAngle = new JLabel(getStringOrDefault("Studio.UI.CamArmsAngle", "Cam Arms Angle"));
+        lblArmsAngle.setToolTipText(getStringOrDefault("Studio.UI.AngleBetweenTheTwoArms", "Angle between the two arms"));
         panelTransformation.add(lblArmsAngle, "2, 6, right, default");
         
         camArmsAngle = new JTextField();
@@ -118,7 +120,7 @@ public class ReferenceCamCounterClockwiseAxisConfigurationWizard extends Abstrac
                 labelSpacer = new JLabel(" ");
                 panelTransformation.add(labelSpacer, "6, 6");
         
-        lblCamWheelRadius = new JLabel("Cam Wheel Radius");
+        lblCamWheelRadius = new JLabel(getStringOrDefault("Studio.UI.CamWheelRadius", "Cam Wheel Radius"));
         lblCamWheelRadius.setEnabled(false);
         panelTransformation.add(lblCamWheelRadius, "2, 8, right, default");
         
@@ -126,11 +128,11 @@ public class ReferenceCamCounterClockwiseAxisConfigurationWizard extends Abstrac
         panelTransformation.add(camWheelRadius, "4, 8, fill, default");
         camWheelRadius.setColumns(10);
         
-        lblDeprecated2 = new JLabel("<html>Cam Wheel Radius and Gap are deprecated.<br/>\nIssues & Solutions can fix existing configurations <br/>\nwithout losing captured Z coordinates. </html>");
+        lblDeprecated2 = new JLabel(getStringOrDefault("Studio.UI.CamWheelRadiusAndGap", "<html>Cam Wheel Radius and Gap are deprecated.<br/>\nIssues & Solutions can fix existing configurations <br/>\nwithout losing captured Z coordinates. </html>"));
         lblDeprecated2.setForeground(Color.RED);
         panelTransformation.add(lblDeprecated2, "6, 8, 1, 3");
         
-        lblCamWheelGap = new JLabel("Cam Wheel Gap");
+        lblCamWheelGap = new JLabel(getStringOrDefault("Studio.UI.CamWheelGap", "Cam Wheel Gap"));
         lblCamWheelGap.setEnabled(false);
         panelTransformation.add(lblCamWheelGap, "2, 10, right, default");
         

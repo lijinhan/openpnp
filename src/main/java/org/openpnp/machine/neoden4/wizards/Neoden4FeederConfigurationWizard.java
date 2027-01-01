@@ -1,5 +1,7 @@
 package org.openpnp.machine.neoden4.wizards;
 
+import static org.openpnp.Translations.getStringOrDefault;
+
 import java.awt.Color;
 import java.awt.Component;
 import java.awt.Dimension;
@@ -95,7 +97,7 @@ public class Neoden4FeederConfigurationWizard extends AbstractReferenceFeederCon
         panelFields.setLayout(new BoxLayout(panelFields, BoxLayout.Y_AXIS));
 
         panelOther = new JPanel();
-        panelOther.setBorder(new TitledBorder(null, "Other", TitledBorder.LEADING,
+        panelOther.setBorder(new TitledBorder(null, getStringOrDefault("Studio.UI.Other", "Other"), TitledBorder.LEADING,
                 TitledBorder.TOP, null, null));
 
         panelFields.add(panelOther);
@@ -110,21 +112,21 @@ public class Neoden4FeederConfigurationWizard extends AbstractReferenceFeederCon
                         FormSpecs.RELATED_GAP_ROWSPEC, FormSpecs.DEFAULT_ROWSPEC,
                         FormSpecs.RELATED_GAP_ROWSPEC, FormSpecs.DEFAULT_ROWSPEC,}));
 
-        lblPartPitchInTape = new JLabel("Pitch In Tape [mm]");
+        lblPartPitchInTape = new JLabel(getStringOrDefault("Studio.UI.PitchInTapeMm", "Pitch In Tape [mm]"));
         panelOther.add(lblPartPitchInTape, "2, 2, right, default");
 
         textFieldPartPitchInTape = new JTextField();
         panelOther.add(textFieldPartPitchInTape, "4, 2");
         textFieldPartPitchInTape.setColumns(5);
 
-        lblPartRotationInTape = new JLabel("Rotation In Tape [deg]");
+        lblPartRotationInTape = new JLabel(getStringOrDefault("Studio.UI.RotationInTapeDeg", "Rotation In Tape [deg]"));
         panelOther.add(lblPartRotationInTape, "6, 2, right, default");
 
         textFieldPartRotationInTape = new JTextField();
         panelOther.add(textFieldPartRotationInTape, "8, 2");
         textFieldPartRotationInTape.setColumns(5);
 
-        lblActuatorId = new JLabel("Actuator Name");
+        lblActuatorId = new JLabel(getStringOrDefault("Studio.UI.ActuatorName", "Actuator Name"));
         panelOther.add(lblActuatorId, "2, 4, right, default");
 
         textFieldActuatorId = new JTextField();
@@ -135,14 +137,14 @@ public class Neoden4FeederConfigurationWizard extends AbstractReferenceFeederCon
         panelOther.add(btnActuateFeeder, "6, 4");
         btnActuateFeeder.setAlignmentX(Component.CENTER_ALIGNMENT);
 
-        JLabel lblFeedCount = new JLabel("Feed Count");
+        JLabel lblFeedCount = new JLabel(getStringOrDefault("Studio.UI.FeedCount", "Feed Count"));
         panelOther.add(lblFeedCount, "2, 6, right, default");
 
         textFieldFeedCount = new JTextField();
         panelOther.add(textFieldFeedCount, "4, 6, fill, default");
         textFieldFeedCount.setColumns(10);
 
-        JButton btnResetFeedCount = new JButton(new AbstractAction("Reset") {
+        JButton btnResetFeedCount = new JButton(new AbstractAction(getStringOrDefault("Studio.UI.Reset", "Reset")) {
             @Override
             public void actionPerformed(ActionEvent e) {
                 textFieldFeedCount.setText("0");
@@ -153,7 +155,7 @@ public class Neoden4FeederConfigurationWizard extends AbstractReferenceFeederCon
 
         //
         panelVision = new JPanel();
-        panelVision.setBorder(new TitledBorder(null, "Vision", TitledBorder.LEADING,
+        panelVision.setBorder(new TitledBorder(null, getStringOrDefault("Studio.UI.Vision", "Vision"), TitledBorder.LEADING,
                 TitledBorder.TOP, null, null));
         panelFields.add(panelVision);
         panelVision.setLayout(new BoxLayout(panelVision, BoxLayout.Y_AXIS));
@@ -163,7 +165,7 @@ public class Neoden4FeederConfigurationWizard extends AbstractReferenceFeederCon
         fl_panelVisionEnabled.setAlignment(FlowLayout.LEFT);
         panelVision.add(panelVisionEnabled);
 
-        chckbxVisionEnabled = new JCheckBox("Vision Enabled?");
+        chckbxVisionEnabled = new JCheckBox(getStringOrDefault("Studio.UI.VisionEnabled", "Vision Enabled?"));
         panelVisionEnabled.add(chckbxVisionEnabled);
 
         separator = new JSeparator();
@@ -178,7 +180,7 @@ public class Neoden4FeederConfigurationWizard extends AbstractReferenceFeederCon
 
         panelTemplate = new JPanel();
         panelTemplate.setBorder(new TitledBorder(null,
-                "Template Image", TitledBorder.LEADING, TitledBorder.TOP, null,
+                getStringOrDefault("Studio.UI.TemplateImage", "Template Image"), TitledBorder.LEADING, TitledBorder.TOP, null,
                 new Color(0, 0, 0)));
         panelVisionTemplateAndAoe.add(panelTemplate, "2, 2, center, fill");
         panelTemplate.setLayout(new BoxLayout(panelTemplate, BoxLayout.Y_AXIS));
@@ -204,7 +206,7 @@ public class Neoden4FeederConfigurationWizard extends AbstractReferenceFeederCon
         panel.add(btnCancelChangeTemplateImage);
 
         panelAoE = new JPanel();
-        panelAoE.setBorder(new TitledBorder(null, "Area of Interest", TitledBorder.LEADING,
+        panelAoE.setBorder(new TitledBorder(null, getStringOrDefault("Studio.UI.AreaOfInterest", "Area of Interest"), TitledBorder.LEADING,
                 TitledBorder.TOP, null, null));
         panelVisionTemplateAndAoe.add(panelAoE, "4, 2, fill, fill");
         panelAoE.setLayout(new FormLayout(
@@ -228,10 +230,10 @@ public class Neoden4FeederConfigurationWizard extends AbstractReferenceFeederCon
         lblY_1 = new JLabel("Y");
         panelAoE.add(lblY_1, "4, 2");
 
-        lblWidth = new JLabel("Width");
+        lblWidth = new JLabel(getStringOrDefault("Studio.UI.Width", "Width"));
         panelAoE.add(lblWidth, "6, 2");
 
-        lblHeight = new JLabel("Height");
+        lblHeight = new JLabel(getStringOrDefault("Studio.UI.Height", "Height"));
         panelAoE.add(lblHeight, "8, 2");
 
         textFieldAoiX = new JTextField();
@@ -250,18 +252,18 @@ public class Neoden4FeederConfigurationWizard extends AbstractReferenceFeederCon
         panelAoE.add(textFieldAoiHeight, "8, 4, fill, default");
         textFieldAoiHeight.setColumns(5);
 
-        btnChangeAoi = new JButton("Change");
+        btnChangeAoi = new JButton(getStringOrDefault("Studio.UI.Change", "Change"));
         btnChangeAoi.setAction(selectAoiAction);
         panelAoE.add(btnChangeAoi, "10, 4");
 
-        btnCancelChangeAoi = new JButton("Cancel");
+        btnCancelChangeAoi = new JButton(getStringOrDefault("Studio.UI.Cancel", "Cancel"));
         btnCancelChangeAoi.setAction(cancelSelectAoiAction);
         panelAoE.add(btnCancelChangeAoi, "12, 4");
 
         cancelSelectTemplateImageAction.setEnabled(false);
         cancelSelectAoiAction.setEnabled(false);
 
-        btnResetVisionOffsets = new JButton("Reset offsets");
+        btnResetVisionOffsets = new JButton(getStringOrDefault("Studio.UI.ResetOffsets", "Reset offsets"));
         btnResetVisionOffsets.setAction(resetVisionOffsets);
         panelAoE.add(btnResetVisionOffsets, "12, 10");
 
@@ -302,7 +304,7 @@ public class Neoden4FeederConfigurationWizard extends AbstractReferenceFeederCon
         bind(UpdateStrategy.READ, feeder, "actuatorName", locationButtonsPanelFeedEnd, "actuatorName");
     }
 
-    private Action selectTemplateImageAction = new AbstractAction("Select") {
+    private Action selectTemplateImageAction = new AbstractAction(getStringOrDefault("Studio.UI.Select", "Select")) {
         @Override
         public void actionPerformed(ActionEvent arg0) {
             UiUtils.messageBoxOnException(() -> {
@@ -327,7 +329,7 @@ public class Neoden4FeederConfigurationWizard extends AbstractReferenceFeederCon
         }
     };
 
-    private Action confirmSelectTemplateImageAction = new AbstractAction("Confirm") {
+    private Action confirmSelectTemplateImageAction = new AbstractAction(getStringOrDefault("Studio.UI.Confirm", "Confirm")) {
         @Override
         public void actionPerformed(ActionEvent arg0) {
             UiUtils.messageBoxOnException(() -> {
@@ -351,7 +353,7 @@ public class Neoden4FeederConfigurationWizard extends AbstractReferenceFeederCon
         }
     };
 
-    private Action cancelSelectTemplateImageAction = new AbstractAction("Cancel") {
+    private Action cancelSelectTemplateImageAction = new AbstractAction(getStringOrDefault("Studio.UI.Cancel", "Cancel")) {
         @Override
         public void actionPerformed(ActionEvent arg0) {
             UiUtils.messageBoxOnException(() -> {
@@ -366,7 +368,7 @@ public class Neoden4FeederConfigurationWizard extends AbstractReferenceFeederCon
         }
     };
 
-	private Action actuateFeederAction = new AbstractAction("Actuate") {
+	private Action actuateFeederAction = new AbstractAction(getStringOrDefault("Studio.UI.Actuate", "Actuate")) {
 		@Override
 		public void actionPerformed(ActionEvent arg0) {
 
@@ -407,7 +409,7 @@ public class Neoden4FeederConfigurationWizard extends AbstractReferenceFeederCon
 		}
 	};
 	
-    private Action selectAoiAction = new AbstractAction("Select") {
+    private Action selectAoiAction = new AbstractAction(getStringOrDefault("Studio.UI.Select", "Select")) {
         @Override
         public void actionPerformed(ActionEvent arg0) {
             UiUtils.messageBoxOnException(() -> {
@@ -435,7 +437,7 @@ public class Neoden4FeederConfigurationWizard extends AbstractReferenceFeederCon
         }
     };
 
-    private Action confirmSelectAoiAction = new AbstractAction("Confirm") {
+    private Action confirmSelectAoiAction = new AbstractAction(getStringOrDefault("Studio.UI.Confirm", "Confirm")) {
 		@Override
 		public void actionPerformed(ActionEvent arg0) {
 			UiUtils.messageBoxOnException(() -> {
@@ -468,7 +470,7 @@ public class Neoden4FeederConfigurationWizard extends AbstractReferenceFeederCon
 		}
     };
 
-    private Action cancelSelectAoiAction = new AbstractAction("Cancel") {
+    private Action cancelSelectAoiAction = new AbstractAction(getStringOrDefault("Studio.UI.Cancel", "Cancel")) {
         @Override
         public void actionPerformed(ActionEvent arg0) {
             UiUtils.messageBoxOnException(() -> {
@@ -485,7 +487,7 @@ public class Neoden4FeederConfigurationWizard extends AbstractReferenceFeederCon
         }
     };
 
-    private Action resetVisionOffsets = new AbstractAction("Reset vision offsets") {
+    private Action resetVisionOffsets = new AbstractAction(getStringOrDefault("Studio.UI.ResetVisionOffsets", "Reset vision offsets")) {
         @Override
         public void actionPerformed(ActionEvent arg0) {
             UiUtils.messageBoxOnException(() -> {

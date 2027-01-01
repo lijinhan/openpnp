@@ -1,5 +1,7 @@
 package org.openpnp.vision.pipeline.ui;
 
+import static org.openpnp.Translations.getStringOrDefault;
+
 import java.awt.BorderLayout;
 import java.awt.event.ActionEvent;
 import java.awt.event.HierarchyEvent;
@@ -35,7 +37,7 @@ public class StandaloneEditor extends JFrame {
     public StandaloneEditor() {
         CvPipeline pipeline = new CvPipeline();
         pipeline.add(new ImageRead());
-        setTitle("CvPipelineEditor");
+        setTitle(getStringOrDefault("Studio.UI.CvPipelineEditor", "CvPipelineEditor"));
         setSize(1328, 1022);
         getContentPane().setLayout(new BorderLayout());
 

@@ -19,6 +19,8 @@
 
 package org.openpnp.machine.reference.vision.wizards;
 
+import static org.openpnp.Translations.getStringOrDefault;
+
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 
@@ -35,7 +37,7 @@ public class OpenCvVisionProviderConfigurationWizard extends AbstractConfigurati
         this.visionProvider = visionProvider;
 
         JLabel lblOpencvvisionproviderconfigurationwizardPlaceholder =
-                new JLabel("OpenCvVisionProviderConfigurationWizard Placeholder");
+                new JLabel(getStringOrDefault("Studio.UI.OpenCvVisionProviderConfigurationWizardPlac", "OpenCvVisionProviderConfigurationWizard Placeholder"));
         contentPanel.add(lblOpencvvisionproviderconfigurationwizardPlaceholder);
     }
 

@@ -1,5 +1,7 @@
 package org.openpnp.machine.photon.sheets.gui;
 
+import static org.openpnp.Translations.getStringOrDefault;
+
 import com.jgoodies.forms.layout.ColumnSpec;
 import com.jgoodies.forms.layout.FormLayout;
 import com.jgoodies.forms.layout.FormSpecs;
@@ -60,13 +62,13 @@ public class FeederSlotUpdateStep extends JPanel {
 
         JTextArea instructionsText = new JTextArea();
         instructionsText.setBackground(UIManager.getColor("Panel.background"));
-        instructionsText.setText("Insert a feeder into the physical slot corresponding to the number shown below. You can change this number as needed if you want to program a different address. This number will automatically increment after the feeder slot is programmed. You can then move the current feeder or insert a new feeder into the next slot.");
+        instructionsText.setText(getStringOrDefault("Studio.UI.InsertAFeederIntoThe", "Insert a feeder into the physical slot corresponding to the number shown below. You can change this number as needed if you want to program a different address. This number will automatically increment after the feeder slot is programmed. You can then move the current feeder or insert a new feeder into the next slot."));
         instructionsText.setWrapStyleWord(true);
         instructionsText.setLineWrap(true);
         instructionsText.setEditable(false);
         add(instructionsText, "2, 2, 5, 1, fill, fill");
 
-        JLabel lblNewLabel = new JLabel("Current Slot Address");
+        JLabel lblNewLabel = new JLabel(getStringOrDefault("Studio.UI.CurrentSlotAddress", "Current Slot Address"));
         add(lblNewLabel, "2, 4");
 
         feederAddressModal = new SpinnerNumberModel(254, 1, 254, 1);

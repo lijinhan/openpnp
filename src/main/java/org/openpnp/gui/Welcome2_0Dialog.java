@@ -19,6 +19,8 @@
 
 package org.openpnp.gui;
 
+import static org.openpnp.Translations.getStringOrDefault;
+
 import java.awt.BorderLayout;
 import java.awt.Component;
 import java.awt.FlowLayout;
@@ -27,6 +29,9 @@ import java.awt.Frame;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.io.File;
+import java.io.InputStream;
+import java.nio.charset.StandardCharsets;
+import java.util.Locale;
 import java.net.URI;
 
 import javax.swing.BoxLayout;
@@ -34,12 +39,16 @@ import javax.swing.JButton;
 import javax.swing.JDialog;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
+import javax.swing.JTabbedPane;
 import javax.swing.border.EmptyBorder;
 
 import org.apache.commons.io.FileUtils;
 import org.openpnp.Main;
 import org.openpnp.Translations;
 import org.openpnp.gui.components.MarkupTextPane;
+import org.openpnp.gui.twin.StudioWelcomePanel;
+import org.openpnp.machine.reference.driver.NullDriver;
+import org.openpnp.model.Configuration;
 
 @SuppressWarnings("serial")
 public class Welcome2_0Dialog extends JDialog {
@@ -57,27 +66,37 @@ public class Welcome2_0Dialog extends JDialog {
         contentPanel.setBorder(new EmptyBorder(5, 5, 5, 5));
         getContentPane().add(contentPanel, BorderLayout.CENTER);
         contentPanel.setLayout(new BoxLayout(contentPanel, BoxLayout.Y_AXIS));
-        JLabel lblOpenpnp = new JLabel(
-                Translations.getString(title)); //$NON-NLS-1$
+        JLabel lblOpenpnp = new JLabel(title); //$NON-NLS-1$
         lblOpenpnp.setAlignmentX(Component.CENTER_ALIGNMENT);
-        lblOpenpnp.setFont(new Font("Lucida Grande", Font.BOLD, 32));
+        lblOpenpnp.setFont(lblOpenpnp.getFont().deriveFont(Font.BOLD, 23f));
         contentPanel.add(lblOpenpnp);
         JLabel lblCopyright = new JLabel("Copyright © 2011 - 2025 Jason von Nieda and contributors");
-        lblCopyright.setFont(new Font("Lucida Grande", Font.PLAIN, 10));
+        lblCopyright.setFont(lblOpenpnp.getFont().deriveFont(Font.PLAIN, 11f));
         lblCopyright.setAlignmentX(Component.CENTER_ALIGNMENT);
         contentPanel.add(lblCopyright);
-        JLabel lblVersion = new JLabel("Version: " + Main.getVersion());
-        lblVersion.setFont(new Font("Lucida Grande", Font.PLAIN, 10));
+        JLabel lblVersion = new JLabel(getStringOrDefault("Studio.UI.Version", "Version: ") + Main.getVersion());
+        lblVersion.setFont(lblOpenpnp.getFont().deriveFont(Font.PLAIN, 11f));
         lblVersion.setAlignmentX(Component.CENTER_ALIGNMENT);
         contentPanel.add(lblVersion);
 
         markupTextPane = new MarkupTextPane();
-        contentPanel.add(markupTextPane);
+        boolean guide = Boolean.getBoolean("openpnp.studio") && Locale.SIMPLIFIED_CHINESE.equals(Locale.getDefault());
+        if (guide) {
+            JTabbedPane tabs = new JTabbedPane();
+            var drivers = Configuration.get().getMachine().getDrivers();
+            boolean simulated = !drivers.isEmpty() && drivers.stream().allMatch(d -> d.getClass() == NullDriver.class);
+            tabs.addTab("上手指南", new StudioWelcomePanel(simulated));
+            tabs.addTab("OpenPnP 原始说明", markupTextPane);
+            contentPanel.add(tabs);
+        }
+        else {
+            contentPanel.add(markupTextPane);
+        }
 
         JPanel buttonPane = new JPanel();
         buttonPane.setLayout(new FlowLayout(FlowLayout.RIGHT));
         getContentPane().add(buttonPane, BorderLayout.SOUTH);
-        JButton okButton = new JButton("OK");
+        JButton okButton = new JButton(getStringOrDefault("Studio.UI.OK", "OK"));
         okButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent arg0) {
@@ -89,8 +108,15 @@ public class Welcome2_0Dialog extends JDialog {
         getRootPane().setDefaultButton(okButton);
 
         try {
-            String s = FileUtils.readFileToString(new File("OPENPNP_2_0.md"));
-            markupTextPane.setText(s);
+            File notes = new File("OPENPNP_2_0.md");
+            if (notes.isFile()) {
+                markupTextPane.setText(FileUtils.readFileToString(notes, StandardCharsets.UTF_8));
+            }
+            else {
+                try (InputStream stream = getClass().getResourceAsStream("/OPENPNP_2_0.md")) {
+                    markupTextPane.setText(new String(stream.readAllBytes(), StandardCharsets.UTF_8));
+                }
+            }
             // HACK: can't truly pinpoint hyperlinks in the text, so point it to the original.
             markupTextPane.setUri(new URI(Main.getSourceUri()+"OPENPNP_2_0.md"));
         }

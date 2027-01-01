@@ -34,6 +34,7 @@ import org.openpnp.logging.ConsoleWriter;
 import org.openpnp.logging.SystemLogger;
 import org.openpnp.model.Configuration;
 import org.openpnp.util.StartupTiming;
+import org.openpnp.util.StartupAssets;
 import org.pmw.tinylog.Configurator;
 import org.pmw.tinylog.Level;
 import org.pmw.tinylog.Logger;
@@ -66,8 +67,14 @@ public class Main {
         catch (Exception e) {
         }
 
-        if (version==null) {
-            version = "n/a";
+        if (version == null) {
+            try (java.io.InputStream resource = Main.class.getResourceAsStream("/VERSION.txt")) {
+                version = resource == null ? "n/a"
+                        : new String(resource.readAllBytes(), java.nio.charset.StandardCharsets.UTF_8);
+            }
+            catch (java.io.IOException unavailable) {
+                version = "n/a";
+            }
         }
 
         return version.strip();
@@ -192,6 +199,7 @@ public class Main {
         final Configuration configuration = Configuration.get();
         Locale.setDefault(Configuration.get().getLocale());
         StartupTiming.mark("app.locale");
+        StartupAssets.prepare(configurationDirectory);
 
         ThemeInfo theme = configuration.getThemeInfo();
         // With no saved theme setTheme() returns immediately. Avoid constructing two
@@ -215,8 +223,10 @@ public class Main {
                     StartupTiming.mark("app.welcomeLog");
                     configuration.getScripting().on("Startup", null);
                     StartupTiming.scriptComplete();
+                    EventQueue.invokeLater(StartupAssets::release);
                 }
                 catch (Exception e) {
+                    StartupAssets.release();
                     StartupTiming.failed();
                     e.printStackTrace();
                 }

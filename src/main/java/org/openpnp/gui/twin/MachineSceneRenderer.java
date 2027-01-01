@@ -55,8 +55,8 @@ final class MachineSceneRenderer {
         s = Math.sin(Math.toRadians(azimuth));
         up = Math.sin(Math.toRadians(elevation));
         forward = Math.cos(Math.toRadians(elevation));
-        double w = 715 * Math.abs(c) + 630 * Math.abs(s);
-        double h = (715 * Math.abs(s) + 630 * Math.abs(c)) * up + 282 * forward;
+        double w = 750 * Math.abs(c) + 690 * Math.abs(s);
+        double h = (750 * Math.abs(s) + 690 * Math.abs(c)) * up + 348 * forward;
         scale = 0.93 * zoom * Math.min(width / w, height / h);
         ox = width * 0.5 + panX;
         oy = height * 0.5 + panY;
@@ -82,9 +82,9 @@ final class MachineSceneRenderer {
     }
 
     Point project(double x, double y, double z) {
-        double dx = tx + x * cos - y * sin - 241;
-        double dy = ty + x * sin + y * cos - 256;
-        double dz = z - 58;
+        double dx = tx + x * cos - y * sin - 205;
+        double dy = ty + x * sin + y * cos - 245;
+        double dz = z - 25;
         double front = dx * s - dy * c;
         return new Point(ox + (dx * c + dy * s) * scale,
                 oy + (front * up - dz * forward) * scale, front * forward + dz * up);
@@ -97,32 +97,83 @@ final class MachineSceneRenderer {
         return 0xff000000 | (r << 16) | (g << 8) | b;
     }
 
+    // Reuse a projection buffer, never a transformed head or previous machine pose.
+    private double[] projected = new double[0];
+
+    void mesh(int group, double x, double y, double z) {
+        CadAssembly.Mesh m = CadAssembly.INSTANCE.group(group);
+        if (projected.length < m.xyz.length) {
+            projected = new double[m.xyz.length];
+        }
+        Point origin = project(x, y, z);
+        double[] p = projected;
+        for (int i = 0; i < m.xyz.length; i += 3) {
+            double a = m.xyz[i], b = m.xyz[i+1], h = m.xyz[i+2];
+            double front = a * s - b * c;
+            p[i] = origin.x + (a * c + b * s) * scale;
+            p[i+1] = origin.y + (front * up - h * forward) * scale;
+            p[i+2] = origin.z + front * forward + h * up;
+        }
+        for (int i = 0, j = 0; i < m.colors.length; i++, j += 3) {
+            int a = m.indices[j], b = m.indices[j+1], d = m.indices[j+2];
+            triangle(p[a], p[a+1], p[a+2], p[b], p[b+1], p[b+2], p[d], p[d+1], p[d+2], m.colors[i]);
+        }
+    }
+
     private void triangle(Point a, Point b, Point d, int color) {
-        double bx = b.x - a.x, by = b.y - a.y;
-        double dx = d.x - a.x, dy = d.y - a.y;
+        triangle(a.x, a.y, a.z, b.x, b.y, b.z, d.x, d.y, d.z, color);
+    }
+
+    private void triangle(double ax, double ay, double az, double bx1, double by1, double bz,
+            double dx1, double dy1, double dz, int color) {
+        double bx = bx1 - ax, by = by1 - ay;
+        double dx = dx1 - ax, dy = dy1 - ay;
         double area = bx * dy - by * dx;
         // Model faces have outward winding. Screen Y points down, so back faces are positive.
         if (area > -0.00001) {
             return;
         }
-        int x0 = Math.max(0, (int) Math.ceil(Math.min(a.x, Math.min(b.x, d.x))));
-        int x1 = Math.min(width - 1, (int) Math.floor(Math.max(a.x, Math.max(b.x, d.x))));
-        int y0 = Math.max(0, (int) Math.ceil(Math.min(a.y, Math.min(b.y, d.y))));
-        int y1 = Math.min(height - 1, (int) Math.floor(Math.max(a.y, Math.max(b.y, d.y))));
+        int x0 = Math.max(0, (int) Math.ceil(Math.min(ax, Math.min(bx1, dx1))));
+        int x1 = Math.min(width - 1, (int) Math.floor(Math.max(ax, Math.max(bx1, dx1))));
+        int y0 = Math.max(0, (int) Math.ceil(Math.min(ay, Math.min(by1, dy1))));
+        int y1 = Math.min(height - 1, (int) Math.floor(Math.max(ay, Math.max(by1, dy1))));
         if (x1 < x0 || y1 < y0) {
             return;
         }
         double uStep = dy / area, vStep = -by / area;
-        double dz1 = b.z - a.z, dz2 = d.z - a.z;
+        double dz1 = bz - az, dz2 = dz - az;
+        // The 600 mm extrusions contain hundreds of thin, diagonal triangles.
+        // Clip long rows to the edge intersections before doing per-pixel depth tests.
+        boolean spans = x1 - x0 > 24 && (x1 - x0) * (y1 - y0) > -2 * area;
+        double ab = bx / by, ad = dx / dy, bd = (dx1 - bx1) / (dy1 - by1);
         for (int y = y0; y <= y1; y++) {
-            double u = ((x0 - a.x) * dy - (y - a.y) * dx) / area;
-            double v = ((y - a.y) * bx - (x0 - a.x) * by) / area;
-            int p = y * width + x0;
-            for (int x = x0; x <= x1; x++, p++, u += uStep, v += vStep) {
+            int start = x0, end = x1;
+            if (spans) {
+                double lo = Double.POSITIVE_INFINITY, hi = Double.NEGATIVE_INFINITY;
+                if (by != 0 && y >= Math.min(ay, by1) && y <= Math.max(ay, by1)) {
+                    lo = hi = ax + (y - ay) * ab;
+                }
+                if (dy != 0 && y >= Math.min(ay, dy1) && y <= Math.max(ay, dy1)) {
+                    double edge = ax + (y - ay) * ad;
+                    lo = Math.min(lo, edge);
+                    hi = Math.max(hi, edge);
+                }
+                if (by1 != dy1 && y >= Math.min(by1, dy1) && y <= Math.max(by1, dy1)) {
+                    double edge = bx1 + (y - by1) * bd;
+                    lo = Math.min(lo, edge);
+                    hi = Math.max(hi, edge);
+                }
+                start = Math.max(x0, (int) Math.floor(lo));
+                end = Math.min(x1, (int) Math.ceil(hi));
+            }
+            double u = ((start - ax) * dy - (y - ay) * dx) / area;
+            double v = ((y - ay) * bx - (start - ax) * by) / area;
+            int p = y * width + start;
+            for (int x = start; x <= end; x++, p++, u += uStep, v += vStep) {
                 if (u < -1e-7 || v < -1e-7 || u + v > 1.0000001) {
                     continue;
                 }
-                float z = (float) (a.z + dz1 * u + dz2 * v);
+                float z = (float) (az + dz1 * u + dz2 * v);
                 if (z >= depth[p]) {
                     depth[p] = z;
                     pixels[p] = color;

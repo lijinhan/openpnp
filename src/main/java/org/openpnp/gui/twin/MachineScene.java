@@ -271,13 +271,14 @@ public final class MachineScene extends JPanel {
     }
 
     private void floor(Graphics2D g) {
+        double floor = CadAssembly.INSTANCE == null ? -68 : -148;
         g.setStroke(new BasicStroke(0.65f));
         for (int i = 0; i <= 16; i++) {
             g.setColor(new Color(0xebf0f1));
             int v = -150 + i * 50;
-            line(g, project(v, -100, -68), project(v, 650, -68));
+            line(g, project(v, -100, floor), project(v, 650, floor));
             if (i < 16) {
-                line(g, project(-150, v + 50, -68), project(650, v + 50, -68));
+                line(g, project(-150, v + 50, floor), project(650, v + 50, floor));
             }
         }
         // Translucent contact shadows on the floor, behind the depth-tested model.
@@ -287,7 +288,7 @@ public final class MachineScene extends JPanel {
             Path2D shape = new Path2D.Double();
             for (int i = 0; i < 4; i++) {
                 Point p = project(i == 0 || i == 3 ? -65 - spread : 537 + spread,
-                        i < 2 ? 2 - spread : 554 + spread, -68);
+                        i < 2 ? 2 - spread : 554 + spread, floor);
                 if (i == 0) {
                     shape.moveTo(p.x, p.y);
                 }
@@ -299,9 +300,9 @@ public final class MachineScene extends JPanel {
             g.fill(shape);
         }
         for (int i : new int[] { -1, 1 }) {
-            for (int y : new int[] { -17, 540 }) {
-                Point p = project(MachineSceneModel.CX + i * 290, y, -67);
-                Point edge = project(MachineSceneModel.CX + i * 290 + 45, y, -67);
+            for (int y : new int[] { -42, 548 }) {
+                Point p = project(MachineSceneModel.CX + i * 290, y, floor + 1);
+                Point edge = project(MachineSceneModel.CX + i * 290 + 45, y, floor + 1);
                 double radius = Math.hypot(p.x - edge.x, p.y - edge.y);
                 for (int j = 0; j < 7; j++) {
                     double a = radius * (1 - j * 0.09);

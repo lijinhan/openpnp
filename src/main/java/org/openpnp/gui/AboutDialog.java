@@ -19,6 +19,8 @@
 
 package org.openpnp.gui;
 
+import static org.openpnp.Translations.getStringOrDefault;
+
 import java.awt.BorderLayout;
 import java.awt.Component;
 import java.awt.FlowLayout;
@@ -69,14 +71,14 @@ public class AboutDialog extends JDialog {
     }
 
     private void createUi() {
-        setTitle(String.format("About OpenPnP %s", Main.getVersionString()));
+        setTitle(String.format(getStringOrDefault("Studio.UI.About", "About OpenPnP %s"), Main.getVersionString()));
         setDefaultCloseOperation(JDialog.DISPOSE_ON_CLOSE);
         setBounds(100, 100, 347, 360);
         getContentPane().setLayout(new BorderLayout());
         JPanel buttonPane = new JPanel();
         buttonPane.setLayout(new FlowLayout(FlowLayout.RIGHT));
         getContentPane().add(buttonPane, BorderLayout.SOUTH);
-        JButton okButton = new JButton("OK");
+        JButton okButton = new JButton(getStringOrDefault("Studio.UI.OK", "OK"));
         okButton.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent arg0) {
                 setVisible(false);
@@ -106,9 +108,9 @@ public class AboutDialog extends JDialog {
         contentPanel.add(tabbedPane);
 
         releaseNotes = new MarkupTextPane();
-        tabbedPane.addTab("Release Notes", null, releaseNotes, null);
+        tabbedPane.addTab(getStringOrDefault("Studio.UI.ReleaseNotes", "Release Notes"), null, releaseNotes, null);
 
         credits = new MarkupTextPane();
-        tabbedPane.addTab("Credits", null, credits, null);
+        tabbedPane.addTab(getStringOrDefault("Studio.UI.Credits", "Credits"), null, credits, null);
     }
 }

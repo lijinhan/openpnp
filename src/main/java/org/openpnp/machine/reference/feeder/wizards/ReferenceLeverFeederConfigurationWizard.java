@@ -19,6 +19,8 @@
 
 package org.openpnp.machine.reference.feeder.wizards;
 
+import static org.openpnp.Translations.getStringOrDefault;
+
 import java.awt.Color;
 import java.awt.Component;
 import java.awt.Dimension;
@@ -121,7 +123,7 @@ public class ReferenceLeverFeederConfigurationWizard
         panelFields.setLayout(new BoxLayout(panelFields, BoxLayout.Y_AXIS));
 
         panelGeneral = new JPanel();
-        panelGeneral.setBorder(new TitledBorder(null, "General Settings", TitledBorder.LEADING,
+        panelGeneral.setBorder(new TitledBorder(null, getStringOrDefault("Studio.UI.GeneralSettings", "General Settings"), TitledBorder.LEADING,
                 TitledBorder.TOP, null, null));
 
         panelFields.add(panelGeneral);
@@ -135,28 +137,28 @@ public class ReferenceLeverFeederConfigurationWizard
                         FormSpecs.RELATED_GAP_ROWSPEC, FormSpecs.DEFAULT_ROWSPEC,
                         FormSpecs.RELATED_GAP_ROWSPEC, FormSpecs.DEFAULT_ROWSPEC,}));
 
-        lblPartPitch = new JLabel("Part Pitch");
+        lblPartPitch = new JLabel(getStringOrDefault("Studio.UI.PartPitch", "Part Pitch"));
         panelGeneral.add(lblPartPitch, "2, 2, right, default");
 
         textFieldPartPitch = new JTextField();
         panelGeneral.add(textFieldPartPitch, "4, 2");
         textFieldPartPitch.setColumns(5);
 
-        lblFeedRate = new JLabel("Feed Speed %");
+        lblFeedRate = new JLabel(getStringOrDefault("Studio.UI.FeedSpeed", "Feed Speed %"));
         panelGeneral.add(lblFeedRate, "2, 4");
 
         textFieldFeedRate = new JTextField();
         panelGeneral.add(textFieldFeedRate, "4, 4");
         textFieldFeedRate.setColumns(5);
 
-        lblActuatorId = new JLabel("Actuator Name");
+        lblActuatorId = new JLabel(getStringOrDefault("Studio.UI.ActuatorName", "Actuator Name"));
         panelGeneral.add(lblActuatorId, "2, 6, right, default");
 
         textFieldActuatorId = new JTextField();
         panelGeneral.add(textFieldActuatorId, "4, 6");
         textFieldActuatorId.setColumns(5);
 
-        lblPeelOffActuatorId = new JLabel("Peel Off Actuator Name");
+        lblPeelOffActuatorId = new JLabel(getStringOrDefault("Studio.UI.PeelOffActuatorName", "Peel Off Actuator Name"));
         panelGeneral.add(lblPeelOffActuatorId, "6, 6, right, default");
 
         textFieldPeelOffActuatorId = new JTextField();
@@ -165,7 +167,7 @@ public class ReferenceLeverFeederConfigurationWizard
 
         panelLocations = new JPanel();
         panelFields.add(panelLocations);
-        panelLocations.setBorder(new TitledBorder(null, "Locations", TitledBorder.LEADING,
+        panelLocations.setBorder(new TitledBorder(null, getStringOrDefault("Studio.UI.Locations", "Locations"), TitledBorder.LEADING,
                 TitledBorder.TOP, null, null));
         panelLocations.setLayout(new FormLayout(new ColumnSpec[] {
                 FormSpecs.RELATED_GAP_COLSPEC,
@@ -199,7 +201,7 @@ public class ReferenceLeverFeederConfigurationWizard
         JLabel lblZ = new JLabel("Z");
         panelLocations.add(lblZ, "8, 4");
 
-        JLabel lblFeedStartLocation = new JLabel("Feed Start Location");
+        JLabel lblFeedStartLocation = new JLabel(getStringOrDefault("Studio.UI.FeedStartLocation", "Feed Start Location"));
         panelLocations.add(lblFeedStartLocation, "2, 6, right, default");
 
         textFieldFeedStartX = new JTextField();
@@ -218,7 +220,7 @@ public class ReferenceLeverFeederConfigurationWizard
                 textFieldFeedStartY, textFieldFeedStartZ, null);
         panelLocations.add(locationButtonsPanelFeedStart, "10, 6");
 
-        JLabel lblFeedEndLocation = new JLabel("Feed End Location");
+        JLabel lblFeedEndLocation = new JLabel(getStringOrDefault("Studio.UI.FeedEndLocation", "Feed End Location"));
         panelLocations.add(lblFeedEndLocation, "2, 8, right, default");
 
         textFieldFeedEndX = new JTextField();
@@ -239,7 +241,7 @@ public class ReferenceLeverFeederConfigurationWizard
         
         //
         panelVision = new JPanel();
-        panelVision.setBorder(new TitledBorder(null, "Vision", TitledBorder.LEADING,
+        panelVision.setBorder(new TitledBorder(null, getStringOrDefault("Studio.UI.Vision", "Vision"), TitledBorder.LEADING,
                 TitledBorder.TOP, null, null));
         panelFields.add(panelVision);
         panelVision.setLayout(new BoxLayout(panelVision, BoxLayout.Y_AXIS));
@@ -249,7 +251,7 @@ public class ReferenceLeverFeederConfigurationWizard
         fl_panelVisionEnabled.setAlignment(FlowLayout.LEFT);
         panelVision.add(panelVisionEnabled);
 
-        chckbxVisionEnabled = new JCheckBox("Vision Enabled?");
+        chckbxVisionEnabled = new JCheckBox(getStringOrDefault("Studio.UI.VisionEnabled", "Vision Enabled?"));
         panelVisionEnabled.add(chckbxVisionEnabled);
 
         separator = new JSeparator();
@@ -264,7 +266,7 @@ public class ReferenceLeverFeederConfigurationWizard
 
         panelTemplate = new JPanel();
         panelTemplate.setBorder(new TitledBorder(null,
-                "Template Image", TitledBorder.LEADING, TitledBorder.TOP, null));
+                getStringOrDefault("Studio.UI.TemplateImage", "Template Image"), TitledBorder.LEADING, TitledBorder.TOP, null));
         panelVisionTemplateAndAoe.add(panelTemplate, "2, 2, center, fill");
         panelTemplate.setLayout(new BoxLayout(panelTemplate, BoxLayout.Y_AXIS));
 
@@ -289,7 +291,7 @@ public class ReferenceLeverFeederConfigurationWizard
         panel.add(btnCancelChangeTemplateImage);
 
         panelAoE = new JPanel();
-        panelAoE.setBorder(new TitledBorder(null, "Area of Interest", TitledBorder.LEADING,
+        panelAoE.setBorder(new TitledBorder(null, getStringOrDefault("Studio.UI.AreaOfInterest", "Area of Interest"), TitledBorder.LEADING,
                 TitledBorder.TOP, null, null));
         panelVisionTemplateAndAoe.add(panelAoE, "4, 2, fill, fill");
         panelAoE.setLayout(new FormLayout(
@@ -313,10 +315,10 @@ public class ReferenceLeverFeederConfigurationWizard
         lblY_1 = new JLabel("Y");
         panelAoE.add(lblY_1, "4, 2");
 
-        lblWidth = new JLabel("Width");
+        lblWidth = new JLabel(getStringOrDefault("Studio.UI.Width", "Width"));
         panelAoE.add(lblWidth, "6, 2");
 
-        lblHeight = new JLabel("Height");
+        lblHeight = new JLabel(getStringOrDefault("Studio.UI.Height", "Height"));
         panelAoE.add(lblHeight, "8, 2");
 
         textFieldAoiX = new JTextField();
@@ -335,18 +337,18 @@ public class ReferenceLeverFeederConfigurationWizard
         panelAoE.add(textFieldAoiHeight, "8, 4, fill, default");
         textFieldAoiHeight.setColumns(5);
 
-        btnChangeAoi = new JButton("Change");
+        btnChangeAoi = new JButton(getStringOrDefault("Studio.UI.Change", "Change"));
         btnChangeAoi.setAction(selectAoiAction);
         panelAoE.add(btnChangeAoi, "10, 4");
 
-        btnCancelChangeAoi = new JButton("Cancel");
+        btnCancelChangeAoi = new JButton(getStringOrDefault("Studio.UI.Cancel", "Cancel"));
         btnCancelChangeAoi.setAction(cancelSelectAoiAction);
         panelAoE.add(btnCancelChangeAoi, "12, 4");
 
         cancelSelectTemplateImageAction.setEnabled(false);
         cancelSelectAoiAction.setEnabled(false);
 
-        btnResetVisionOffsets = new JButton("Reset offsets");
+        btnResetVisionOffsets = new JButton(getStringOrDefault("Studio.UI.ResetOffsets", "Reset offsets"));
         btnResetVisionOffsets.setAction(resetVisionOffsets);
         panelAoE.add(btnResetVisionOffsets, "12, 10");
 
@@ -415,7 +417,7 @@ public class ReferenceLeverFeederConfigurationWizard
     }
 
     @SuppressWarnings("serial")
-    private Action selectTemplateImageAction = new AbstractAction("Select") {
+    private Action selectTemplateImageAction = new AbstractAction(getStringOrDefault("Studio.UI.Select", "Select")) {
         @Override
         public void actionPerformed(ActionEvent arg0) {
             UiUtils.messageBoxOnException(() -> {
@@ -441,7 +443,7 @@ public class ReferenceLeverFeederConfigurationWizard
     };
 
     @SuppressWarnings("serial")
-    private Action confirmSelectTemplateImageAction = new AbstractAction("Confirm") {
+    private Action confirmSelectTemplateImageAction = new AbstractAction(getStringOrDefault("Studio.UI.Confirm", "Confirm")) {
         @Override
         public void actionPerformed(ActionEvent arg0) {
             UiUtils.messageBoxOnException(() -> {
@@ -466,7 +468,7 @@ public class ReferenceLeverFeederConfigurationWizard
     };
 
     @SuppressWarnings("serial")
-    private Action cancelSelectTemplateImageAction = new AbstractAction("Cancel") {
+    private Action cancelSelectTemplateImageAction = new AbstractAction(getStringOrDefault("Studio.UI.Cancel", "Cancel")) {
         @Override
         public void actionPerformed(ActionEvent arg0) {
             UiUtils.messageBoxOnException(() -> {
@@ -482,7 +484,7 @@ public class ReferenceLeverFeederConfigurationWizard
     };
 
     @SuppressWarnings("serial")
-    private Action selectAoiAction = new AbstractAction("Select") {
+    private Action selectAoiAction = new AbstractAction(getStringOrDefault("Studio.UI.Select", "Select")) {
         @Override
         public void actionPerformed(ActionEvent arg0) {
             UiUtils.messageBoxOnException(() -> {
@@ -506,7 +508,7 @@ public class ReferenceLeverFeederConfigurationWizard
     };
 
     @SuppressWarnings("serial")
-    private Action confirmSelectAoiAction = new AbstractAction("Confirm") {
+    private Action confirmSelectAoiAction = new AbstractAction(getStringOrDefault("Studio.UI.Confirm", "Confirm")) {
         @Override
         public void actionPerformed(ActionEvent arg0) {
             UiUtils.messageBoxOnException(() -> {
@@ -532,7 +534,7 @@ public class ReferenceLeverFeederConfigurationWizard
     };
 
     @SuppressWarnings("serial")
-    private Action cancelSelectAoiAction = new AbstractAction("Cancel") {
+    private Action cancelSelectAoiAction = new AbstractAction(getStringOrDefault("Studio.UI.Cancel", "Cancel")) {
         @Override
         public void actionPerformed(ActionEvent arg0) {
             UiUtils.messageBoxOnException(() -> {
@@ -550,7 +552,7 @@ public class ReferenceLeverFeederConfigurationWizard
     };
 
     @SuppressWarnings("serial")
-    private Action resetVisionOffsets = new AbstractAction("Reset vision offsets") {
+    private Action resetVisionOffsets = new AbstractAction(getStringOrDefault("Studio.UI.ResetVisionOffsets", "Reset vision offsets")) {
         @Override
         public void actionPerformed(ActionEvent arg0) {
             UiUtils.messageBoxOnException(() -> {

@@ -22,6 +22,8 @@
 
 package org.openpnp.machine.reference.feeder.wizards;
 
+import static org.openpnp.Translations.getStringOrDefault;
+
 import java.awt.event.ActionEvent;
 import java.awt.event.ItemEvent;
 import java.awt.event.ItemListener;
@@ -114,7 +116,7 @@ public class BlindsFeederArrayConfigurationWizard extends AbstractConfigurationW
 
         panelArray = new JPanel();
         contentPanel.add(panelArray);
-        panelArray.setBorder(new TitledBorder(null, "Array", TitledBorder.LEADING,
+        panelArray.setBorder(new TitledBorder(null, getStringOrDefault("Studio.UI.Array", "Array"), TitledBorder.LEADING,
                 TitledBorder.TOP, null, null));
         panelArray.setLayout(new FormLayout(new ColumnSpec[] {
                 FormSpecs.RELATED_GAP_COLSPEC,
@@ -133,7 +135,7 @@ public class BlindsFeederArrayConfigurationWizard extends AbstractConfigurationW
                         FormSpecs.RELATED_GAP_ROWSPEC,
                         RowSpec.decode("max(16dlu;min)"),}));
 
-        lblGroupName = new JLabel("Feeder Group Name");
+        lblGroupName = new JLabel(getStringOrDefault("Studio.UI.FeederGroupName", "Feeder Group Name"));
         panelArray.add(lblGroupName, "2, 2, right, default");
         feederGroupName = new JComboBox(blindsFeederGroupNames.toArray());
         feederGroupName.setEditable(true);
@@ -148,7 +150,7 @@ public class BlindsFeederArrayConfigurationWizard extends AbstractConfigurationW
 
         panelLocations = new JPanel();
         contentPanel.add(panelLocations);
-        panelLocations.setBorder(new TitledBorder(null, "Locations", TitledBorder.LEADING,
+        panelLocations.setBorder(new TitledBorder(null, getStringOrDefault("Studio.UI.Locations", "Locations"), TitledBorder.LEADING,
                 TitledBorder.TOP, null, null));
         panelLocations.setLayout(new FormLayout(new ColumnSpec[] {
                 FormSpecs.RELATED_GAP_COLSPEC,
@@ -184,9 +186,9 @@ public class BlindsFeederArrayConfigurationWizard extends AbstractConfigurationW
         JLabel lblY = new JLabel("Y");
         panelLocations.add(lblY, "6, 4, center, default");
 
-        JLabel lblFiducial1Location = new JLabel("Fiducial 1");
+        JLabel lblFiducial1Location = new JLabel(getStringOrDefault("Studio.UI.Fiducial1", "Fiducial 1"));
         lblFiducial1Location.setToolTipText(
-                "The location of the first diamond shaped fiducial (marked by a square besides it).");
+                getStringOrDefault("Studio.UI.TheLocationOfTheFirst", "The location of the first diamond shaped fiducial (marked by a square besides it)."));
         panelLocations.add(lblFiducial1Location, "2, 6, right, default");
 
         textFieldFiducial1X = new JTextField();
@@ -202,9 +204,9 @@ public class BlindsFeederArrayConfigurationWizard extends AbstractConfigurationW
                 textFieldFiducial1Y, null, null);
         panelLocations.add(locationButtonsPanelFiducial1, "10, 6");
 
-        JLabel lblFiducial2Location = new JLabel("Fiducial 2");
+        JLabel lblFiducial2Location = new JLabel(getStringOrDefault("Studio.UI.Fiducial2", "Fiducial 2"));
         lblFiducial2Location.setToolTipText(
-                "The location of the second diamond shaped fiducial counter-clockwise from the first.");
+                getStringOrDefault("Studio.UI.TheLocationOfTheSecond", "The location of the second diamond shaped fiducial counter-clockwise from the first."));
         panelLocations.add(lblFiducial2Location, "2, 8, right, default");
 
         textFieldFiducial2X = new JTextField();
@@ -220,8 +222,8 @@ public class BlindsFeederArrayConfigurationWizard extends AbstractConfigurationW
                 textFieldFiducial2Y, null, null);
         panelLocations.add(locationButtonsPanelFiducial2, "10, 8");
 
-        lblFiducial3Location = new JLabel("Fiducial 3");
-        lblFiducial3Location.setToolTipText("The location of the third diamond shaped fiducial counter-clockwise from the first.");
+        lblFiducial3Location = new JLabel(getStringOrDefault("Studio.UI.Fiducial3", "Fiducial 3"));
+        lblFiducial3Location.setToolTipText(getStringOrDefault("Studio.UI.TheLocationOfTheThird", "The location of the third diamond shaped fiducial counter-clockwise from the first."));
         panelLocations.add(lblFiducial3Location, "2, 10, right, default");
 
         textFieldFiducial3X = new JTextField();
@@ -236,8 +238,8 @@ public class BlindsFeederArrayConfigurationWizard extends AbstractConfigurationW
                 textFieldFiducial3Y, null, null);
         panelLocations.add(locationButtonsPanelFiducial3, "10, 10");
 
-        lblNormalize = new JLabel("Normalize");
-        lblNormalize.setToolTipText("<html>\r\nNormalize the fiducial distances and shear to the theoretically correct <br />\r\nvalues (whole millimeter square grid). This means you trust the mechanics  <br />\r\nof your machine and of your 3D printer over the computer vision fiducial fixes.  <br />\r\nOverall absolute position and angle are still determined by vision. \r\n</html>");
+        lblNormalize = new JLabel(getStringOrDefault("Studio.UI.Normalize", "Normalize"));
+        lblNormalize.setToolTipText(getStringOrDefault("Studio.UI.NormalizeTheFiducialDistancesAnd", "<html>\r\nNormalize the fiducial distances and shear to the theoretically correct <br />\r\nvalues (whole millimeter square grid). This means you trust the mechanics  <br />\r\nof your machine and of your 3D printer over the computer vision fiducial fixes.  <br />\r\nOverall absolute position and angle are still determined by vision. \r\n</html>"));
         panelLocations.add(lblNormalize, "2, 12, right, default");
 
         chckbxNormalize = new JCheckBox("");
@@ -248,7 +250,7 @@ public class BlindsFeederArrayConfigurationWizard extends AbstractConfigurationW
         panelLocations.add(btnCalibrateFiducials, "10, 12");
 
         JPanel panelVision = new JPanel();
-        panelVision.setBorder(new TitledBorder(null, "Vision Settings", TitledBorder.LEADING, TitledBorder.TOP,
+        panelVision.setBorder(new TitledBorder(null, getStringOrDefault("Studio.UI.VisionSettings", "Vision Settings"), TitledBorder.LEADING, TitledBorder.TOP,
                 null, null));
         contentPanel.add(panelVision);
         panelVision.setLayout(new FormLayout(new ColumnSpec[] {
@@ -278,8 +280,8 @@ public class BlindsFeederArrayConfigurationWizard extends AbstractConfigurationW
                         FormSpecs.RELATED_GAP_ROWSPEC,
                         FormSpecs.DEFAULT_ROWSPEC,}));
 
-        lblUseVision = new JLabel("Use Fiducial Vision?");
-        lblUseVision.setToolTipText("<html><p>Use vision for fiducial calibration when the feeder is first used. </p>\r\n<p>Even if fiducial vision is disabled, vision will still be used for setup and <br />\r\ncover open checking</p><html>");
+        lblUseVision = new JLabel(getStringOrDefault("Studio.UI.UseFiducialVision", "Use Fiducial Vision?"));
+        lblUseVision.setToolTipText(getStringOrDefault("Studio.UI.UseVisionForFiducialCalibration", "<html><p>Use vision for fiducial calibration when the feeder is first used. </p>\r\n<p>Even if fiducial vision is disabled, vision will still be used for setup and <br />\r\ncover open checking</p><html>"));
         panelVision.add(lblUseVision, "2, 2, right, default");
 
         JButton btnEditPipeline = new JButton(editPipelineAction);
@@ -287,7 +289,7 @@ public class BlindsFeederArrayConfigurationWizard extends AbstractConfigurationW
         chckbxUseVision = new JCheckBox("");
         panelVision.add(chckbxUseVision, "4, 2");
 
-        lblOcrAction = new JLabel("OCR Action");
+        lblOcrAction = new JLabel(getStringOrDefault("Studio.UI.OCRAction", "OCR Action"));
         panelVision.add(lblOcrAction, "2, 4, right, default");
 
         ocrAction = new JComboBox(BlindsFeeder.OcrAction.values());
@@ -306,26 +308,26 @@ public class BlindsFeederArrayConfigurationWizard extends AbstractConfigurationW
         btnSetOcrSettings = new JButton(setOcrSettingsToAllAction);
         panelVision.add(btnSetOcrSettings, "8, 4");
 
-        lblOcrTextOrientation = new JLabel("OCR Text Orientation");
+        lblOcrTextOrientation = new JLabel(getStringOrDefault("Studio.UI.OCRTextOrientation", "OCR Text Orientation"));
         panelVision.add(lblOcrTextOrientation, "2, 6, right, default");
 
         ocrTextOrientation = new JComboBox(BlindsFeeder.OcrTextOrientation.values());
         panelVision.add(ocrTextOrientation, "4, 6, fill, default");
 
-        lblOcrMargin = new JLabel("OCR Margin");
-        lblOcrMargin.setToolTipText("<html>Size of the margin where the OCR/Barcode labels are attached.<br/>When a negative value is given, the labels are assumed to be located at the end of the feeder.");
+        lblOcrMargin = new JLabel(getStringOrDefault("Studio.UI.OCRMargin", "OCR Margin"));
+        lblOcrMargin.setToolTipText(getStringOrDefault("Studio.UI.SizeOfTheMarginWhere", "<html>Size of the margin where the OCR/Barcode labels are attached.<br/>When a negative value is given, the labels are assumed to be located at the end of the feeder."));
         panelVision.add(lblOcrMargin, "6, 6, right, default");
 
         ocrMargin = new JTextField();
         panelVision.add(ocrMargin, "8, 6, fill, default");
         ocrMargin.setColumns(10);
-        lblOcrFontName = new JLabel("OCR Font");
+        lblOcrFontName = new JLabel(getStringOrDefault("Studio.UI.OCRFont", "OCR Font"));
         panelVision.add(lblOcrFontName, "2, 8, right, default");
         ocrFontName = new JComboBox(fontList.toArray());
-        lblOcrFontName.setToolTipText("<html>Name of the OCR font to be recognized or [Barcode].<br/>\r\nMonospace fonts work much better, allow lower resolution and therefore faster <br/>\r\noperation. Use a font where all the used characters are easily distinguishable.<br/>\r\nFonts with clear separation between glyphs are much preferred.</html>");
+        lblOcrFontName.setToolTipText(getStringOrDefault("Studio.UI.NameOfTheOCRFont", "<html>Name of the OCR font to be recognized or [Barcode].<br/>\r\nMonospace fonts work much better, allow lower resolution and therefore faster <br/>\r\noperation. Use a font where all the used characters are easily distinguishable.<br/>\r\nFonts with clear separation between glyphs are much preferred.</html>"));
         panelVision.add(ocrFontName, "4, 8, fill, default");
 
-        lblFontSizept = new JLabel("Font Size [pt]");
+        lblFontSizept = new JLabel(getStringOrDefault("Studio.UI.FontSizePt", "Font Size [pt]"));
         panelVision.add(lblFontSizept, "6, 8, right, default");
 
         ocrFontSizePt = new JTextField();
@@ -338,7 +340,7 @@ public class BlindsFeederArrayConfigurationWizard extends AbstractConfigurationW
         panelVision.add(btnResetPipeline, "4, 12");
 
         btnPipelineToAllFeeders = new JButton(setPipelineToAllAction);
-        btnPipelineToAllFeeders.setText("Set Pipeline to all");
+        btnPipelineToAllFeeders.setText(getStringOrDefault("Studio.UI.SetPipelineToAll", "Set Pipeline to all"));
         panelVision.add(btnPipelineToAllFeeders, "8, 12");
 
     }
@@ -405,10 +407,10 @@ public class BlindsFeederArrayConfigurationWizard extends AbstractConfigurationW
     }
 
     private Action extract3DPrintingAction =
-            new AbstractAction("Extract 3D-Printing Files", Icons.openSCadIcon) {
+            new AbstractAction(getStringOrDefault("Studio.UI.Extract3DPrintingFiles", "Extract 3D-Printing Files"), Icons.openSCadIcon) {
         {
             putValue(Action.SHORT_DESCRIPTION,
-                    "Extract OpenSCAD files to generate models for 3D-printing the BlindsFeeders.");
+                    getStringOrDefault("Studio.UI.ExtractOpenSCADFilesToGenerate", "Extract OpenSCAD files to generate models for 3D-printing the BlindsFeeders."));
         }
 
         @Override
@@ -448,10 +450,10 @@ public class BlindsFeederArrayConfigurationWizard extends AbstractConfigurationW
     };
 
     private Action calibrateFiducialsAction =
-            new AbstractAction("Calibrate Fiducials") {
+            new AbstractAction(getStringOrDefault("Studio.UI.CalibrateFiducials", "Calibrate Fiducials")) {
         {
             putValue(Action.SHORT_DESCRIPTION,
-                    "Calibrate the fiducials to redetermine their precise locations.");
+                    getStringOrDefault("Studio.UI.CalibrateTheFiducialsToRedetermine", "Calibrate the fiducials to redetermine their precise locations."));
         }
 
         @Override
@@ -462,10 +464,10 @@ public class BlindsFeederArrayConfigurationWizard extends AbstractConfigurationW
     };
 
     private Action editPipelineAction =
-            new AbstractAction("Edit Pipeline") {
+            new AbstractAction(getStringOrDefault("Studio.UI.EditPipeline", "Edit Pipeline")) {
         {
             putValue(Action.SHORT_DESCRIPTION,
-                    "Edit the Pipeline to be used for all vision operations of this feeder.");
+                    getStringOrDefault("Studio.UI.EditThePipelineToBe", "Edit the Pipeline to be used for all vision operations of this feeder."));
         }
 
         @Override
@@ -477,10 +479,10 @@ public class BlindsFeederArrayConfigurationWizard extends AbstractConfigurationW
     };
 
     private Action resetPipelineAction =
-            new AbstractAction("Reset Pipeline") {
+            new AbstractAction(getStringOrDefault("Studio.UI.ResetPipeline", "Reset Pipeline")) {
         {
             putValue(Action.SHORT_DESCRIPTION,
-                    "Reset the Pipeline for this feeder to the OpenPNP standard.");
+                    getStringOrDefault("Studio.UI.ResetThePipelineForThis", "Reset the Pipeline for this feeder to the OpenPNP standard."));
         }
 
         @Override
@@ -492,10 +494,10 @@ public class BlindsFeederArrayConfigurationWizard extends AbstractConfigurationW
     };
 
     private Action setOcrSettingsToAllAction =
-            new AbstractAction("Set OCR Settings to all") {
+            new AbstractAction(getStringOrDefault("Studio.UI.SetOCRSettingsToAll", "Set OCR Settings to all")) {
         {
             putValue(Action.SHORT_DESCRIPTION,
-                    "Set these OCR settings to all the BlindsFeeders on the machine.");
+                    getStringOrDefault("Studio.UI.SetTheseOCRSettingsTo", "Set these OCR settings to all the BlindsFeeders on the machine."));
         }
 
         @Override
@@ -514,10 +516,10 @@ public class BlindsFeederArrayConfigurationWizard extends AbstractConfigurationW
     };
 
     private Action setPipelineToAllAction =
-            new AbstractAction("Set Pipeline to all") {
+            new AbstractAction(getStringOrDefault("Studio.UI.SetPipelineToAll", "Set Pipeline to all")) {
         {
             putValue(Action.SHORT_DESCRIPTION,
-                    "Set this pipeline to all the BlindsFeeders on the machine.");
+                    getStringOrDefault("Studio.UI.SetThisPipelineToAll", "Set this pipeline to all the BlindsFeeders on the machine."));
         }
 
         @Override

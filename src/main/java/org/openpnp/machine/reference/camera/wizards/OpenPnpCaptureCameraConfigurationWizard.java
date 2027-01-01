@@ -19,6 +19,8 @@
 
 package org.openpnp.machine.reference.camera.wizards;
 
+import static org.openpnp.Translations.getStringOrDefault;
+
 import java.awt.Cursor;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
@@ -331,7 +333,7 @@ public class OpenPnpCaptureCameraConfigurationWizard extends AbstractConfigurati
         brightnessAuto = new JCheckBox("");
         panelProperties.add(brightnessAuto, "4, 4, center, default");
 
-        brightnessMin = new JLabel("min");
+        brightnessMin = new JLabel(getStringOrDefault("Studio.UI.Min", "min"));
         panelProperties.add(brightnessMin, "8, 4");
 
         brightnessSlider = new JSlider();
@@ -344,10 +346,10 @@ public class OpenPnpCaptureCameraConfigurationWizard extends AbstractConfigurati
         brightnessValue.setColumns(5);
         panelProperties.add(brightnessValue, "14, 4, center, default");
 
-        brightnessMax = new JLabel("max");
+        brightnessMax = new JLabel(getStringOrDefault("Studio.UI.Max", "max"));
         panelProperties.add(brightnessMax, "18, 4");
 
-        brightnessDefault = new JLabel("def");
+        brightnessDefault = new JLabel(getStringOrDefault("Studio.UI.Def", "def"));
         panelProperties.add(brightnessDefault, "22, 4");
         
         backLightCompensation = new JLabel(Translations.getString("OpenPnpCaptureCameraConfigurationWizard.PropertiesPanel.BacklightCompensationLabel.text")); //$NON-NLS-1$
@@ -356,7 +358,7 @@ public class OpenPnpCaptureCameraConfigurationWizard extends AbstractConfigurati
         backLightCompensationAuto = new JCheckBox("");
         panelProperties.add(backLightCompensationAuto, "4, 6, center, default");
         
-        backLightCompensationMin = new JLabel("min");
+        backLightCompensationMin = new JLabel(getStringOrDefault("Studio.UI.Min", "min"));
         panelProperties.add(backLightCompensationMin, "8, 6");
         
         backLightCompensationSlider = new JSlider();
@@ -369,10 +371,10 @@ public class OpenPnpCaptureCameraConfigurationWizard extends AbstractConfigurati
         backLightCompensationValue.setColumns(5);
         panelProperties.add(backLightCompensationValue, "14, 6, center, default");
         
-        backLightCompensationMax = new JLabel("max");
+        backLightCompensationMax = new JLabel(getStringOrDefault("Studio.UI.Max", "max"));
         panelProperties.add(backLightCompensationMax, "18, 6");
         
-        backLightCompensationDefault = new JLabel("def");
+        backLightCompensationDefault = new JLabel(getStringOrDefault("Studio.UI.Def", "def"));
         panelProperties.add(backLightCompensationDefault, "22, 6");
 
         contrast = new JLabel(Translations.getString("OpenPnpCaptureCameraConfigurationWizard.PropertiesPanel.ContrastLabel.text")); //$NON-NLS-1$
@@ -381,7 +383,7 @@ public class OpenPnpCaptureCameraConfigurationWizard extends AbstractConfigurati
         contrastAuto = new JCheckBox("");
         panelProperties.add(contrastAuto, "4, 8, center, default");
 
-        contrastMin = new JLabel("min");
+        contrastMin = new JLabel(getStringOrDefault("Studio.UI.Min", "min"));
         panelProperties.add(contrastMin, "8, 8");
 
         contrastSlider = new JSlider();
@@ -394,10 +396,10 @@ public class OpenPnpCaptureCameraConfigurationWizard extends AbstractConfigurati
         contrastValue.setColumns(5);
         panelProperties.add(contrastValue, "14, 8, center, default");
 
-        contrastMax = new JLabel("max");
+        contrastMax = new JLabel(getStringOrDefault("Studio.UI.Max", "max"));
         panelProperties.add(contrastMax, "18, 8");
 
-        contrastDefault = new JLabel("def");
+        contrastDefault = new JLabel(getStringOrDefault("Studio.UI.Def", "def"));
         panelProperties.add(contrastDefault, "22, 8");
 
         exposure = new JLabel(Translations.getString("OpenPnpCaptureCameraConfigurationWizard.PropertiesPanel.ExposureLabel.text")); //$NON-NLS-1$
@@ -406,7 +408,7 @@ public class OpenPnpCaptureCameraConfigurationWizard extends AbstractConfigurati
         exposureAuto = new JCheckBox("");
         panelProperties.add(exposureAuto, "4, 10, center, default");
 
-        exposureMin = new JLabel("min");
+        exposureMin = new JLabel(getStringOrDefault("Studio.UI.Min", "min"));
         panelProperties.add(exposureMin, "8, 10, center, default");
 
         exposureSlider = new JSlider();
@@ -419,16 +421,16 @@ public class OpenPnpCaptureCameraConfigurationWizard extends AbstractConfigurati
         panelProperties.add(exposureValue, "14, 10, center, default");
         exposureValue.setColumns(5);
 
-        exposureMax = new JLabel("max");
+        exposureMax = new JLabel(getStringOrDefault("Studio.UI.Max", "max"));
         panelProperties.add(exposureMax, "18, 10, center, default");
 
-        exposureDefault = new JLabel("def");
+        exposureDefault = new JLabel(getStringOrDefault("Studio.UI.Def", "def"));
         panelProperties.add(exposureDefault, "22, 10");
 
-        focusDefault = new JLabel("def");
+        focusDefault = new JLabel(getStringOrDefault("Studio.UI.Def", "def"));
         panelProperties.add(focusDefault, "22, 12");
 
-        gainDefault = new JLabel("def");
+        gainDefault = new JLabel(getStringOrDefault("Studio.UI.Def", "def"));
         panelProperties.add(gainDefault, "22, 14");
 
         gamma = new JLabel(Translations.getString("OpenPnpCaptureCameraConfigurationWizard.PropertiesPanel.GammaLabel.text")); //$NON-NLS-1$
@@ -437,7 +439,7 @@ public class OpenPnpCaptureCameraConfigurationWizard extends AbstractConfigurati
         gammaAuto = new JCheckBox("");
         panelProperties.add(gammaAuto, "4, 16, center, default");
 
-        gammaMin = new JLabel("min");
+        gammaMin = new JLabel(getStringOrDefault("Studio.UI.Min", "min"));
         panelProperties.add(gammaMin, "8, 16");
 
         gammaSlider = new JSlider();
@@ -450,10 +452,10 @@ public class OpenPnpCaptureCameraConfigurationWizard extends AbstractConfigurati
         gammaValue.setColumns(5);
         panelProperties.add(gammaValue, "14, 16, center, default");
 
-        gammaMax = new JLabel("max");
+        gammaMax = new JLabel(getStringOrDefault("Studio.UI.Max", "max"));
         panelProperties.add(gammaMax, "18, 16");
 
-        gammaDefault = new JLabel("def");
+        gammaDefault = new JLabel(getStringOrDefault("Studio.UI.Def", "def"));
         panelProperties.add(gammaDefault, "22, 16");
         
         hue = new JLabel(Translations.getString("OpenPnpCaptureCameraConfigurationWizard.PropertiesPanel.HueLabel.text")); //$NON-NLS-1$
@@ -462,7 +464,7 @@ public class OpenPnpCaptureCameraConfigurationWizard extends AbstractConfigurati
         hueAuto = new JCheckBox("");
         panelProperties.add(hueAuto, "4, 18, center, default");
         
-        hueMin = new JLabel("min");
+        hueMin = new JLabel(getStringOrDefault("Studio.UI.Min", "min"));
         panelProperties.add(hueMin, "8, 18");
         
         hueSlider = new JSlider();
@@ -475,10 +477,10 @@ public class OpenPnpCaptureCameraConfigurationWizard extends AbstractConfigurati
         hueValue.setColumns(5);
         panelProperties.add(hueValue, "14, 18, center, default");
         
-        hueMax = new JLabel("max");
+        hueMax = new JLabel(getStringOrDefault("Studio.UI.Max", "max"));
         panelProperties.add(hueMax, "18, 18");
         
-        hueDefault = new JLabel("def");
+        hueDefault = new JLabel(getStringOrDefault("Studio.UI.Def", "def"));
         panelProperties.add(hueDefault, "22, 18");
         
         powerLineFrequency = new JLabel(Translations.getString("OpenPnpCaptureCameraConfigurationWizard.PropertiesPanel.PowerLineFreqLabel.text")); //$NON-NLS-1$
@@ -487,7 +489,7 @@ public class OpenPnpCaptureCameraConfigurationWizard extends AbstractConfigurati
         powerLineFrequencyAuto = new JCheckBox("");
         panelProperties.add(powerLineFrequencyAuto, "4, 20, center, default");
         
-        powerLineFrequencyMin = new JLabel("min");
+        powerLineFrequencyMin = new JLabel(getStringOrDefault("Studio.UI.Min", "min"));
         panelProperties.add(powerLineFrequencyMin, "8, 20");
         
         powerLineFrequencySlider = new JSlider();
@@ -500,10 +502,10 @@ public class OpenPnpCaptureCameraConfigurationWizard extends AbstractConfigurati
         powerLineFrequencyValue.setColumns(5);
         panelProperties.add(powerLineFrequencyValue, "14, 20, center, default");
         
-        powerLineFrequencyMax = new JLabel("max");
+        powerLineFrequencyMax = new JLabel(getStringOrDefault("Studio.UI.Max", "max"));
         panelProperties.add(powerLineFrequencyMax, "18, 20");
         
-        powerLineFrequencyDefault = new JLabel("def");
+        powerLineFrequencyDefault = new JLabel(getStringOrDefault("Studio.UI.Def", "def"));
         panelProperties.add(powerLineFrequencyDefault, "22, 20");
 
         saturation = new JLabel(Translations.getString("OpenPnpCaptureCameraConfigurationWizard.PropertiesPanel.SaturationLabel.text")); //$NON-NLS-1$
@@ -512,7 +514,7 @@ public class OpenPnpCaptureCameraConfigurationWizard extends AbstractConfigurati
         saturationAuto = new JCheckBox("");
         panelProperties.add(saturationAuto, "4, 22, center, default");
 
-        saturationMin = new JLabel("min");
+        saturationMin = new JLabel(getStringOrDefault("Studio.UI.Min", "min"));
         panelProperties.add(saturationMin, "8, 22");
 
         saturationSlider = new JSlider();
@@ -525,10 +527,10 @@ public class OpenPnpCaptureCameraConfigurationWizard extends AbstractConfigurati
         saturationValue.setColumns(5);
         panelProperties.add(saturationValue, "14, 22, center, default");
 
-        saturationMax = new JLabel("max");
+        saturationMax = new JLabel(getStringOrDefault("Studio.UI.Max", "max"));
         panelProperties.add(saturationMax, "18, 22");
 
-        saturationDefault = new JLabel("def");
+        saturationDefault = new JLabel(getStringOrDefault("Studio.UI.Def", "def"));
         panelProperties.add(saturationDefault, "22, 22");
         
         sharpness = new JLabel(Translations.getString("OpenPnpCaptureCameraConfigurationWizard.PropertiesPanel.SharpnessLabel.text")); //$NON-NLS-1$
@@ -537,7 +539,7 @@ public class OpenPnpCaptureCameraConfigurationWizard extends AbstractConfigurati
         sharpnessAuto = new JCheckBox("");
         panelProperties.add(sharpnessAuto, "4, 24, center, default");
         
-        sharpnessMin = new JLabel("min");
+        sharpnessMin = new JLabel(getStringOrDefault("Studio.UI.Min", "min"));
         panelProperties.add(sharpnessMin, "8, 24");
         
         sharpnessSlider = new JSlider();
@@ -550,10 +552,10 @@ public class OpenPnpCaptureCameraConfigurationWizard extends AbstractConfigurati
         sharpnessValue.setColumns(5);
         panelProperties.add(sharpnessValue, "14, 24, center, default");
         
-        sharpnessMax = new JLabel("max");
+        sharpnessMax = new JLabel(getStringOrDefault("Studio.UI.Max", "max"));
         panelProperties.add(sharpnessMax, "18, 24");
         
-        sharpnessDefault = new JLabel("def");
+        sharpnessDefault = new JLabel(getStringOrDefault("Studio.UI.Def", "def"));
         panelProperties.add(sharpnessDefault, "22, 24");
 
         whiteBalance = new JLabel(Translations.getString("OpenPnpCaptureCameraConfigurationWizard.PropertiesPanel.WhiteBalanceLabel.text")); //$NON-NLS-1$
@@ -562,7 +564,7 @@ public class OpenPnpCaptureCameraConfigurationWizard extends AbstractConfigurati
         whiteBalanceAuto = new JCheckBox("");
         panelProperties.add(whiteBalanceAuto, "4, 26, center, default");
 
-        whiteBalanceMin = new JLabel("min");
+        whiteBalanceMin = new JLabel(getStringOrDefault("Studio.UI.Min", "min"));
         panelProperties.add(whiteBalanceMin, "8, 26, center, default");
 
         whiteBalanceSlider = new JSlider();
@@ -575,7 +577,7 @@ public class OpenPnpCaptureCameraConfigurationWizard extends AbstractConfigurati
         whiteBalanceValue.setColumns(5);
         panelProperties.add(whiteBalanceValue, "14, 26, center, default");
 
-        whiteBalanceMax = new JLabel("max");
+        whiteBalanceMax = new JLabel(getStringOrDefault("Studio.UI.Max", "max"));
         panelProperties.add(whiteBalanceMax, "18, 26, center, default");
 
         focus = new JLabel(Translations.getString("OpenPnpCaptureCameraConfigurationWizard.PropertiesPanel.FocusLabel.text")); //$NON-NLS-1$
@@ -584,7 +586,7 @@ public class OpenPnpCaptureCameraConfigurationWizard extends AbstractConfigurati
         focusAuto = new JCheckBox("");
         panelProperties.add(focusAuto, "4, 12, center, default");
 
-        focusMin = new JLabel("min");
+        focusMin = new JLabel(getStringOrDefault("Studio.UI.Min", "min"));
         panelProperties.add(focusMin, "8, 12, center, default");
 
         focusSlider = new JSlider();
@@ -597,10 +599,10 @@ public class OpenPnpCaptureCameraConfigurationWizard extends AbstractConfigurati
         focusValue.setColumns(5);
         panelProperties.add(focusValue, "14, 12, center, default");
 
-        focusMax = new JLabel("max");
+        focusMax = new JLabel(getStringOrDefault("Studio.UI.Max", "max"));
         panelProperties.add(focusMax, "18, 12, center, default");
 
-        whiteBalanceDefault = new JLabel("def");
+        whiteBalanceDefault = new JLabel(getStringOrDefault("Studio.UI.Def", "def"));
         panelProperties.add(whiteBalanceDefault, "22, 26");
 
         zoom = new JLabel(Translations.getString("OpenPnpCaptureCameraConfigurationWizard.PropertiesPanel.ZoomLabel.text")); //$NON-NLS-1$
@@ -609,7 +611,7 @@ public class OpenPnpCaptureCameraConfigurationWizard extends AbstractConfigurati
         zoomAuto = new JCheckBox("");
         panelProperties.add(zoomAuto, "4, 28, center, default");
 
-        zoomMin = new JLabel("min");
+        zoomMin = new JLabel(getStringOrDefault("Studio.UI.Min", "min"));
         panelProperties.add(zoomMin, "8, 28, center, default");
 
         zoomSlider = new JSlider();
@@ -622,7 +624,7 @@ public class OpenPnpCaptureCameraConfigurationWizard extends AbstractConfigurati
         zoomValue.setColumns(5);
         panelProperties.add(zoomValue, "14, 28, center, default");
 
-        zoomMax = new JLabel("max");
+        zoomMax = new JLabel(getStringOrDefault("Studio.UI.Max", "max"));
         panelProperties.add(zoomMax, "18, 28, center, default");
 
         gain = new JLabel(Translations.getString("OpenPnpCaptureCameraConfigurationWizard.PropertiesPanel.GainLabel.text")); //$NON-NLS-1$
@@ -631,7 +633,7 @@ public class OpenPnpCaptureCameraConfigurationWizard extends AbstractConfigurati
         gainAuto = new JCheckBox("");
         panelProperties.add(gainAuto, "4, 14, center, default");
 
-        gainMin = new JLabel("min");
+        gainMin = new JLabel(getStringOrDefault("Studio.UI.Min", "min"));
         panelProperties.add(gainMin, "8, 14, center, default");
 
         gainSlider = new JSlider();
@@ -644,10 +646,10 @@ public class OpenPnpCaptureCameraConfigurationWizard extends AbstractConfigurati
         gainValue.setColumns(5);
         panelProperties.add(gainValue, "14, 14, center, default");
 
-        gainMax = new JLabel("max");
+        gainMax = new JLabel(getStringOrDefault("Studio.UI.Max", "max"));
         panelProperties.add(gainMax, "18, 14, center, default");
 
-        zoomDefault = new JLabel("def");
+        zoomDefault = new JLabel(getStringOrDefault("Studio.UI.Def", "def"));
         panelProperties.add(zoomDefault, "22, 28");
         
         lblFreezeProperties = new JLabel(Translations.getString("OpenPnpCaptureCameraConfigurationWizard.PropertiesPanel.FreezePropertiesLabel.text")); //$NON-NLS-1$

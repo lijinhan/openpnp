@@ -19,6 +19,8 @@
 
 package org.openpnp.machine.reference.wizards;
 
+import static org.openpnp.Translations.getStringOrDefault;
+
 import java.awt.Color;
 import java.awt.Font;
 import java.awt.event.ActionEvent;
@@ -916,7 +918,7 @@ public class ReferenceCameraCalibrationWizard extends AbstractConfigurationWizar
         }
     }
     
-    private Action overrideAction = new AbstractAction("Override Old Style") {
+    private Action overrideAction = new AbstractAction(getStringOrDefault("Studio.UI.OverrideOldStyle", "Override Old Style")) {
         @Override
         public void actionPerformed(ActionEvent e) {
             enableControls(chckbxAdvancedCalOverride.isSelected());
@@ -924,21 +926,21 @@ public class ReferenceCameraCalibrationWizard extends AbstractConfigurationWizar
         }
     };
     
-    private Action enableAction = new AbstractAction("Enable Calibration") {
+    private Action enableAction = new AbstractAction(getStringOrDefault("Studio.UI.EnableCalibration", "Enable Calibration")) {
         @Override
         public void actionPerformed(ActionEvent e) {
             referenceCamera.setHeadOffsets(referenceCamera.getHeadOffsets());
         }
     };
     
-    private Action showOutliersActionListener = new AbstractAction("Show Outliers") {
+    private Action showOutliersActionListener = new AbstractAction(getStringOrDefault("Studio.UI.ShowOutliers", "Show Outliers")) {
         @Override
         public void actionPerformed(ActionEvent e) {
             updateDiagnosticsDisplay();
         }
     };
     
-    private Action startCalibration = new AbstractAction("Start Calibration Data Collection") {
+    private Action startCalibration = new AbstractAction(getStringOrDefault("Studio.UI.StartCalibrationDataCollection", "Start Calibration Data Collection")) {
         @Override
         public void actionPerformed(ActionEvent e) {
             //Pre-calibration checks

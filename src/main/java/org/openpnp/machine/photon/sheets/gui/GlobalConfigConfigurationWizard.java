@@ -1,5 +1,7 @@
 package org.openpnp.machine.photon.sheets.gui;
 
+import static org.openpnp.Translations.getStringOrDefault;
+
 import com.jgoodies.forms.layout.ColumnSpec;
 import com.jgoodies.forms.layout.FormLayout;
 import com.jgoodies.forms.layout.FormSpecs;
@@ -37,7 +39,7 @@ public class GlobalConfigConfigurationWizard extends AbstractConfigurationWizard
         photonProperties = new PhotonProperties(Configuration.get().getMachine());
 
         JPanel searchPanel = new JPanel();
-        searchPanel.setBorder(new TitledBorder(null, "Search", TitledBorder.LEADING, TitledBorder.TOP, null, null));
+        searchPanel.setBorder(new TitledBorder(null, getStringOrDefault("Studio.UI.Search", "Search"), TitledBorder.LEADING, TitledBorder.TOP, null, null));
         contentPanel.add(searchPanel);
         searchPanel.setLayout(new FormLayout(new ColumnSpec[]{
                 FormSpecs.RELATED_GAP_COLSPEC,
@@ -54,7 +56,7 @@ public class GlobalConfigConfigurationWizard extends AbstractConfigurationWizard
                         RowSpec.decode("10dlu"),
                         FormSpecs.RELATED_GAP_ROWSPEC,}));
 
-        JLabel lblMaxFeeder = new JLabel("Maximum Feeder Address To Scan");
+        JLabel lblMaxFeeder = new JLabel(getStringOrDefault("Studio.UI.MaximumFeederAddressToScan", "Maximum Feeder Address To Scan"));
         searchPanel.add(lblMaxFeeder, "2, 2");
 
         int initialMaxFeederAddress = photonProperties.getMaxFeederAddress();
@@ -64,7 +66,7 @@ public class GlobalConfigConfigurationWizard extends AbstractConfigurationWizard
         maxFeederSpinner = new JSpinner(maxFeederSpinnerModel);
         searchPanel.add(maxFeederSpinner, "4, 2");
 
-        searchButton = new JButton("Search");
+        searchButton = new JButton(getStringOrDefault("Studio.UI.Search", "Search"));
         searchButton.addActionListener(searchAction);
         searchPanel.add(searchButton, "6, 2");
 
@@ -74,7 +76,7 @@ public class GlobalConfigConfigurationWizard extends AbstractConfigurationWizard
         progressBarPanel.setNumberOfElements(initialMaxFeederAddress);
 
         JPanel programFeederSlotsPanel = new JPanel();
-        programFeederSlotsPanel.setBorder(new TitledBorder(null, "Program Feeder Slots", TitledBorder.LEADING, TitledBorder.TOP, null, null));
+        programFeederSlotsPanel.setBorder(new TitledBorder(null, getStringOrDefault("Studio.UI.ProgramFeederSlots", "Program Feeder Slots"), TitledBorder.LEADING, TitledBorder.TOP, null, null));
         contentPanel.add(programFeederSlotsPanel);
         programFeederSlotsPanel.setLayout(new FormLayout(new ColumnSpec[]{
                 FormSpecs.RELATED_GAP_COLSPEC,
@@ -89,10 +91,10 @@ public class GlobalConfigConfigurationWizard extends AbstractConfigurationWizard
                         FormSpecs.DEFAULT_ROWSPEC,
                         FormSpecs.RELATED_GAP_ROWSPEC,}));
 
-        lblNewLabel = new JLabel("If you've built your own slots and need to program them, use this wizard.");
+        lblNewLabel = new JLabel(getStringOrDefault("Studio.UI.IfYouVeBuiltYour", "If you've built your own slots and need to program them, use this wizard."));
         programFeederSlotsPanel.add(lblNewLabel, "2, 2, 3, 1");
 
-        btnStartFeedSlotsWizard = new JButton("Start Wizard");
+        btnStartFeedSlotsWizard = new JButton(getStringOrDefault("Studio.UI.StartWizard", "Start Wizard"));
         btnStartFeedSlotsWizard.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent arg0) {
                 if(! Configuration.get().getMachine().isEnabled()) {

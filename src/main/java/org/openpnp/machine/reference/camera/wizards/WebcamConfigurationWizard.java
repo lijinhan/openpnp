@@ -19,6 +19,8 @@
 
 package org.openpnp.machine.reference.camera.wizards;
 
+import static org.openpnp.Translations.getStringOrDefault;
+
 import javax.swing.JCheckBox;
 import javax.swing.JComboBox;
 import javax.swing.JLabel;
@@ -52,14 +54,14 @@ public class WebcamConfigurationWizard extends AbstractConfigurationWizard
         panelGeneral = new JPanel();
         contentPanel.add(panelGeneral);
         panelGeneral.setBorder(new TitledBorder(null,
-                "General", TitledBorder.LEADING, TitledBorder.TOP, null));
+                getStringOrDefault("Studio.UI.General", "General"), TitledBorder.LEADING, TitledBorder.TOP, null));
         panelGeneral.setLayout(new FormLayout(
                 new ColumnSpec[] {FormSpecs.RELATED_GAP_COLSPEC, FormSpecs.DEFAULT_COLSPEC,
                         FormSpecs.RELATED_GAP_COLSPEC, ColumnSpec.decode("default:grow"),},
                 new RowSpec[] {FormSpecs.RELATED_GAP_ROWSPEC, FormSpecs.DEFAULT_ROWSPEC,
                         FormSpecs.RELATED_GAP_ROWSPEC, FormSpecs.DEFAULT_ROWSPEC,}));
 
-        JLabel lblDeviceId = new JLabel("Device ID");
+        JLabel lblDeviceId = new JLabel(getStringOrDefault("Studio.UI.DeviceID", "Device ID"));
         panelGeneral.add(lblDeviceId, "2, 2, right, default");
 
         Object[] deviceIds = null;
@@ -72,7 +74,7 @@ public class WebcamConfigurationWizard extends AbstractConfigurationWizard
         comboBoxDeviceId = new JComboBox(deviceIds);
         panelGeneral.add(comboBoxDeviceId, "4, 2, left, default");
 
-        chckbxGray = new JCheckBox("Force Grayscale?");
+        chckbxGray = new JCheckBox(getStringOrDefault("Studio.UI.ForceGrayscale", "Force Grayscale?"));
         panelGeneral.add(chckbxGray, "2, 4, 3, 1");
     }
 

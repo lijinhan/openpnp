@@ -20,6 +20,8 @@
 
 package org.openpnp.machine.neoden4.wizards;
 
+import static org.openpnp.Translations.getStringOrDefault;
+
 import java.awt.Color;
 
 import javax.swing.SwingConstants;
@@ -53,7 +55,7 @@ public class Neoden4DriverConfigurationWizard extends AbstractConfigurationWizar
 
         JPanel panelMachineDetails = new JPanel();
         panelMachineDetails.setBorder(new TitledBorder(null,
-                "Machine Details", TitledBorder.LEADING, TitledBorder.TOP, null, new Color(0, 0, 0)));
+                getStringOrDefault("Studio.UI.MachineDetails", "Machine Details"), TitledBorder.LEADING, TitledBorder.TOP, null, new Color(0, 0, 0)));
         contentPanel.add(panelMachineDetails);
         panelMachineDetails.setLayout(new FormLayout(
                 new ColumnSpec[] { 
@@ -73,28 +75,28 @@ public class Neoden4DriverConfigurationWizard extends AbstractConfigurationWizar
                     FormSpecs.DEFAULT_ROWSPEC,
                     FormSpecs.RELATED_GAP_ROWSPEC, }));
 
-        JLabel lblHomeCoordinateX = new JLabel("Home Coordinate X");
+        JLabel lblHomeCoordinateX = new JLabel(getStringOrDefault("Studio.UI.HomeCoordinateX", "Home Coordinate X"));
         panelMachineDetails.add(lblHomeCoordinateX, "2, 2, right, default");
 
         homeCoordinateXTextField = new JTextField();
         panelMachineDetails.add(homeCoordinateXTextField, "4, 2, fill, default");
         homeCoordinateXTextField.setColumns(10);
 
-        JLabel lblHomeCoordinateY = new JLabel("Home Coordinate Y");
+        JLabel lblHomeCoordinateY = new JLabel(getStringOrDefault("Studio.UI.HomeCoordinateY", "Home Coordinate Y"));
         panelMachineDetails.add(lblHomeCoordinateY, "2, 4, right, default");
 
         homeCoordinateYTextField = new JTextField();
         homeCoordinateYTextField.setColumns(10);
         panelMachineDetails.add(homeCoordinateYTextField, "4, 4, fill, default");
 
-        JLabel lblScaleFactorX = new JLabel("Scale Factor - X");
+        JLabel lblScaleFactorX = new JLabel(getStringOrDefault("Studio.UI.ScaleFactorX", "Scale Factor - X"));
         panelMachineDetails.add(lblScaleFactorX, "2, 6, right, default");
 
         scaleFactorXTextField = new JTextField();
         scaleFactorXTextField.setColumns(10);
         panelMachineDetails.add(scaleFactorXTextField, "4, 6, fill, default");
 
-        JLabel lblScaleFactorY = new JLabel("Scale Factor - Y");
+        JLabel lblScaleFactorY = new JLabel(getStringOrDefault("Studio.UI.ScaleFactorY", "Scale Factor - Y"));
         panelMachineDetails.add(lblScaleFactorY, "2, 8, right, default");
 
         scaleFactorYTextField = new JTextField();

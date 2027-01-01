@@ -19,6 +19,8 @@
 
 package org.openpnp.machine.reference.feeder.wizards;
 
+import static org.openpnp.Translations.getStringOrDefault;
+
 import java.awt.Color;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
@@ -563,7 +565,7 @@ public class ReferenceStripFeederConfigurationWizard extends AbstractConfigurati
                                              .getCameraViews()
                                              .getCameraView(autoSetupCamera);
             cameraView.addActionListener(autoSetupPart1Clicked);
-            cameraView.setText("Click on the center of the first part in the tape.");
+            cameraView.setText(getStringOrDefault("Studio.UI.ClickOnTheCenterOf", "Click on the center of the first part in the tape."));
             MovableUtils.fireTargetedUserAction(autoSetupCamera);
             cameraView.flash();
 
@@ -622,7 +624,7 @@ public class ReferenceStripFeederConfigurationWizard extends AbstractConfigurati
                          .getMachine()
                          .submit(new Callable<Void>() {
                              public Void call() throws Exception {
-                                 cameraView.setText("Checking first part...");
+                                 cameraView.setText(getStringOrDefault("Studio.UI.CheckingFirstPart", "Checking first part..."));
                                  autoSetupCamera.moveTo(firstPartLocation);
                                  MovableUtils.fireTargetedUserAction(autoSetupCamera);
                                  part1HoleLocations = findHoles(autoSetupCamera);
@@ -631,7 +633,7 @@ public class ReferenceStripFeederConfigurationWizard extends AbstractConfigurati
                                  }
 
                                  cameraView.setText(
-                                         "Now click on the center of the second part in the tape.");
+                                         getStringOrDefault("Studio.UI.NowClickOnTheCenter", "Now click on the center of the second part in the tape."));
                                  cameraView.flash();
 
                                  cameraView.addActionListener(autoSetupPart2Clicked);
@@ -667,7 +669,7 @@ public class ReferenceStripFeederConfigurationWizard extends AbstractConfigurati
                          .getMachine()
                          .submit(new Callable<Void>() {
                              public Void call() throws Exception {
-                                 cameraView.setText("Checking second part...");
+                                 cameraView.setText(getStringOrDefault("Studio.UI.CheckingSecondPart", "Checking second part..."));
                                  autoSetupCamera.moveTo(secondPartLocation);
                                  MovableUtils.fireTargetedUserAction(autoSetupCamera);
                                  List<Location> part2HoleLocations = findHoles(autoSetupCamera);
@@ -717,7 +719,7 @@ public class ReferenceStripFeederConfigurationWizard extends AbstractConfigurati
                                  MovableUtils.fireTargetedUserAction(autoSetupCamera);
                                  feeder.setFeedCount(0);
 
-                                 cameraView.setText("Setup complete!");
+                                 cameraView.setText(getStringOrDefault("Studio.UI.SetupComplete", "Setup complete!"));
                                  Thread.sleep(1500);
                                  cameraView.setText(null);
                                  cameraView.setCameraViewFilter(null);

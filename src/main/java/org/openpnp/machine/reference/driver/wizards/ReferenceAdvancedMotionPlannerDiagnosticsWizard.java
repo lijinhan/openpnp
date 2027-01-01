@@ -21,6 +21,8 @@
 
 package org.openpnp.machine.reference.driver.wizards;
 
+import static org.openpnp.Translations.getStringOrDefault;
+
 
 import java.awt.Font;
 import java.awt.event.ActionEvent;
@@ -143,7 +145,7 @@ public class ReferenceAdvancedMotionPlannerDiagnosticsWizard extends AbstractCon
         diagnosticsEnabled = new JCheckBox("");
         contentPanel.add(diagnosticsEnabled, "4, 2");
         
-        btnTest = new JButton("Test");
+        btnTest = new JButton(getStringOrDefault("Studio.UI.Test", "Test"));
         btnTest.setAction(testAction);
         contentPanel.add(btnTest, "6, 2");
         

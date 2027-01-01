@@ -106,3 +106,10 @@ Windows x64 试用整包若含 `runtime/bin/java.exe`，启动器优先使用包
 ### 首次打开与界面检查
 
 Studio 单独保存任务、单板、拼板和调试页的分栏位置。窄屏下检查调试筛选栏换行和帮助入口。若列表数据过长，悬停查看完整值，原机头类名可在详情对象提示中查看。飞达下拉框保留原枚举值。验证中文显示不需要改变供料方式。检查包以模拟器启动为先，不能把两套参考模板直接作为实机配置。
+
+## f9f9aa56 之后的开发变更
+
+- [离线 CAD 来源和重建](../../tools/cad-v41/README.md)列出许可、文件摘要和八组原点。检查 CadAssembly 与 MachineSceneRenderer。使用 JVM 选项 `-Dopenpnp.studio.simpleModel=true` 可退回原参数模型。
+- 启动时 StartupAssets 只预取本地 OpenCV、网格及内置模拟图像。原相机按原调用流程打开。可用 `-Dopenpnp.studio.preload=false` 单独停用预取。
+- StudioWelcomePanel 提供简体中文入门。Studio.UI 系列新增 612 项本地化文案，英文回退放在调用点。配置错误与设备名等动态数据仍保留原始信息。不要翻译序列化枚举、脚本、指令与用户标识。
+- 检查测试记录时区分 CI 的窗口打开事件和 Java 阶段计时的首帧。两者起点不同。

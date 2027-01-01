@@ -19,6 +19,8 @@
 
 package org.openpnp.machine.reference.feeder.wizards;
 
+import static org.openpnp.Translations.getStringOrDefault;
+
 import java.awt.Color;
 import java.awt.event.ActionEvent;
 
@@ -95,7 +97,7 @@ public class SchultzFeederConfigurationWizard extends AbstractReferenceFeederCon
 
         JPanel panelActuator = new JPanel();
         panelActuator.setBorder(new TitledBorder(null,
-                "Actuators", TitledBorder.LEADING, TitledBorder.TOP, null));
+                getStringOrDefault("Studio.UI.Actuators", "Actuators"), TitledBorder.LEADING, TitledBorder.TOP, null));
         contentPanel.add(panelActuator);
         panelActuator.setLayout(new FormLayout(new ColumnSpec[] {
                 FormSpecs.RELATED_GAP_COLSPEC,
@@ -132,17 +134,17 @@ public class SchultzFeederConfigurationWizard extends AbstractReferenceFeederCon
                         FormSpecs.RELATED_GAP_ROWSPEC,
                         FormSpecs.DEFAULT_ROWSPEC,}));
 
-        JLabel lblActuatorValue = new JLabel("Feeder Number:");
+        JLabel lblActuatorValue = new JLabel(getStringOrDefault("Studio.UI.FeederNumber", "Feeder Number:"));
         panelActuator.add(lblActuatorValue, "4, 2, right, default");
 
         actuatorValue = new JTextField();
         panelActuator.add(actuatorValue, "6, 2");
         actuatorValue.setColumns(6);
 
-        JLabel lblActuator = new JLabel("Actuator");
+        JLabel lblActuator = new JLabel(getStringOrDefault("Studio.UI.Actuator", "Actuator"));
         panelActuator.add(lblActuator, "4, 4, left, default");
 
-        JLabel lblGetID = new JLabel("Get ID");
+        JLabel lblGetID = new JLabel(getStringOrDefault("Studio.UI.GetID", "Get ID"));
         panelActuator.add(lblGetID, "2, 6, right, default");
 
         comboBoxIdActuator = new JComboBox();
@@ -156,7 +158,7 @@ public class SchultzFeederConfigurationWizard extends AbstractReferenceFeederCon
         idText.setColumns(10);
         panelActuator.add(idText, "8, 6");
 
-        JLabel lblFeed = new JLabel("Pre Pick");
+        JLabel lblFeed = new JLabel(getStringOrDefault("Studio.UI.PrePick", "Pre Pick"));
         panelActuator.add(lblFeed, "2, 8, right, default");
 
         comboBoxFeedActuator = new JComboBox();
@@ -166,7 +168,7 @@ public class SchultzFeederConfigurationWizard extends AbstractReferenceFeederCon
         btnTestFeedActuator = new JButton(testFeedActuatorAction);
         panelActuator.add(btnTestFeedActuator, "6, 8");
 
-        JLabel lblPostPick = new JLabel("Post Pick");
+        JLabel lblPostPick = new JLabel(getStringOrDefault("Studio.UI.PostPick", "Post Pick"));
         panelActuator.add(lblPostPick, "2, 10, right, default");
 
         comboBoxPostPickActuator = new JComboBox();
@@ -176,7 +178,7 @@ public class SchultzFeederConfigurationWizard extends AbstractReferenceFeederCon
         btnTestPostPickActuator = new JButton(testPostPickActuatorAction);
         panelActuator.add(btnTestPostPickActuator, "6, 10");
 
-        JLabel lblFeedCount = new JLabel("Get Feed Count");
+        JLabel lblFeedCount = new JLabel(getStringOrDefault("Studio.UI.GetFeedCount", "Get Feed Count"));
         panelActuator.add(lblFeedCount, "2, 12, right, default");
 
         comboBoxFeedCountActuator = new JComboBox();
@@ -190,7 +192,7 @@ public class SchultzFeederConfigurationWizard extends AbstractReferenceFeederCon
         feedCountValue.setColumns(8);
         panelActuator.add(feedCountValue, "8, 12");
 
-        JLabel lblClearCount = new JLabel("Clear Feed Count");
+        JLabel lblClearCount = new JLabel(getStringOrDefault("Studio.UI.ClearFeedCount", "Clear Feed Count"));
         panelActuator.add(lblClearCount, "2, 14, right, default");
 
         comboBoxClearCountActuator = new JComboBox();
@@ -200,7 +202,7 @@ public class SchultzFeederConfigurationWizard extends AbstractReferenceFeederCon
         btnClearCountActuator = new JButton(clearCountActuatorAction);
         panelActuator.add(btnClearCountActuator, "6, 14");
 
-        JLabel lblGetPitch = new JLabel("Get Pitch");
+        JLabel lblGetPitch = new JLabel(getStringOrDefault("Studio.UI.GetPitch", "Get Pitch"));
         panelActuator.add(lblGetPitch, "2, 16, right, default");
 
         comboBoxPitchActuator = new JComboBox();
@@ -214,7 +216,7 @@ public class SchultzFeederConfigurationWizard extends AbstractReferenceFeederCon
         pitchValue.setColumns(8);
         panelActuator.add(pitchValue, "8, 16");
 
-        JLabel lblTogglePitch = new JLabel("Toggle Pitch");
+        JLabel lblTogglePitch = new JLabel(getStringOrDefault("Studio.UI.TogglePitch", "Toggle Pitch"));
         panelActuator.add(lblTogglePitch, "2, 18, right, default");
 
         comboBoxTogglePitchActuator = new JComboBox();
@@ -224,10 +226,10 @@ public class SchultzFeederConfigurationWizard extends AbstractReferenceFeederCon
         btnTogglePitchActuator = new JButton(togglePitchActuatorAction);
         panelActuator.add(btnTogglePitchActuator, "6, 18");
 
-        JLabel lblTogglePitchDesc = new JLabel("Toggle between 2 MM and 4 MM");
+        JLabel lblTogglePitchDesc = new JLabel(getStringOrDefault("Studio.UI.ToggleBetween2MMAnd", "Toggle between 2 MM and 4 MM"));
         panelActuator.add(lblTogglePitchDesc, "8, 18, left, default");
 
-        JLabel lblGetStatus = new JLabel("Get Status");
+        JLabel lblGetStatus = new JLabel(getStringOrDefault("Studio.UI.GetStatus", "Get Status"));
         panelActuator.add(lblGetStatus, "2, 20, right, default");
 
         comboBoxStatusActuator = new JComboBox();
@@ -271,7 +273,7 @@ public class SchultzFeederConfigurationWizard extends AbstractReferenceFeederCon
         ComponentDecorators.decorateWithAutoSelect(actuatorValue);
     }
 
-    private Action getIdActuatorAction = new AbstractAction("Get ID") {
+    private Action getIdActuatorAction = new AbstractAction(getStringOrDefault("Studio.UI.GetID", "Get ID")) {
         @Override
         public void actionPerformed(ActionEvent arg0) {
             UiUtils.submitUiMachineTask(() -> {
@@ -294,7 +296,7 @@ public class SchultzFeederConfigurationWizard extends AbstractReferenceFeederCon
         }
     };
 
-    private Action testFeedActuatorAction = new AbstractAction("Test pre pick") {
+    private Action testFeedActuatorAction = new AbstractAction(getStringOrDefault("Studio.UI.TestPrePick", "Test pre pick")) {
         @Override
         public void actionPerformed(ActionEvent arg0) {
             UiUtils.submitUiMachineTask(() -> {
@@ -313,7 +315,7 @@ public class SchultzFeederConfigurationWizard extends AbstractReferenceFeederCon
         }
     };
 
-    private Action testPostPickActuatorAction = new AbstractAction("Test post pick") {
+    private Action testPostPickActuatorAction = new AbstractAction(getStringOrDefault("Studio.UI.TestPostPick", "Test post pick")) {
         @Override
         public void actionPerformed(ActionEvent arg0) {
             UiUtils.submitUiMachineTask(() -> {
@@ -335,7 +337,7 @@ public class SchultzFeederConfigurationWizard extends AbstractReferenceFeederCon
         }
     };
 
-    private Action getFeedCountActuatorAction = new AbstractAction("Get feed count") {
+    private Action getFeedCountActuatorAction = new AbstractAction(getStringOrDefault("Studio.UI.GetFeedCount.e6cfc9a", "Get feed count")) {
         @Override
         public void actionPerformed(ActionEvent arg0) {
             UiUtils.submitUiMachineTask(() -> {
@@ -358,7 +360,7 @@ public class SchultzFeederConfigurationWizard extends AbstractReferenceFeederCon
         }
     };
 
-    private Action clearCountActuatorAction = new AbstractAction("Clear feed count") {
+    private Action clearCountActuatorAction = new AbstractAction(getStringOrDefault("Studio.UI.ClearFeedCount.3a73904", "Clear feed count")) {
         @Override
         public void actionPerformed(ActionEvent arg0) {
             UiUtils.submitUiMachineTask(() -> {
@@ -383,7 +385,7 @@ public class SchultzFeederConfigurationWizard extends AbstractReferenceFeederCon
         }
     };
 
-    private Action pitchActuatorAction = new AbstractAction("Get pitch") {
+    private Action pitchActuatorAction = new AbstractAction(getStringOrDefault("Studio.UI.GetPitch.f0ae6b3", "Get pitch")) {
         @Override
         public void actionPerformed(ActionEvent arg0) {
             UiUtils.submitUiMachineTask(() -> {
@@ -406,7 +408,7 @@ public class SchultzFeederConfigurationWizard extends AbstractReferenceFeederCon
         }
     };
 
-    private Action togglePitchActuatorAction = new AbstractAction("Toggle pitch") {
+    private Action togglePitchActuatorAction = new AbstractAction(getStringOrDefault("Studio.UI.TogglePitch.c654bb4", "Toggle pitch")) {
         @Override
         public void actionPerformed(ActionEvent arg0) {
             UiUtils.submitUiMachineTask(() -> {
@@ -428,7 +430,7 @@ public class SchultzFeederConfigurationWizard extends AbstractReferenceFeederCon
         }
     };
 
-    private Action statusActuatorAction = new AbstractAction("Get status") {
+    private Action statusActuatorAction = new AbstractAction(getStringOrDefault("Studio.UI.GetStatus.21eea2b", "Get status")) {
         @Override
         public void actionPerformed(ActionEvent arg0) {
             UiUtils.submitUiMachineTask(() -> {

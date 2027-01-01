@@ -1,5 +1,7 @@
 package org.openpnp.vision.pipeline.ui;
 
+import static org.openpnp.Translations.getStringOrDefault;
+
 import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Point;
@@ -68,7 +70,7 @@ public class ResultsPanel extends JPanel {
         add(headerPanel, BorderLayout.NORTH);
         headerPanel.setLayout(new BorderLayout(0, 0));
 
-        resultStageNameLabel = new JLabel("New label");
+        resultStageNameLabel = new JLabel(getStringOrDefault("Studio.UI.NewLabel", "New label"));
         headerPanel.add(resultStageNameLabel, BorderLayout.NORTH);
         resultStageNameLabel.setHorizontalAlignment(SwingConstants.CENTER);
 
@@ -336,7 +338,7 @@ public class ResultsPanel extends JPanel {
         {
             putValue(SMALL_ICON, Icons.navigateFirst);
             putValue(NAME, "");
-            putValue(SHORT_DESCRIPTION, "First pipeline stage.");
+            putValue(SHORT_DESCRIPTION, getStringOrDefault("Studio.UI.FirstPipelineStage", "First pipeline stage."));
         }
 
         @Override
@@ -357,7 +359,7 @@ public class ResultsPanel extends JPanel {
         {
             putValue(SMALL_ICON, Icons.navigatePrevious);
             putValue(NAME, "");
-            putValue(SHORT_DESCRIPTION, "Previous pipeline stage.");
+            putValue(SHORT_DESCRIPTION, getStringOrDefault("Studio.UI.PreviousPipelineStage", "Previous pipeline stage."));
         }
 
         @Override
@@ -380,7 +382,7 @@ public class ResultsPanel extends JPanel {
         {
             putValue(SMALL_ICON, Icons.navigateNext);
             putValue(NAME, "");
-            putValue(SHORT_DESCRIPTION, "Next pipeline stage.");
+            putValue(SHORT_DESCRIPTION, getStringOrDefault("Studio.UI.NextPipelineStage", "Next pipeline stage."));
         }
 
         @Override
@@ -403,7 +405,7 @@ public class ResultsPanel extends JPanel {
         {
             putValue(SMALL_ICON, Icons.navigateLast);
             putValue(NAME, "");
-            putValue(SHORT_DESCRIPTION, "Last pipeline stage.");
+            putValue(SHORT_DESCRIPTION, getStringOrDefault("Studio.UI.LastPipelineStage", "Last pipeline stage."));
         }
 
         @Override
@@ -424,7 +426,7 @@ public class ResultsPanel extends JPanel {
         {
             putValue(SMALL_ICON, Icons.pinDisabled);
             putValue(NAME, "");
-            putValue(SHORT_DESCRIPTION, "Pin pipeline stage output.");
+            putValue(SHORT_DESCRIPTION, getStringOrDefault("Studio.UI.PinPipelineStageOutput", "Pin pipeline stage output."));
         }
 
         @Override
@@ -446,7 +448,7 @@ public class ResultsPanel extends JPanel {
         {
             putValue(SMALL_ICON, Icons.colorTrue);
             putValue(NAME, "");
-            putValue(SHORT_DESCRIPTION, "Images displayed in true color.");
+            putValue(SHORT_DESCRIPTION, getStringOrDefault("Studio.UI.ImagesDisplayedInTrueColor", "Images displayed in true color."));
         }
 
         @Override
@@ -454,12 +456,12 @@ public class ResultsPanel extends JPanel {
             if (displayTrueColors) {
                 displayTrueColors = false;
                 putValue(SMALL_ICON, Icons.colorFalse);
-                putValue(SHORT_DESCRIPTION, "Images displayed assuming BGR color space - colors may not look correct.");
+                putValue(SHORT_DESCRIPTION, getStringOrDefault("Studio.UI.ImagesDisplayedAssumingBGRColor", "Images displayed assuming BGR color space - colors may not look correct."));
             }
             else {
                 displayTrueColors = true;
                 putValue(SMALL_ICON, Icons.colorTrue);
-                putValue(SHORT_DESCRIPTION, "Images displayed in true color.");
+                putValue(SHORT_DESCRIPTION, getStringOrDefault("Studio.UI.ImagesDisplayedInTrueColor", "Images displayed in true color."));
             }
             updateAllEverything();
         }
