@@ -223,14 +223,23 @@ public class Configuration extends AbstractModelObject {
         prefs.put(PREF_TABLE_LINKS, tablesLinked.toString());
     }
 
+    // Studio starts in Chinese but honours later user choices on restart.
+    // The stock launcher continues to use the original preferences.
+    private Preferences languagePreferences() {
+        return Boolean.getBoolean("openpnp.studio.zh") ? prefs.node("studioV41") : prefs;
+    }
+
     public Locale getLocale() {
-        return new Locale(prefs.get(PREF_LOCALE_LANG, PREF_LOCALE_LANG_DEF), 
-                prefs.get(PREF_LOCALE_COUNTRY, PREF_LOCALE_COUNTRY_DEF));
+        boolean studio = Boolean.getBoolean("openpnp.studio.zh");
+        Preferences language = languagePreferences();
+        return new Locale(language.get(PREF_LOCALE_LANG, studio ? "zh" : PREF_LOCALE_LANG_DEF),
+                language.get(PREF_LOCALE_COUNTRY, studio ? "CN" : PREF_LOCALE_COUNTRY_DEF));
     }
 
     public void setLocale(Locale locale) {
-        prefs.put(PREF_LOCALE_LANG, locale.getLanguage());
-        prefs.put(PREF_LOCALE_COUNTRY, locale.getCountry());
+        Preferences language = languagePreferences();
+        language.put(PREF_LOCALE_LANG, locale.getLanguage());
+        language.put(PREF_LOCALE_COUNTRY, locale.getCountry());
     }
 
     public ThemeInfo getThemeInfo() {

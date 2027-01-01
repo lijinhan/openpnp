@@ -190,9 +190,7 @@ public class Main {
         Configuration.initialize(configurationDirectory);
         StartupTiming.mark("app.configuration");
         final Configuration configuration = Configuration.get();
-        // Optional per-process override for the Chinese launcher. Keep the user's saved preference.
-        Locale.setDefault(Boolean.getBoolean("openpnp.studio.zh")
-                ? Locale.SIMPLIFIED_CHINESE : Configuration.get().getLocale());
+        Locale.setDefault(Configuration.get().getLocale());
         StartupTiming.mark("app.locale");
 
         ThemeInfo theme = configuration.getThemeInfo();

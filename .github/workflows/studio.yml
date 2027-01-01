@@ -41,7 +41,35 @@ jobs:
           foreach ($n in 1..3) {
             $modes = if ($n % 2) { 'false', 'true' } else { 'true', 'false' }
             foreach ($mode in $modes) {
-              java "--add-opens=java.base/java.lang=ALL-UNNAMED" "--add-opens=java.desktop/java.awt=ALL-UNNAMED" "--add-opens=java.desktop/java.awt.color=ALL-UNNAMED" "-Dfile.encoding=UTF-8" "-Dopenpnp.startupTiming=true" "-Dopenpnp.studio=$mode" "-Dsmoke.run=$n" -cp "target/gui-smoke;target/classes;target/lib/*" StudioSmoke
+              java "--add-opens=java.base/java.lang=ALL-UNNAMED" "--add-opens=java.desktop/java.awt=ALL-UNNAMED" "--add-opens=java.desktop/java.awt.color=ALL-UNNAMED" "-Dfile.encoding=UTF-8" "-Dopenpnp.startupTiming=true" "-Dopenpnp.studio=$mode" "-Dopenpnp.studio.zh=$mode" "-Dsmoke.run=$n" -cp "target/gui-smoke;target/classes;target/lib/*" StudioSmoke
+              if ($LASTEXITCODE) { exit $LASTEXITCODE }
+            }
+          }
+      - name: Check out the exact stock 2.6 source in a separate directory
+        uses: actions/checkout@v4
+        with:
+          ref: 5bd404cfc70f34103a3ca0fbb6b50c2b465f407c
+          path: reference-openpnp
+          persist-credentials: false
+      - name: Compare stock and Studio packaged jars using the same startup probe
+        shell: pwsh
+        run: |
+          mvn -B -ntp -f reference-openpnp/pom.xml "-Dfile.encoding=UTF-8" -DskipTests package
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          javac --release 11 -encoding UTF-8 -d target/probe tools/startup-probe/StartupProbe.java
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          jar --create --file gui-results/startup-probe.jar --manifest tools/startup-probe/MANIFEST.MF -C target/probe .
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          javac -encoding UTF-8 -cp "target/classes;target/lib/*" -d target/gui-smoke tools/gui-smoke/WindowProbeRun.java
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          foreach ($n in 1..3) {
+            $variants = if ($n % 2) { 1, 2 } else { 2, 1 }
+            foreach ($variant in $variants) {
+              $mode = if ($variant -eq 2) { 'true' } else { 'false' }
+              $path = if ($variant -eq 1) { 'reference-openpnp/target' } else { 'target' }
+              $jar = "$path/openpnp-gui-0.0.1-alpha-SNAPSHOT.jar"
+              if (!(Test-Path $jar)) { throw "Missing jar $jar" }
+              java "--add-opens=java.base/java.lang=ALL-UNNAMED" "--add-opens=java.desktop/java.awt=ALL-UNNAMED" "--add-opens=java.desktop/java.awt.color=ALL-UNNAMED" "-Dfile.encoding=UTF-8" "-Dopenpnp.startupTiming=$mode" "-Dopenpnp.studio=$mode" "-Dopenpnp.studio.zh=$mode" "-javaagent:gui-results/startup-probe.jar=$variant-$n" -cp "target/gui-smoke;$jar" WindowProbeRun "$variant-$n"
               if ($LASTEXITCODE) { exit $LASTEXITCODE }
             }
           }

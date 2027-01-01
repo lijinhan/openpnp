@@ -26,6 +26,7 @@ import org.openpnp.gui.IssuesAndSolutionsPanel;
 import org.openpnp.gui.twin.StudioPanel;
 import org.openpnp.machine.reference.ReferenceMachine;
 import org.openpnp.model.Configuration;
+import org.openpnp.model.Solutions;
 
 public final class StudioSmoke {
     static final boolean studio = Boolean.getBoolean("openpnp.studio");
@@ -57,8 +58,9 @@ public final class StudioSmoke {
         System.setProperty("configDir", Files.createDirectory(home.resolve("blank")).toString());
         // GitHub-hosted Windows runners use an ephemeral user registry.
         Preferences settings = Preferences.userNodeForPackage(Configuration.class);
-        settings.put("Configuration.locale.lang", "zh");
-        settings.put("Configuration.locale.country", "CN");
+        if (studio) settings.node("studioV41").clear();
+        settings.put("Configuration.locale.lang", studio ? "en" : "zh");
+        settings.put("Configuration.locale.country", studio ? "US" : "CN");
         String id = System.getProperty("smoke.run", "");
         check(id.matches("[0-9]{0,6}"), "smoke.run must be numeric");
         prefix = (studio ? "studio" : "baseline") + (id.isEmpty() ? "" : "-" + id);
@@ -115,6 +117,34 @@ public final class StudioSmoke {
                 "PNG encoder unavailable");
     }
 
+    static boolean localized(String text) {
+        return text != null && !text.contains("!Issues.") && text.codePoints().anyMatch(ch ->
+                Character.UnicodeScript.of(ch) == Character.UnicodeScript.HAN);
+    }
+
+    static void milestones(ReferenceMachine machine, IssuesAndSolutionsPanel issues) {
+        Solutions model = machine.getSolutions();
+        Solutions.Milestone original = model.getTargetMilestone();
+        try {
+            for (Solutions.Milestone stage : Solutions.Milestone.values()) {
+                model.setTargetMilestone(stage);
+                issues.findIssuesAndSolutions();
+                check(model.getRowCount() > 0 && model.getIssues().stream()
+                        .anyMatch(issue -> issue.getSubject() == stage), "Stage not published: " + stage);
+                for (Solutions.Issue issue : model.getIssues()) {
+                    check(localized(issue.getIssue()), "Untranslated task: " + issue.getIssue());
+                    check(issue.getSolution().isBlank() || localized(issue.getSolution()),
+                            "Untranslated solution: " + issue.getSolution());
+                }
+                console.println("MILESTONE PASS " + prefix + " " + stage.name() + " rows=" + model.getRowCount());
+            }
+        }
+        finally {
+            model.setTargetMilestone(original);
+            issues.findIssuesAndSolutions();
+        }
+    }
+
     static void tick(Timer timer) throws Exception {
         for (Window w : Window.getWindows()) {
             if (!w.isShowing() || !(w instanceof Dialog) || !((Dialog)w).isModal()) continue;
@@ -134,6 +164,16 @@ public final class StudioSmoke {
         JTabbedPane tabs = frame.getTabs();
         IssuesAndSolutionsPanel issues = frame.getIssuesAndSolutionsTab();
         if (step == 0) {
+            Configuration config = Configuration.get();
+            check(config.getLocale().equals(java.util.Locale.SIMPLIFIED_CHINESE)
+                    && java.util.Locale.getDefault().equals(config.getLocale()), "Locale mismatch");
+            if (studio) {
+                config.setLocale(java.util.Locale.GERMAN);
+                check(config.getLocale().equals(java.util.Locale.GERMAN), "Cannot switch languages");
+                check("en".equals(Preferences.userNodeForPackage(Configuration.class)
+                        .get("Configuration.locale.lang", "")), "Overwrote stock language");
+                config.setLocale(java.util.Locale.SIMPLIFIED_CHINESE);
+            }
             check(tabs.indexOfComponent(issues) >= 0, "Missing Issues and Solutions tab");
             if (studio) check(studioPanel(tabs) != null, "Studio did not open automatically");
             frame.setSize(1680, 990);
@@ -151,6 +191,16 @@ public final class StudioSmoke {
                             == Character.UnicodeScript.HAN)), "Expected a Chinese task description");
         } else if (step == 2) {
             capture(frame, "issues");
+            if (prefix.endsWith("-1")) {
+                milestones(machine, issues);
+                for (int i = 0; i < tabs.getTabCount(); i++) {
+                    if (tabs.isEnabledAt(i)) {
+                        tabs.setSelectedIndex(i);
+                        check(tabs.getSelectedComponent().isShowing(), "Unreachable tab " + i);
+                    }
+                }
+                console.println("TABS PASS " + prefix + " count=" + tabs.getTabCount());
+            }
             openStudio(frame);
         } else if (step == 3) {
             StudioPanel panel = studioPanel(tabs);

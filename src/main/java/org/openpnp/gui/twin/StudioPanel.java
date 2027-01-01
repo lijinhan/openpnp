@@ -58,6 +58,10 @@ public final class StudioPanel extends JPanel {
     private final JLabel mode = label("只读监看",13,true,GREEN);
     final JButton switchView;
     private final boolean live;
+    private final JPanel brand = row(8);
+    private final JPanel nav = row(6);
+    private final JLabel product = label("LumenPnP",21,true,INK);
+    private final JLabel version = label(" /  4.1",14,false,MUTED);
 
     public StudioPanel(Observer observer, Path layoutFile, JButton previewAction) {
         super(new BorderLayout(0,12));
@@ -74,12 +78,10 @@ public final class StudioPanel extends JPanel {
         setBorder(new EmptyBorder(16,18,12,18));
         setPreferredSize(new Dimension(960,660));
         JPanel top = panel(new BorderLayout(6,0));
-        JPanel brand = row(8);
         brand.add(new Opal());
-        brand.add(label("LumenPnP",21,true,INK));
-        brand.add(label(" /  4.1",14,false,MUTED));
+        brand.add(product);
+        brand.add(version);
         top.add(brand,BorderLayout.WEST);
-        JPanel nav = row(6);
         if (previewAction != null) {
             nav.add(label("离线演示",13,true,new Color(0x9E4626)));
             nav.add(previewAction);
@@ -235,6 +237,12 @@ public final class StudioPanel extends JPanel {
         boolean narrow = live && getWidth()<790;
         switchView.setVisible(narrow);
         switchView.setText(showObjects ? "视图" : "物件");
+        // Shrink branding before it could obscure the status or object controls.
+        int space = getWidth()-getInsets().left-getInsets().right-nav.getPreferredSize().width-6;
+        int productWidth = 60 + product.getPreferredSize().width;
+        product.setVisible(space >= productWidth);
+        version.setVisible(space >= productWidth + 8 + version.getPreferredSize().width);
+        brand.setVisible(space >= 52);
         side.setVisible(!narrow || showObjects);
         main.setVisible(!narrow || !showObjects);
         int width = narrow ? Math.max(270, getWidth()-getInsets().left-getInsets().right) : 292;
