@@ -45,7 +45,7 @@ public final class StudioPanel extends JPanel {
     final JTextField[] fields = new JTextField[7];
     private static final String[] SHAPES = {"rect","round","tray","pcb"};
     private final CardLayout cards = new CardLayout();
-    private final JPanel side = panel(cards);
+    final JPanel side = panel(cards);
     private final JLabel editTitle = label("添加物件",17,true,INK);
     private final Observer observer;
     private final Path layoutFile;
@@ -53,10 +53,22 @@ public final class StudioPanel extends JPanel {
     private double[] previous;
     private int editing = -1;
     private boolean dirty;
+    private boolean showObjects;
+    final JPanel main = panel(new BorderLayout(0,12));
+    private final JLabel mode = label("只读监看",13,true,GREEN);
+    final JButton switchView;
+    private final boolean live;
 
     public StudioPanel(Observer observer, Path layoutFile, JButton previewAction) {
         super(new BorderLayout(0,12));
         this.observer = observer;
+        live = previewAction==null;
+        switchView=button("物件","在整机视图和台面物件之间切换",false,() -> {
+            showObjects=!showObjects;
+            revalidate();
+            repaint();
+        });
+        switchView.setVisible(false);
         this.layoutFile = layoutFile;
         setBackground(BG);
         setBorder(new EmptyBorder(16,18,12,18));
@@ -73,13 +85,14 @@ public final class StudioPanel extends JPanel {
             nav.add(previewAction);
         }
         else {
-            nav.add(label("只读监看",13,true,GREEN));
+            nav.add(mode);
+            nav.add(switchView);
         }
         nav.add(button("复位视角","仅重置视角，不会移动设备",false,scene::resetView));
         top.add(nav,BorderLayout.EAST);
         add(top,BorderLayout.NORTH);
         JPanel body = panel(new BorderLayout(12,0));
-        JPanel main = panel(new BorderLayout(0,12));
+
         JPanel view = card(false);
         JPanel heading = panel(new BorderLayout());
         heading.add(label("整机视图",17,true,INK),BorderLayout.WEST);
@@ -208,11 +221,27 @@ public final class StudioPanel extends JPanel {
                 }
                 else {
                     poll.stop();
+                    mode.setText("位置未知");
+                    mode.setForeground(new Color(0x9E4626));
                     hidePose();
                 }
             }
         });
         updateReading();
+    }
+
+    /** Keep the position warning visible even when the camera split leaves a narrow viewport. */
+    @Override public void doLayout() {
+        boolean narrow = live && getWidth()<790;
+        switchView.setVisible(narrow);
+        switchView.setText(showObjects ? "视图" : "物件");
+        side.setVisible(!narrow || showObjects);
+        main.setVisible(!narrow || !showObjects);
+        int width = narrow ? Math.max(270, getWidth()-getInsets().left-getInsets().right) : 292;
+        if (side.getPreferredSize().width!=width) {
+            side.setPreferredSize(new Dimension(width,440));
+        }
+        super.doLayout();
     }
 
     public void setCalibration(double[] bottom,double[] primary,double[] secondary) {
@@ -389,6 +418,9 @@ public final class StudioPanel extends JPanel {
         catch (RuntimeException exception) {
             reading=new Reading("状态未知","无法读取设备，已隐藏机头");
         }
+        mode.setText(reading.title);
+        mode.setForeground(reading.axes==null ? new Color(0x9E4626) : GREEN);
+        mode.setToolTipText(reading.detail);
         status.setText(reading.title);
         detail.setText(reading.detail);
         detail.setToolTipText(reading.detail);
@@ -406,8 +438,8 @@ public final class StudioPanel extends JPanel {
                 values[i].setText(dec(p[i]));
             }
         }
-        center.setEnabled(true);
-        edge.setEnabled(true);
+        center.setEnabled(live);
+        edge.setEnabled(live);
     }
 
     private static final class Opal extends JComponent {

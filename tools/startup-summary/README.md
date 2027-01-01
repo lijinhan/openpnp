@@ -16,4 +16,4 @@ cargo run --offline --release -- "OpenPnP.log"
 - 探针报告按采样次数排序。包含阻塞和等待的样本数不能表示 CPU 用时。主窗口打开事件也不能代表绘制完成。
 - 缺失数据、超时、样本数量不符和多次启动的记录会分别提示。
 
-当前交付环境没有 rustc 或 cargo。工具提供源码和五项单元测试，尚未编译或运行这些 Rust 测试。Windows 探针和 Java 内部计时均可独立使用，无需安装 Rust。
+Windows 工作流会离线编译工具并运行五项 Rust 单元测试。Windows 探针和 Java 内部计时均可独立使用，无需安装 Rust。

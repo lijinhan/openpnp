@@ -23,6 +23,7 @@ import java.awt.AWTEvent;
 import java.awt.BorderLayout;
 import org.openpnp.gui.twin.StudioBridge;
 import org.openpnp.gui.twin.StudioStyle;
+import org.openpnp.gui.twin.StudioTabs;
 import org.openpnp.util.StartupTiming;
 
 import java.awt.Color;
@@ -306,6 +307,9 @@ public class MainFrame extends JFrame {
 
     @Override
     public void paint(java.awt.Graphics graphics) {
+        if (isShowing()) {
+            StartupTiming.mark("frame.paintEntered");
+        }
         super.paint(graphics);
         if (isShowing()) {
             StartupTiming.firstPaint();
@@ -363,14 +367,20 @@ public class MainFrame extends JFrame {
         	// If the window is not within any screen, reset it to the default position.
             setBounds(PREF_WINDOW_X_DEF, PREF_WINDOW_Y_DEF, PREF_WINDOW_WIDTH_DEF, PREF_WINDOW_HEIGHT_DEF);
         }
+        StartupTiming.mark("frame.geometry");
         jobPanel = new JobPanel(configuration, this);
+        StartupTiming.mark("frame.jobPanel");
         panelsPanel = new PanelsPanel(configuration, this);
         boardsPanel = new BoardsPanel(configuration, this);
         partsPanel = new PartsPanel(configuration, this);
         packagesPanel = new PackagesPanel(configuration, this);
+        StartupTiming.mark("frame.libraries");
         feedersPanel = new FeedersPanel(configuration, this);
+        StartupTiming.mark("frame.feeders");
         machineSetupPanel = new MachineSetupPanel();
+        StartupTiming.mark("frame.setup");
         issuesAndSolutionsPanel = new IssuesAndSolutionsPanel(configuration, this);
+        StartupTiming.mark("frame.issues");
         visionSettingsPanel = new VisionSettingsPanel(this);
 
         StartupTiming.mark("frame.panels");
@@ -746,6 +756,9 @@ public class MainFrame extends JFrame {
             });
 
         tabs = new JTabbedPane(JTabbedPane.TOP);
+        if (Boolean.getBoolean("openpnp.studio")) {
+            StudioTabs.apply(tabs);
+        }
         splitPaneMachineAndTabs.setRightComponent(tabs);
 
         splitPaneMachineAndTabs

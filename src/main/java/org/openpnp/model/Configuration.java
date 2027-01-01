@@ -911,6 +911,7 @@ public class Configuration extends AbstractModelObject {
 
     private void loadMachine(File file) throws Exception {
         Serializer serializer = createSerializer();
+        StartupTiming.mark("config.machineInput");
         MachineConfigurationHolder holder = serializer.read(MachineConfigurationHolder.class, file);
         machine = holder.machine;
     }

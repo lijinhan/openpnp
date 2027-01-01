@@ -17,6 +17,7 @@ import java.util.List;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicReference;
+import java.util.prefs.Preferences;
 import javax.imageio.ImageIO;
 import javax.swing.*;
 import org.openpnp.Main;
@@ -54,6 +55,10 @@ public final class StudioSmoke {
         Path home = Files.createTempDirectory(runner, "openpnp-gui-");
         System.setProperty("user.home", home.toString());
         System.setProperty("configDir", Files.createDirectory(home.resolve("blank")).toString());
+        // GitHub-hosted Windows runners use an ephemeral user registry.
+        Preferences settings = Preferences.userNodeForPackage(Configuration.class);
+        settings.put("Configuration.locale.lang", "zh");
+        settings.put("Configuration.locale.country", "CN");
         String id = System.getProperty("smoke.run", "");
         check(id.matches("[0-9]{0,6}"), "smoke.run must be numeric");
         prefix = (studio ? "studio" : "baseline") + (id.isEmpty() ? "" : "-" + id);
@@ -136,9 +141,14 @@ public final class StudioSmoke {
             tabs.setSelectedComponent(issues);
         } else if (step == 1) {
             check(issues.isShowing(), "Issues tab not showing");
+            // Respect OpenPnP's delayed automatic search before testing a manual refresh.
+            if (machine.getSolutions().getRowCount() == 0) return;
             issues.findIssuesAndSolutions();
             rowCount = machine.getSolutions().getRowCount();
             check(rowCount > 0, "No issues found");
+            check(machine.getSolutions().getIssues().stream().anyMatch(issue ->
+                    issue.getIssue().codePoints().anyMatch(ch -> Character.UnicodeScript.of(ch)
+                            == Character.UnicodeScript.HAN)), "Expected a Chinese task description");
         } else if (step == 2) {
             capture(frame, "issues");
             openStudio(frame);
@@ -146,6 +156,8 @@ public final class StudioSmoke {
             StudioPanel panel = studioPanel(tabs);
             check(panel != null && panel.isShowing(), "Studio not showing");
             check(unknownAxes(panel) >= 5, "Unexpected pose on an offline machine");
+            check(panel.getVisibleRect().width >= panel.getWidth()-1,
+                    "Panel is clipped horizontally: " + panel.getVisibleRect() + " / " + panel.getSize());
             capture(frame, "studio");
             tabs.setSelectedComponent(issues);
         } else {
@@ -194,6 +206,7 @@ public final class StudioSmoke {
             check(timings.stream().anyMatch(s -> s.startsWith("[startup] stage=app.startupScript ")),
                     "Startup script did not return");
             Files.write(results.resolve(prefix + "-timing.log"), timings, StandardCharsets.UTF_8);
+            for (String record : timings) console.println(prefix + " " + record);
             console.println("GUI PASS " + prefix + " welcomeClosed=" + closedWelcome
                     + " issues=" + rowCount + " axes=unknown");
             exit = 0;

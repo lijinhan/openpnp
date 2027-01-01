@@ -34,14 +34,8 @@ public final class StudioBridge implements StudioPanel.Observer {
         scroll.setMinimumSize(new Dimension(200,200));
         scroll.getVerticalScrollBar().setUnitIncrement(18);
         scroll.getHorizontalScrollBar().setUnitIncrement(18);
-        scroll.getViewport().addChangeListener(e -> {
-            Dimension area=scroll.getViewport().getExtentSize();
-            Dimension size=new Dimension(Math.max(790,area.width),Math.max(555,area.height));
-            if (!size.equals(panel.getPreferredSize())) {
-                panel.setPreferredSize(size);
-                panel.revalidate();
-            }
-        });
+        // The viewport expands a non-scrollable view to fill the available space.
+        panel.setPreferredSize(new Dimension(476,555));
         frame.getTabs().addTab("3D · LumenPnP",scroll);
         frame.addWindowListener(new WindowAdapter() {
             @Override public void windowClosed(WindowEvent e) {

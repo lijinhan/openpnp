@@ -63,6 +63,27 @@ class StudioPanelTest {
         return new StudioPanel(feed, directory.resolve("layout.properties"), null);
     }
 
+    @Test
+    void narrowWindowsKeepBothViewsReachable() throws Exception {
+        SwingUtilities.invokeAndWait(() -> {
+            StudioPanel panel = panel(new Feed());
+            panel.setSize(505, 600);
+            panel.doLayout();
+            assertTrue(panel.switchView.isVisible());
+            assertTrue(panel.main.isVisible());
+            assertFalse(panel.side.isVisible());
+            panel.switchView.doClick(0);
+            panel.doLayout();
+            assertTrue(panel.side.isVisible());
+            assertFalse(panel.main.isVisible());
+            panel.setSize(975, 600);
+            panel.doLayout();
+            assertTrue(panel.side.isVisible());
+            assertTrue(panel.main.isVisible());
+            assertFalse(panel.switchView.isVisible());
+        });
+    }
+
     private static JButton action(Container component, String label) {
         for (Component child : component.getComponents()) {
             if (child instanceof JButton && label.equals(((JButton) child).getText())) {

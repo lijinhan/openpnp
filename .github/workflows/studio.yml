@@ -28,7 +28,7 @@ jobs:
       - name: Run Windows tests and package
         shell: pwsh
         run: |
-          mvn -B -ntp "-Dfile.encoding=UTF-8" "-Dtest=IssueTextTest,MachineSceneTest,StudioPanelTest,TwinPoseSourceTest,StartupTimingTest" package
+          mvn -B -ntp "-Dfile.encoding=UTF-8" "-Dtest=IssueTextTest,MachineSceneTest,StudioPanelTest,TwinPoseSourceTest,StartupTimingTest,StudioTabsTest" package
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
           mvn -B -ntp "-Dfile.encoding=UTF-8" "-Duser.language=zh" "-Duser.country=CN" "-Dtest=IssueTextTest" test
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
