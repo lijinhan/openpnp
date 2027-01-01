@@ -1,0 +1,78 @@
+name: Studio Windows and Rust
+on:
+  push:
+    branches: ['studio/lumenpnp-v41-zh']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: studio-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  windows:
+    if: github.repository == 'lijinhan/openpnp'
+    runs-on: windows-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+      - name: Run Windows tests and package
+        shell: pwsh
+        run: |
+          mvn -B -ntp "-Dfile.encoding=UTF-8" "-Dtest=IssueTextTest,MachineSceneTest,StudioPanelTest,TwinPoseSourceTest,StartupTimingTest" package
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          mvn -B -ntp "-Dfile.encoding=UTF-8" "-Duser.language=zh" "-Duser.country=CN" "-Dtest=IssueTextTest" test
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+      - run: Copy-Item tools/Studio.cmd target/Studio.cmd
+      - name: Exercise real Swing windows with empty simulator profiles
+        shell: pwsh
+        run: |
+          javac -encoding UTF-8 -cp "target/classes;target/lib/*" -d target/gui-smoke tools/gui-smoke/StudioSmoke.java
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          foreach ($n in 1..3) {
+            $modes = if ($n % 2) { 'false', 'true' } else { 'true', 'false' }
+            foreach ($mode in $modes) {
+              java "--add-opens=java.base/java.lang=ALL-UNNAMED" "--add-opens=java.desktop/java.awt=ALL-UNNAMED" "--add-opens=java.desktop/java.awt.color=ALL-UNNAMED" "-Dfile.encoding=UTF-8" "-Dopenpnp.startupTiming=true" "-Dopenpnp.studio=$mode" "-Dsmoke.run=$n" -cp "target/gui-smoke;target/classes;target/lib/*" StudioSmoke
+              if ($LASTEXITCODE) { exit $LASTEXITCODE }
+            }
+          }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: studio-verification
+          retention-days: 14
+          path: |
+            gui-results/
+            target/surefire-reports/*.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: OpenPnP-2.6-Studio-Windows
+          retention-days: 14
+          path: |
+            target/openpnp-gui-*.jar
+            target/lib/
+            target/Studio.cmd
+  rust:
+    if: github.repository == 'lijinhan/openpnp'
+    runs-on: windows-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: cargo test --offline --manifest-path tools/startup-summary/Cargo.toml
+      - run: cargo build --release --offline --manifest-path tools/startup-summary/Cargo.toml
+      - uses: actions/upload-artifact@v4
+        with:
+          name: startup-summary-Windows
+          retention-days: 14
+          path: tools/startup-summary/target/release/startup-summary.exe
