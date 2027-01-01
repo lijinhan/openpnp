@@ -2,6 +2,12 @@
 
 # OpenPnP
 
+> **LumenPnP v4.1 中文工作台 · 开发分支**
+>
+> [试用说明](STUDIO-ZH.md) · [开发需求](docs/studio-zh/REQUIREMENTS.md) · [开发计划](docs/studio-zh/ROADMAP.md) · [开发交接](docs/studio-zh/HANDOFF.md) · [测试与验收](docs/studio-zh/VERIFICATION.md)
+>
+> 当前为 Windows 模拟器测试版，实机连续同步和生产验收尚未完成。下方是上游项目说明。
+
 Open Source SMT Pick and Place Hardware and Software
 
 ## Introduction
