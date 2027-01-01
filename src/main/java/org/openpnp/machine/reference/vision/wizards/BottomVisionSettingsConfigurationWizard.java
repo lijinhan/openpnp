@@ -178,9 +178,9 @@ public class BottomVisionSettingsConfigurationWizard extends AbstractConfigurati
                     throw new Exception("There are no specializations on "+subjects+" with the "+settingsHolder.getClass().getSimpleName()+" "+settingsHolder.getShortName()+".");
                 }
                 int result = JOptionPane.showConfirmDialog(getTopLevelAncestor(),
-                        "This will remove the specialized vision settings in:\n\n"+
+                        getStringOrDefault("Studio.Dialog.RemoveSpecific", "This will remove the specialized vision settings in:\n\n")+
                                 new AbstractVisionSettings.ListConverter(false).convertForward(list)+"\n\n"+
-                                "Are you sure?", null,
+                                getStringOrDefault("Studio.Dialog.Confirm", "Are you sure?"), null,
                                 JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE);
                 if (result == JOptionPane.YES_OPTION) {
                     UiUtils.messageBoxOnException(() -> {
@@ -212,7 +212,7 @@ public class BottomVisionSettingsConfigurationWizard extends AbstractConfigurati
         resetButton.addActionListener(e -> {
             UiUtils.messageBoxOnException(() -> {
                 int result = JOptionPane.showConfirmDialog(getTopLevelAncestor(),
-                        "This will reset the bottom vision settings with to the default settings. Are you sure??", null,
+                        getStringOrDefault("Studio.Dialog.ResetBottom", "This will reset the bottom vision settings with to the default settings. Are you sure??"), null,
                         JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE);
                 if (result == JOptionPane.YES_OPTION) {
                     ReferenceBottomVision bottomVision = ReferenceBottomVision.getDefault();
@@ -284,7 +284,7 @@ public class BottomVisionSettingsConfigurationWizard extends AbstractConfigurati
             @Override
             public void resetPipeline() throws Exception {
                 int result = JOptionPane.showConfirmDialog(getTopLevelAncestor(),
-                        "This will replace the Pipeline with the default. Are you sure??", null,
+                        getStringOrDefault("Studio.Dialog.DefaultPipeline", "This will replace the Pipeline with the default. Are you sure??"), null,
                         JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE);
                 if (result == JOptionPane.YES_OPTION) {
                     UiUtils.messageBoxOnException(() -> {

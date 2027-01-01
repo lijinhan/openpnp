@@ -19,6 +19,8 @@
 
 package org.openpnp.gui;
 
+import static org.openpnp.Translations.getStringOrDefault;
+
 import java.awt.BorderLayout;
 import java.awt.Component;
 import java.awt.Frame;
@@ -306,13 +308,13 @@ public class PackagesPanel extends JPanel implements WizardContainer {
         public void actionPerformed(ActionEvent arg0) {
             String id;
             while ((id = JOptionPane.showInputDialog(frame,
-                    "Please enter an ID for the new package.")) != null) {
+                    getStringOrDefault("Studio.Dialog.NewPackage", "Please enter an ID for the new package."))) != null) {
                 id = id.trim();
                 if (id.isEmpty()) {
                     break;
                 }
                 if (configuration.getPackage(id) != null) {
-                    MessageBoxes.errorBox(frame, "Error", "Package ID " + id + " already exists.");
+                    MessageBoxes.errorBox(frame, "Error", getStringOrDefault("Studio.Dialog.PackageId", "Package ID ") + id + getStringOrDefault("Studio.Dialog.IdExists", " already exists."));
                     continue;
                 }
                 Package this_package = new Package(id);
@@ -410,7 +412,7 @@ public class PackagesPanel extends JPanel implements WizardContainer {
         public void actionPerformed(ActionEvent arg0) {
             String id;
             while ((id = JOptionPane.showInputDialog(frame,
-                    "Please enter an ID for the pasted package.")) != null) {
+                    getStringOrDefault("Studio.Dialog.PastePackage", "Please enter an ID for the pasted package."))) != null) {
                 id = id.trim();
                 if (id.isEmpty()) {
                     break;
@@ -418,7 +420,7 @@ public class PackagesPanel extends JPanel implements WizardContainer {
                 if (configuration.getPackage(id) == null) {
                     break;
                 }
-                MessageBoxes.errorBox(frame, "Error", "Package ID " + id + " already exists.");
+                MessageBoxes.errorBox(frame, "Error", getStringOrDefault("Studio.Dialog.PackageId", "Package ID ") + id + getStringOrDefault("Studio.Dialog.IdExists", " already exists."));
             }
             if (id == null || id.isEmpty()) {
                 return;

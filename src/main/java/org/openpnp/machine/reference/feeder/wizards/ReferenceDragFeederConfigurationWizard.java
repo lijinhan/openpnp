@@ -471,7 +471,7 @@ public class ReferenceDragFeederConfigurationWizard
                 if (image == null) {
                     MessageBoxes.errorBox(ReferenceDragFeederConfigurationWizard.this,
                             "No Image Selected",
-                            "Please select an area of the camera image using the mouse.");
+                            getStringOrDefault("Studio.Dialog.SelectRegion", "Please select an area of the camera image using the mouse."));
                 }
                 else {
                     labelTemplateImage.setIcon(new ImageIcon(image));

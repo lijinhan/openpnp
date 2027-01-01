@@ -341,7 +341,7 @@ public class Neoden4FeederConfigurationWizard extends AbstractReferenceFeederCon
                 if (image == null) {
                     MessageBoxes.errorBox(MainFrame.get(),
                             "No Image Selected",
-                            "Please select an area of the camera image using the mouse.");
+                            getStringOrDefault("Studio.Dialog.SelectRegion", "Please select an area of the camera image using the mouse."));
                 }
                 else {
                     labelTemplateImage.setIcon(new ImageIcon(image));
@@ -378,7 +378,7 @@ public class Neoden4FeederConfigurationWizard extends AbstractReferenceFeederCon
 
 				if (actuator == null) {
 					MessageBoxes.errorBox(contentPanel, "Error",
-							String.format("Can't find actuator '%s'", actuatorName));
+                            String.format(getStringOrDefault("Studio.Dialog.MissingActuator", "Can't find actuator '%s'"), actuatorName));
 				} else {
 
 					UiUtils.submitUiMachineTask(() -> {

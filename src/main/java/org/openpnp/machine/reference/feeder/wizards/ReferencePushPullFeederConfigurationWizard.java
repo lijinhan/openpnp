@@ -645,7 +645,7 @@ extends AbstractReferenceFeederConfigurationWizard {
         public void actionPerformed(ActionEvent e) {
             PipelineType type = (PipelineType) pipelineType.getSelectedItem();
             int result = JOptionPane.showConfirmDialog(getTopLevelAncestor(),
-                    "This will reset the pipeline to the "+type+" type default. Are you sure?",
+                    getStringOrDefault("Studio.Dialog.ResetPipeline", "This will reset the pipeline to the ")+type+getStringOrDefault("Studio.Dialog.PipelineDefault", " type default. Are you sure?"),
                     null, JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE);
             if (result == JOptionPane.YES_OPTION) {
                 applyAction.actionPerformed(null);
@@ -681,7 +681,7 @@ extends AbstractReferenceFeederConfigurationWizard {
         @Override
         public void actionPerformed(ActionEvent e) {
             int result = JOptionPane.showConfirmDialog(getTopLevelAncestor(),
-                    "This will reset the recorded feed count of this feeder. Are you sure?",
+                    getStringOrDefault("Studio.Dialog.ResetCount", "This will reset the recorded feed count of this feeder. Are you sure?"),
                     null, JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE);
             if (result == JOptionPane.YES_OPTION) {
                 UiUtils.messageBoxOnException(() -> {
@@ -743,9 +743,9 @@ extends AbstractReferenceFeederConfigurationWizard {
                     // ask the user
                     result = JOptionPane.showConfirmDialog(getTopLevelAncestor(),
                             "<html>"
-                            + "<p>This may overwrite all your current settings. Are you sure?</p>"
+                            + getStringOrDefault("Studio.Dialog.OverwriteAll", "<p>This may overwrite all your current settings. Are you sure?</p>")
                             +(feeder.isUsedAsTemplate() ? 
-                                    "<br/><p color=\"red\">This feeder is marked as template. Are you really, really sure?</p>" : "")
+                                    getStringOrDefault("Studio.Dialog.IsTemplate", "<br/><p color=\"red\">This feeder is marked as template. Are you really, really sure?</p>") : "")
                             + "</html>",
                             null, JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE);
                 }
@@ -775,7 +775,7 @@ extends AbstractReferenceFeederConfigurationWizard {
                     if (report.length() == 0) {
                         report.append("No action taken.");
                     }
-                    JOptionPane.showMessageDialog(getTopLevelAncestor(), "<html>"+report+"</html>", "OCR Report", JOptionPane.INFORMATION_MESSAGE);
+                    JOptionPane.showMessageDialog(getTopLevelAncestor(), "<html>"+report+"</html>", getStringOrDefault("Studio.Dialog.Report", "OCR Report"), JOptionPane.INFORMATION_MESSAGE);
                 });
             });
         }
@@ -826,7 +826,7 @@ extends AbstractReferenceFeederConfigurationWizard {
                 if (report.length() == 0) {
                     report.append("No action taken.");
                 }
-                JOptionPane.showMessageDialog(getTopLevelAncestor(), "<html>"+report+"</html>", "OCR Report", JOptionPane.INFORMATION_MESSAGE);
+                JOptionPane.showMessageDialog(getTopLevelAncestor(), "<html>"+report+"</html>", getStringOrDefault("Studio.Dialog.Report", "OCR Report"), JOptionPane.INFORMATION_MESSAGE);
             });
         }
     };
@@ -854,9 +854,9 @@ extends AbstractReferenceFeederConfigurationWizard {
                     throw new Exception("No suitable template feeder found.");
                 }
                 int result = JOptionPane.showConfirmDialog(getTopLevelAncestor(),
-                        "<html><p>This will overwrite the selected settings with those from the template:<br/><br/>"
+                        getStringOrDefault("Studio.Dialog.TemplateSettings", "<html><p>This will overwrite the selected settings with those from the template:<br/><br/>")
                                 + feeder.getCloneTemplateStatus()+"<br/><br/>"
-                                + "Are you sure?",
+                                + getStringOrDefault("Studio.Dialog.Confirm", "Are you sure?"),
                                 null, JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE);
                 if (result == JOptionPane.YES_OPTION) {
                     feeder.smartClone(null, 
@@ -892,9 +892,9 @@ extends AbstractReferenceFeederConfigurationWizard {
                     throw new Exception("No suitable feeders found to clone to.");
                 }
                 int result = JOptionPane.showConfirmDialog(getTopLevelAncestor(),
-                        "<html>This will overwrite the selected settings in all the target feeders:<br/><br/>"
+                        getStringOrDefault("Studio.Dialog.TargetSettings", "<html>This will overwrite the selected settings in all the target feeders:<br/><br/>")
                                 + feeder.getCloneTemplateStatus()+"<br/><br/>   "
-                                +"Are you sure?</html>",
+                                +getStringOrDefault("Studio.Dialog.ConfirmHtml", "Are you sure?</html>"),
                                 null, JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE);
                 if (result == JOptionPane.YES_OPTION) {
                     for (ReferencePushPullFeeder targetFeeder : feeder.getCompatibleFeeders()) {

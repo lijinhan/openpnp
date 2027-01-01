@@ -19,6 +19,8 @@
 
 package org.openpnp.gui.wizards;
 
+import static org.openpnp.Translations.getStringOrDefault;
+
 import java.awt.Font;
 import java.awt.HeadlessException;
 import java.awt.event.ActionEvent;
@@ -366,9 +368,9 @@ public class CameraVisionConfigurationWizard extends AbstractConfigurationWizard
             if ((x != 0 || y != 0) 
                     && !initialJogWarningDisplayed) {
                 int result = JOptionPane.showConfirmDialog(getTopLevelAncestor(),
-                        "<html>This will move "+jogTool.getName()+" for one jog increment and back. <br/>"
-                                + ((jogTool instanceof Camera) ? "" : "<span style=\"color:red\">WARNING: No move to Safe Z!</span><br/>")
-                                + "Are you sure?</html>",
+                        getStringOrDefault("Studio.Dialog.Jog", "<html>This will move ")+jogTool.getName()+getStringOrDefault("Studio.Dialog.JogReturn", " for one jog increment and back. <br/>")
+                                + ((jogTool instanceof Camera) ? "" : getStringOrDefault("Studio.Dialog.UnsafeZ", "<span style=\"color:red\">WARNING: No move to Safe Z!</span><br/>"))
+                                + getStringOrDefault("Studio.Dialog.ConfirmHtml", "Are you sure?</html>"),
                                 null, JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE);
                 if (result == JOptionPane.NO_OPTION) {
                     // cancel this

@@ -32,7 +32,22 @@ jobs:
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
           mvn -B -ntp "-Dfile.encoding=UTF-8" "-Duser.language=zh" "-Duser.country=CN" "-Dtest=IssueTextTest,StudioTranslationTest" test
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
-      - run: Copy-Item tools/Studio.cmd target/Studio.cmd
+      - name: Check the actual simulator launcher with the packaged jar
+        shell: pwsh
+        run: |
+          Copy-Item tools/examples target/examples -Recurse
+          foreach ($cmd in "Start-Simulator.cmd", "Studio.cmd") {
+            $body = (Get-Content -Raw "tools/$cmd") -replace "\r?\n", "`r`n"
+            [IO.File]::WriteAllText((Join-Path $pwd "target/$cmd"), $body, [Text.Encoding]::ASCII)
+          }
+          javac -encoding UTF-8 -cp "target/classes;target/lib/*" -d target/launcher tools/gui-smoke/SimulatorLaunchCheck.java
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          'Premain-Class: SimulatorLaunchCheck' | Set-Content -Encoding ascii target/test.mf
+          jar --create --file target/test.jar --manifest target/test.mf -C target/launcher .
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          $env:JAVA_TOOL_OPTIONS = "-javaagent:test.jar"
+          & ./target/Start-Simulator.cmd
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
       - name: Exercise real Swing windows with empty simulator profiles
         shell: pwsh
         run: |
@@ -97,6 +112,8 @@ jobs:
             target/openpnp-gui-*.jar
             target/lib/
             target/Studio.cmd
+            target/Start-Simulator.cmd
+            target/examples/
   rust:
     if: github.repository == 'lijinhan/openpnp'
     runs-on: windows-latest

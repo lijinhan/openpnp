@@ -912,7 +912,7 @@ public class ReferenceNozzle extends AbstractNozzle implements HeadMountable {
         @Override
         public void actionPerformed(ActionEvent arg0) {
             if (getHead().getNozzles().size() == 1) {
-                MessageBoxes.errorBox(null, "Error: Nozzle Not Deleted", "Can't delete last nozzle. There must be at least one nozzle.");
+                MessageBoxes.errorBox(null, "Error: Nozzle Not Deleted", getStringOrDefault("Studio.Dialog.LastNozzle", "Can't delete last nozzle. There must be at least one nozzle."));
                 return;
             }
             int ret = JOptionPane.showConfirmDialog(MainFrame.get(),

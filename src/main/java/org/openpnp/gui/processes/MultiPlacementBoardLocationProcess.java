@@ -19,6 +19,8 @@
 
 package org.openpnp.gui.processes;
 
+import static org.openpnp.Translations.getStringOrDefault;
+
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.geom.AffineTransform;
@@ -55,14 +57,14 @@ public class MultiPlacementBoardLocationProcess {
 
     private int step = -1;
     private String[] instructionsAuto = new String[] {
-            "<html><body>Select two or more (four or more is better) easily identifiable placements in the placements table. They should be near the corners of the board. Click Next to continue and the camera will move near one of the selected placements.</body></html>",
-            "<html><body>Now, manually jog the camera's crosshairs over the center of %s. Try to be as precise as possible. Click Next to continue to the next placement.</body></html>",
-            "<html><body>The board's location and rotation have been set. Click Finish to position the camera at the board's origin, or Cancel to reject the changes.</body></html>",};
+            getStringOrDefault("Studio.Dialog.AutoBoard", "<html><body>Select two or more (four or more is better) easily identifiable placements in the placements table. They should be near the corners of the board. Click Next to continue and the camera will move near one of the selected placements.</body></html>"),
+            getStringOrDefault("Studio.Dialog.AlignBoard", "<html><body>Now, manually jog the camera's crosshairs over the center of %s. Try to be as precise as possible. Click Next to continue to the next placement.</body></html>"),
+            getStringOrDefault("Studio.Dialog.BoardDone", "<html><body>The board's location and rotation have been set. Click Finish to position the camera at the board's origin, or Cancel to reject the changes.</body></html>"),};
 
     private String[] instructionsManual = new String[] {
-            "<html><body>Select two or more (four or more is better) easily identifiable placements in the placements table. They should be near the corners of the board. Click Next to continue.</body></html>",
-            "<html><body>Now, manually jog the camera's crosshairs over the center of %s. Try to be as precise as possible. Click Next to continue to the next placement.</body></html>",
-            "<html><body>The board's location and rotation have been set. Click Finish to position the camera at the board's origin, or Cancel to reject the changes.</body></html>",};
+            getStringOrDefault("Studio.Dialog.ManualBoard", "<html><body>Select two or more (four or more is better) easily identifiable placements in the placements table. They should be near the corners of the board. Click Next to continue.</body></html>"),
+            getStringOrDefault("Studio.Dialog.AlignBoard", "<html><body>Now, manually jog the camera's crosshairs over the center of %s. Try to be as precise as possible. Click Next to continue to the next placement.</body></html>"),
+            getStringOrDefault("Studio.Dialog.BoardDone", "<html><body>The board's location and rotation have been set. Click Finish to position the camera at the board's origin, or Cancel to reject the changes.</body></html>"),};
 
     private String placementId;
     private List<Placement> placements;
@@ -153,9 +155,9 @@ public class MultiPlacementBoardLocationProcess {
             mainFrame.hideInstructions();
         }
         else {
-            String title = String.format("Set Board Location (%d / 3)", step + 1);
+            String title = String.format(getStringOrDefault("Studio.Dialog.BoardTitle", "Set Board Location (%d / 3)"), step + 1);
             mainFrame.showInstructions(title, String.format(autoMove ? instructionsAuto[step] : instructionsManual[step], placementId), true, true,
-                    step == 2 ? "Finish" : "Next", cancelActionListener, proceedActionListener);
+                    step == 2 ? getStringOrDefault("Studio.Dialog.Finish", "Finish") : getStringOrDefault("Studio.Dialog.Next", "Next"), cancelActionListener, proceedActionListener);
         }
     }
 
@@ -164,7 +166,7 @@ public class MultiPlacementBoardLocationProcess {
         placements = jobPanel.getJobPlacementsPanel().getSelections();
         nPlacements = placements.size();
         if (nPlacements < 2) {
-            MessageBoxes.errorBox(mainFrame, "Error", "Please select at least two placements.");
+            MessageBoxes.errorBox(mainFrame, "Error", getStringOrDefault("Studio.Dialog.SelectTwo", "Please select at least two placements."));
             return false;
         }
         
@@ -196,7 +198,7 @@ public class MultiPlacementBoardLocationProcess {
         //Save the result of the current placement measurement
         Location measuredLocation = camera.getLocation();
         if (measuredLocation == null) {
-            MessageBoxes.errorBox(mainFrame, "Error", "Please position the camera.");
+            MessageBoxes.errorBox(mainFrame, "Error", getStringOrDefault("Studio.Dialog.PositionCamera", "Please position the camera."));
             return false;
         }
         measuredLocations.add(measuredLocation);
@@ -265,32 +267,32 @@ public class MultiPlacementBoardLocationProcess {
             
             String errString = "";
             if (ai.xScale > 0 && Math.abs(ai.xScale-1) > props.scalingTolerance) {
-                errString += "x scaling = " + String.format("%.5f", ai.xScale) + " which is outside the expected range of [" +
+                errString += getStringOrDefault("Studio.Dialog.XScale", "x scaling = ") + String.format("%.5f", ai.xScale) + getStringOrDefault("Studio.Dialog.OutOfRange", " which is outside the expected range of [") +
                         String.format("%.5f", 1-props.scalingTolerance) + ", " + String.format("%.5f", 1+props.scalingTolerance) + "], ";
             }
             else if (ai.xScale < 0 && Math.abs(ai.xScale+1) > props.scalingTolerance) {
-                errString += "x scaling = " + String.format("%.5f", ai.xScale) + " which is outside the expected range of [" +
+                errString += getStringOrDefault("Studio.Dialog.XScale", "x scaling = ") + String.format("%.5f", ai.xScale) + getStringOrDefault("Studio.Dialog.OutOfRange", " which is outside the expected range of [") +
                         String.format("-%.5f", 1+props.scalingTolerance) + ", " + String.format("-%.5f", 1-props.scalingTolerance) + "], ";
             }
             if (Math.abs(ai.yScale-1) > props.scalingTolerance) {
-                errString += "y scaling = " + String.format("%.5f", ai.yScale) + " which is outside the expected range of [" +
+                errString += getStringOrDefault("Studio.Dialog.YScale", "y scaling = ") + String.format("%.5f", ai.yScale) + getStringOrDefault("Studio.Dialog.OutOfRange", " which is outside the expected range of [") +
                         String.format("%.5f", 1-props.scalingTolerance) + ", " + String.format("%.5f", 1+props.scalingTolerance) + "], ";
             }
             if (Math.abs(ai.xShear) > props.shearingTolerance) {
-                errString += "x shearing = " + String.format("%.5f", ai.xShear) + " which is outside the expected range of [" +
+                errString += getStringOrDefault("Studio.Dialog.XShear", "x shearing = ") + String.format("%.5f", ai.xShear) + getStringOrDefault("Studio.Dialog.OutOfRange", " which is outside the expected range of [") +
                         String.format("%.5f", -props.shearingTolerance) + ", " + String.format("%.5f", props.shearingTolerance) + "], ";
             }
             if (boardOffset > props.boardLocationTolerance.convertToUnits(LengthUnit.Millimeters).getValue()) {
-                errString += "the board origin moved " + String.format("%.4f", boardOffset) +
-                        "mm which is greater than the allowed amount of " +
+                errString += getStringOrDefault("Studio.Dialog.OriginMoved", "the board origin moved ") + String.format("%.4f", boardOffset) +
+                        getStringOrDefault("Studio.Dialog.OffsetLimit", "mm which is greater than the allowed amount of ") +
                         String.format("%.4f", props.boardLocationTolerance.convertToUnits(LengthUnit.Millimeters).getValue()) + "mm, ";
             }
             if (errString.length() > 0) {
                 errString = errString.substring(0, errString.length()-2); //strip off the last comma and space
-                MessageBoxes.errorBox(mainFrame, "Error", "Results invalid because " + errString + "; double check to ensure you are " +
-                        "jogging the camera to the correct placements.  Other potential remidies include " +
-                        "setting the initial board X, Y, Z, and Rotation in the Boards panel; using a different set of placements; " +
-                        "or changing the allowable tolerances in the MultiPlacementBoardLocationProperties section of machine.xml.");
+                MessageBoxes.errorBox(mainFrame, "Error", getStringOrDefault("Studio.Dialog.InvalidResult", "Results invalid because ") + errString + getStringOrDefault("Studio.Dialog.Recheck", "; double check to ensure you are ") +
+                        getStringOrDefault("Studio.Dialog.CorrectPoint", "jogging the camera to the correct placements.  Other potential remidies include ") +
+                        getStringOrDefault("Studio.Dialog.InitialPosition", "setting the initial board X, Y, Z, and Rotation in the Boards panel; using a different set of placements; ") +
+                        getStringOrDefault("Studio.Dialog.Tolerances", "or changing the allowable tolerances in the MultiPlacementBoardLocationProperties section of machine.xml."));
                 cancel();
                 return false;
             }

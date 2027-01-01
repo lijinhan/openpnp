@@ -19,6 +19,8 @@
 
 package org.openpnp.gui;
 
+import static org.openpnp.Translations.getStringOrDefault;
+
 import java.awt.BorderLayout;
 import java.awt.Component;
 import java.awt.Frame;
@@ -310,19 +312,19 @@ public class PartsPanel extends JPanel implements WizardContainer {
         public void actionPerformed(ActionEvent arg0) {
             if (Configuration.get().getPackages().size() == 0) {
                 MessageBoxes.errorBox(getTopLevelAncestor(), "Error",
-                        "There are currently no packages defined in the system. Please create at least one package before creating a part.");
+                        getStringOrDefault("Studio.Dialog.NoPackages", "There are currently no packages defined in the system. Please create at least one package before creating a part."));
                 return;
             }
 
             String id;
             while ((id = JOptionPane.showInputDialog(frame,
-                    "Please enter an ID for the new part.")) != null) {
+                    getStringOrDefault("Studio.Dialog.NewPart", "Please enter an ID for the new part."))) != null) {
                 id = id.trim();
                 if (id.isEmpty()) {
                     break;
                 }
                 if (configuration.getPart(id) != null) {
-                    MessageBoxes.errorBox(frame, "Error", "Part ID " + id + " already exists.");
+                    MessageBoxes.errorBox(frame, "Error", getStringOrDefault("Studio.Dialog.PartId", "Part ID ") + id + getStringOrDefault("Studio.Dialog.IdExists", " already exists."));
                     continue;
                 }
                 Part part = new Part(id);
@@ -427,7 +429,7 @@ public class PartsPanel extends JPanel implements WizardContainer {
         public void actionPerformed(ActionEvent arg0) {
             String id;
             while ((id = JOptionPane.showInputDialog(frame,
-                    "Please enter an ID for the pasted part.")) != null) {
+                    getStringOrDefault("Studio.Dialog.PastePart", "Please enter an ID for the pasted part."))) != null) {
                 id = id.trim();
                 if (id.isEmpty()) {
                     break;
@@ -435,7 +437,7 @@ public class PartsPanel extends JPanel implements WizardContainer {
                 if (configuration.getPart(id) == null) {
                     break;
                 }
-                MessageBoxes.errorBox(frame, "Error", "Part ID " + id + " already exists.");
+                MessageBoxes.errorBox(frame, "Error", getStringOrDefault("Studio.Dialog.PartId", "Part ID ") + id + getStringOrDefault("Studio.Dialog.IdExists", " already exists."));
             }
             if (id == null || id.isEmpty()) {
                 return;

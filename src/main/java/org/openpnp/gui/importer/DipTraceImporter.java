@@ -19,6 +19,8 @@
 
 package org.openpnp.gui.importer;
 
+import static org.openpnp.Translations.getStringOrDefault;
+
 import java.awt.FileDialog;
 import java.awt.FlowLayout;
 import java.awt.Frame;
@@ -263,9 +265,9 @@ public class DipTraceImporter implements BoardImporter {
                     }
                 }
                 catch (Exception e1) {
-                    MessageBoxes.errorBox(Dlg.this, "Import Error", "The expected file format is the default file export in DipTrace " //$NON-NLS-1$ //$NON-NLS-2$
-                    		+ "PCB: File -> Export -> Pick and Place. The first line indicates RefDes, Name, X (mm), Y (mm), Side, Rotate, Value." //$NON-NLS-1$
-                    		+ "The lines that follow are data."); //$NON-NLS-1$
+                    MessageBoxes.errorBox(Dlg.this, "Import Error", getStringOrDefault("Studio.Dialog.DipTrace", "The expected file format is the default file export in DipTrace ") //$NON-NLS-1$ //$NON-NLS-2$
+                            + getStringOrDefault("Studio.Dialog.DipTraceColumns", "PCB: File -> Export -> Pick and Place. The first line indicates RefDes, Name, X (mm), Y (mm), Side, Rotate, Value.") //$NON-NLS-1$
+                            + getStringOrDefault("Studio.Dialog.DataFollows", "The lines that follow are data.")); //$NON-NLS-1$
                     return;
                 }
                 for (Placement placement : placements) {

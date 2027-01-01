@@ -19,6 +19,8 @@
 
 package org.openpnp.gui.importer;
 
+import static org.openpnp.Translations.getStringOrDefault;
+
 import java.awt.FlowLayout;
 import java.awt.Frame;
 import java.awt.event.ActionEvent;
@@ -302,11 +304,11 @@ public class LabcenterProteusImporter implements BoardImporter {
                     }
                 }
                 catch (Exception e1) {
-                    MessageBoxes.errorBox(Dlg.this, "Import Error", "The expected file format is the default file export in Labcenter Proteus " //$NON-NLS-1$ //$NON-NLS-2$
-                    		+ "Data after header information should be :\n" //$NON-NLS-1$
-							+ "Part ID, Value, Package,[Stock Code,] Layer, Rotation, X, Y\n" //$NON-NLS-1$
-                    		+ "Likely cause: the number of data fields does not match expected input\n" //$NON-NLS-1$
-							+ "ie: Include stock codes check box is not checked but file has stock codes"); //$NON-NLS-1$
+                    MessageBoxes.errorBox(Dlg.this, "Import Error", getStringOrDefault("Studio.Dialog.Proteus", "The expected file format is the default file export in Labcenter Proteus ") //$NON-NLS-1$ //$NON-NLS-2$
+                            + getStringOrDefault("Studio.Dialog.Columns", "Data after header information should be :\n") //$NON-NLS-1$
+                            + getStringOrDefault("Studio.Dialog.ProteusColumns", "Part ID, Value, Package,[Stock Code,] Layer, Rotation, X, Y\n") //$NON-NLS-1$
+                            + getStringOrDefault("Studio.Dialog.FieldCount", "Likely cause: the number of data fields does not match expected input\n") //$NON-NLS-1$
+                            + getStringOrDefault("Studio.Dialog.StockCodes", "ie: Include stock codes check box is not checked but file has stock codes")); //$NON-NLS-1$
                     return;
                 }
                 for (Placement placement : placements) {

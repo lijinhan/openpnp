@@ -19,6 +19,8 @@
 
 package org.openpnp.gui.processes;
 
+import static org.openpnp.Translations.getStringOrDefault;
+
 import java.awt.BasicStroke;
 import java.awt.Color;
 import java.awt.Graphics2D;
@@ -280,7 +282,7 @@ public abstract class CalibrateCameraProcess {
                     return true;
                 }
             }
-            setInstructionsAndProceedAction("Using the jog controls on the Machine Controls panel, jog the camera so that the calibration fiducial at Z = %s is approximately centered in the green circle.  Click Next when ready to proceed.", 
+            setInstructionsAndProceedAction(getStringOrDefault("Studio.Dialog.CenterFiducial", "Using the jog controls on the Machine Controls panel, jog the camera so that the calibration fiducial at Z = %s is approximately centered in the green circle.  Click Next when ready to proceed."),
                     ()->requestOperatorToAdjustDiameterAction(),
                     calibrationLocations.get(calibrationHeightIndex).getLengthZ().toString());
         }
@@ -291,7 +293,7 @@ public abstract class CalibrateCameraProcess {
                 requestOperatorToCenterNozzleTipAction();
                 return true;
             }
-            setInstructionsAndProceedAction("Select a nozzle and load it with the smallest available nozzle tip. Click Next when ready to proceed.",
+            setInstructionsAndProceedAction(getStringOrDefault("Studio.Dialog.SmallestTip", "Select a nozzle and load it with the smallest available nozzle tip. Click Next when ready to proceed."),
                     ()->requestOperatorToCenterNozzleTipAction());
         }
         return true;
@@ -365,7 +367,7 @@ public abstract class CalibrateCameraProcess {
                         pipeline.process();
                         keyPoints = pipeline.getExpectedResult(VisionUtils.PIPELINE_RESULTS_NAME)
                                 .getExpectedListModel(KeyPoint.class, 
-                                        new Exception("Calibration rig fiducial not found."));
+                                        new Exception(getStringOrDefault("Studio.Dialog.FiducialMissing", "Calibration rig fiducial not found.")));
                         resultImage = OpenCvUtils.toBufferedImage(pipeline.getWorkingImage());
                     }
                     catch (Exception e) {
@@ -411,7 +413,7 @@ public abstract class CalibrateCameraProcess {
             }
         };
 
-        setInstructionsAndProceedAction("Use the mouse scroll wheel to zoom in on the fiducial/nozzle tip and then adjust the Detection Diameter spinner until the red circle turns green with a + at its center and is sized to just fit the fiducial/nozzle tip with the + centered on the fiducial/nozzle tip. When ready, click Next to begin the automated calibration collection sequence.", 
+        setInstructionsAndProceedAction(getStringOrDefault("Studio.Dialog.Diameter", "Use the mouse scroll wheel to zoom in on the fiducial/nozzle tip and then adjust the Detection Diameter spinner until the red circle turns green with a + at its center and is sized to just fit the fiducial/nozzle tip with the + centered on the fiducial/nozzle tip. When ready, click Next to begin the automated calibration collection sequence."),
                 ()->fiducialDiameterIsSetAction());
 
         swingWorker.execute();
@@ -470,7 +472,7 @@ public abstract class CalibrateCameraProcess {
 
             @Override
             protected Void doInBackground() throws Exception {
-                publish("Estimating Units Per Pixel.");
+                publish(getStringOrDefault("Studio.Dialog.EstimateScale", "Estimating Units Per Pixel."));
 
                 try {
                     cameraWalker.estimateScaling(advCal.getTrialStep(), new Point(pixelsX/2, pixelsY/2));
@@ -488,7 +490,7 @@ public abstract class CalibrateCameraProcess {
                         testPatternZ);
                 
                 //Walk the fiducial/nozzle tip to the center of the image
-                publish("Finding image center.");
+                publish(getStringOrDefault("Studio.Dialog.FindCenter", "Finding image center."));
                 Logger.trace("Finding image center.");
                 cameraWalker.setLoopGain(advCal.getWalkingLoopGain());
                 centralLocation = cameraWalker.walkToPoint(imageCenterPoint);
@@ -514,7 +516,7 @@ public abstract class CalibrateCameraProcess {
                 
                 if (!cameraWalker.isReadyToWalk()) {
                     if (!isCancelled()) {
-                        UiUtils.showError(new Exception("Could not estimate units per pixel - calibration aborting."));
+                        UiUtils.showError(new Exception(getStringOrDefault("Studio.Dialog.ScaleFailed", "Could not estimate units per pixel - calibration aborting.")));
                     }
                     cleanUpWhenCancelled();
                     return;
@@ -575,7 +577,7 @@ public abstract class CalibrateCameraProcess {
                 // We also swap the targeted corners on Z heights.
                 final double angle0 = Math.atan2((calibrationHeightIndex % 2 == 0) ? -coverageY : coverageY, coverageX);
                 for (int iLine=0; iLine<numberOfLines; iLine++) {
-                    publish(String.format("Initializing radial line %d of %d at calibration Z coordinate %d of %d", 
+                    publish(String.format(getStringOrDefault("Studio.Dialog.InitRadial", "Initializing radial line %d of %d at calibration Z coordinate %d of %d"),
                         iLine+1, numberOfLines, 
                         calibrationHeightIndex+1, numberOfCalibrationHeights));
                     
@@ -633,7 +635,7 @@ public abstract class CalibrateCameraProcess {
                     Collections.shuffle(randomIdx, new Random(loopCount*numberOfCalibrationHeights + calibrationHeightIndex));
                     done = true;
                     for (int iLine=0; iLine<numberOfLines; iLine++) {
-                        publish(String.format("Collecting calibration points along radial line %d of %d, radial step %d, at calibration Z coordinate %d of %d", 
+                        publish(String.format(getStringOrDefault("Studio.Dialog.CollectRadial", "Collecting calibration points along radial line %d of %d, radial step %d, at calibration Z coordinate %d of %d"),
                                 iLine+1, numberOfLines,
                                 loopCount+1,
                                 calibrationHeightIndex+1, numberOfCalibrationHeights));
@@ -685,7 +687,7 @@ public abstract class CalibrateCameraProcess {
                 }
                 
                 if (errorCount > props.maxErrorCount) {
-                    UiUtils.showError(new Exception("Too many misdetects - retry and verify fiducial/nozzle tip detection."));
+                    UiUtils.showError(new Exception(getStringOrDefault("Studio.Dialog.DetectionFailed", "Too many misdetects - retry and verify fiducial/nozzle tip detection.")));
                     cleanUpWhenCancelled();
                     return;
                 }
@@ -694,9 +696,9 @@ public abstract class CalibrateCameraProcess {
                 
                 calibrationHeightIndex++;
                 if (calibrationHeightIndex >= numberOfCalibrationHeights) {
-                    mainFrame.showInstructions("Camera Calibration Instructions/Status", 
-                            "<html><body>" + "Processing calibration data - this may take a few seconds." + "</body></html>", 
-                            true, false,  "Next", cancelActionListener, proceedActionListener);
+                    mainFrame.showInstructions(getStringOrDefault("Studio.Dialog.CalibrationTitle", "Camera Calibration Instructions/Status"),
+                            "<html><body>" + getStringOrDefault("Studio.Dialog.Processing", "Processing calibration data - this may take a few seconds.") + "</body></html>",
+                            true, false,  getStringOrDefault("Studio.Dialog.Next", "Next"), cancelActionListener, proceedActionListener);
 
                     double[][][] testPattern3dPointsArray = 
                             new double[testPattern3dPointsList.size()][][];
@@ -784,7 +786,7 @@ public abstract class CalibrateCameraProcess {
                 }
             }
             
-            setInstructionsAndProceedAction("Using the jog controls on the Machine Controls panel, jog the camera so that the calibration fiducial at Z = %s is approximately centered in the green circle.  Click Next when ready to proceed.", 
+            setInstructionsAndProceedAction(getStringOrDefault("Studio.Dialog.CenterFiducial", "Using the jog controls on the Machine Controls panel, jog the camera so that the calibration fiducial at Z = %s is approximately centered in the green circle.  Click Next when ready to proceed."),
                     ()->requestOperatorToAdjustDiameterAction(),
                     calibrationLocations.get(calibrationHeightIndex).getLengthZ().toString()); 
         }
@@ -842,7 +844,7 @@ public abstract class CalibrateCameraProcess {
                 return true;
             }
         }
-        setInstructionsAndProceedAction("Using the jog controls on the Machine Controls panel, jog the nozzle tip so that it is approximately in the center of the green circle. When ready, click Next to lower/raise the nozzle tip to the calibration height.", 
+        setInstructionsAndProceedAction(getStringOrDefault("Studio.Dialog.CenterTip", "Using the jog controls on the Machine Controls panel, jog the nozzle tip so that it is approximately in the center of the green circle. When ready, click Next to lower/raise the nozzle tip to the calibration height."),
                 ()->captureCentralLocationAction());
         return true;
     }
@@ -903,7 +905,7 @@ public abstract class CalibrateCameraProcess {
             captureVerifiedCentralLocationAction();
             return true;
         }
-        setInstructionsAndProceedAction("Using the jog controls on the Machine Controls panel, rotate the nozzle tip through 360 degrees and verify it stays within the green circle. If necessary, jog it in X and/or Y so that it remains within the circle when it is rotated. Click Next when ready.", 
+        setInstructionsAndProceedAction(getStringOrDefault("Studio.Dialog.RotateTip", "Using the jog controls on the Machine Controls panel, rotate the nozzle tip through 360 degrees and verify it stays within the green circle. If necessary, jog it in X and/or Y so that it remains within the circle when it is rotated. Click Next when ready."),
                 ()->captureVerifiedCentralLocationAction());
         return true;
     }
@@ -1005,7 +1007,7 @@ public abstract class CalibrateCameraProcess {
                 pipeline.process();
                 keypoints = pipeline.getExpectedResult(VisionUtils.PIPELINE_RESULTS_NAME)
                         .getExpectedListModel(KeyPoint.class, 
-                                new Exception("Calibration rig fiducial not found."));
+                                new Exception(getStringOrDefault("Studio.Dialog.FiducialMissing", "Calibration rig fiducial not found.")));
                 resultImage = OpenCvUtils.toBufferedImage(pipeline.getWorkingImage());
             }
             catch (Exception e) {
@@ -1120,9 +1122,9 @@ public abstract class CalibrateCameraProcess {
     private void displayStatus(String status, Object... statusArguments) {
         String str = String.format(status, statusArguments);
         Logger.trace(str);
-        mainFrame.showInstructions("Camera Calibration Instructions/Status", 
+        mainFrame.showInstructions(getStringOrDefault("Studio.Dialog.CalibrationTitle", "Camera Calibration Instructions/Status"),
                 "<html><body>" + str + "</body></html>", 
-                true, false, "Next", cancelActionListener, proceedActionListener);
+                true, false, getStringOrDefault("Studio.Dialog.Next", "Next"), cancelActionListener, proceedActionListener);
     }
     
     /**
@@ -1138,9 +1140,9 @@ public abstract class CalibrateCameraProcess {
             Thrunnable proceedAction, Object... instructionArguments) {
         String str = String.format(instructions, instructionArguments);
         Logger.trace(str);
-        mainFrame.showInstructions("Camera Calibration Instructions/Status", 
+        mainFrame.showInstructions(getStringOrDefault("Studio.Dialog.CalibrationTitle", "Camera Calibration Instructions/Status"),
                 "<html><body>" + str + "</body></html>", 
-                true, true,  "Next", cancelActionListener, proceedActionListener);
+                true, true,  getStringOrDefault("Studio.Dialog.Next", "Next"), cancelActionListener, proceedActionListener);
         this.proceedAction = proceedAction;
     }
     

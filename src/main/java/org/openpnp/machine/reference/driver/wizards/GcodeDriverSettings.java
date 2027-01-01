@@ -1,5 +1,7 @@
 package org.openpnp.machine.reference.driver.wizards;
 
+import static org.openpnp.Translations.getStringOrDefault;
+
 import java.awt.Cursor;
 import java.awt.FileDialog;
 import java.awt.Font;
@@ -337,8 +339,8 @@ public class GcodeDriverSettings extends AbstractConfigurationWizard {
                 File file = new File(new File(fileDialog.getDirectory()), filename);
                 if (file.exists()) {
                     int ret = JOptionPane.showConfirmDialog(getTopLevelAncestor(),
-                            file.getName() + " already exists. Do you want to replace it?",
-                            "Replace file?", JOptionPane.YES_NO_OPTION,
+                            file.getName() + getStringOrDefault("Studio.Dialog.ReplaceConfirmation", " already exists. Do you want to replace it?"),
+                            getStringOrDefault("Studio.Dialog.ReplaceFile", "Replace file?"), JOptionPane.YES_NO_OPTION,
                             JOptionPane.WARNING_MESSAGE);
                     if (ret != JOptionPane.YES_OPTION) {
                         return;

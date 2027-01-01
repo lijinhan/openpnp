@@ -1,5 +1,7 @@
 package org.openpnp.util;
 
+import static org.openpnp.Translations.getStringOrDefault;
+
 import java.awt.Component;
 import java.awt.Desktop;
 import java.awt.KeyboardFocusManager;
@@ -144,7 +146,7 @@ public class UiUtils {
      * title is fixed to "Error" and the parent is the main frame.
      */
     public static void showError(Throwable t) {
-        showError(MainFrame.get(), "Error", t);
+        showError(MainFrame.get(), getStringOrDefault("Studio.Dialog.Error", "Error"), t);
     }
     
     /**
@@ -275,7 +277,7 @@ public class UiUtils {
                 if (allowWithoutMove) {
                     if (moveBeforeActionDescription != null) {
                         result = JOptionPane.showConfirmDialog(parentComponent,
-                                "Do you want to "+moveBeforeActionDescription+"?\n",
+                                getStringOrDefault("Studio.Dialog.AskAction", "Do you want to ")+moveBeforeActionDescription+"?\n",
                                 null, JOptionPane.YES_NO_CANCEL_OPTION, JOptionPane.QUESTION_MESSAGE);
                     }
                     else {
@@ -284,8 +286,8 @@ public class UiUtils {
                 }
                 else {
                     result = JOptionPane.showConfirmDialog(parentComponent,
-                            "About to "+moveBeforeActionDescription+".\n"
-                                    +"Do you want to proceed?",
+                            getStringOrDefault("Studio.Dialog.BeforeAction", "About to ")+moveBeforeActionDescription+".\n"
+                                    +getStringOrDefault("Studio.Dialog.Proceed", "Do you want to proceed?"),
                                     null, JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE);
                 }
                 if (result == JOptionPane.YES_OPTION) {
@@ -309,8 +311,8 @@ public class UiUtils {
                 else {
                     // Ask the user if it is OK to proceed without moving. 
                     int result = JOptionPane.showConfirmDialog(parentComponent,
-                            "Machine not enabled, unable to "+moveBeforeActionDescription+".\n"
-                                    +"Do you want to proceed anyway?",
+                            getStringOrDefault("Studio.Dialog.NotEnabled", "Machine not enabled, unable to ")+moveBeforeActionDescription+".\n"
+                                    +getStringOrDefault("Studio.Dialog.ProceedAnyway", "Do you want to proceed anyway?"),
                                     null, JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE);
                     if (result == JOptionPane.YES_OPTION) {
                         actionThrunnable.thrun();
@@ -358,10 +360,10 @@ public class UiUtils {
                     Toolkit.getDefaultToolkit().getSystemClipboard()
                     .setContents(new StringSelection(uri), null);
                     // And tell the user.
-                    MessageBoxes.infoBox("Open Web Browser", 
+                    MessageBoxes.infoBox(getStringOrDefault("Studio.Dialog.Browser", "Open Web Browser"),
                             "<html>"
-                                    + "<p>This platform does not support direct web browsing.</p><br/>"
-                                    + "<p>However, the URI was copied to the clipboard, please paste into your favorite browser's address line.</p><br/>"
+                                    + getStringOrDefault("Studio.Dialog.Unsupported", "<p>This platform does not support direct web browsing.</p><br/>")
+                                    + getStringOrDefault("Studio.Dialog.Clipboard", "<p>However, the URI was copied to the clipboard, please paste into your favorite browser's address line.</p><br/>")
                                     + "<p><a href=\""+uri+"\">"+uri+"</a></p>"
                                     + "</html>");
                 }

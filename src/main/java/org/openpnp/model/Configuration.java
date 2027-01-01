@@ -19,6 +19,8 @@
 
 package org.openpnp.model;
 
+import static org.openpnp.Translations.getStringOrDefault;
+
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.File;
@@ -1039,9 +1041,9 @@ public class Configuration extends AbstractModelObject {
     private void confirmSaveOfModified(PlacementsHolder<?> placementsHolder) {
         if (placementsHolder.isDirty()) {
             int result = JOptionPane.showConfirmDialog(MainFrame.get(),
-                    "Do you want to save your changes to " + placementsHolder.getFile().getName() + "?" //$NON-NLS-1$ //$NON-NLS-2$
-                            + "\n" + "If you don't save, your changes will be lost.", //$NON-NLS-1$ //$NON-NLS-2$
-                    "Save " + placementsHolder.getFile().getName() + "?", //$NON-NLS-1$ //$NON-NLS-2$
+                    getStringOrDefault("Studio.Dialog.SaveChanges", "Do you want to save your changes to ") + placementsHolder.getFile().getName() + "?" //$NON-NLS-1$ //$NON-NLS-2$
+                            + "\n" + getStringOrDefault("Studio.Dialog.Unsaved", "If you don't save, your changes will be lost."), //$NON-NLS-1$ //$NON-NLS-2$
+                    getStringOrDefault("Studio.Dialog.Save", "Save ") + placementsHolder.getFile().getName() + "?", //$NON-NLS-1$ //$NON-NLS-2$
                     JOptionPane.YES_NO_CANCEL_OPTION);
             if (result == JOptionPane.YES_OPTION) {
                 try {

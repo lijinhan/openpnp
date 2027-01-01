@@ -164,9 +164,9 @@ public class FiducialVisionSettingsConfigurationWizard extends AbstractConfigura
                     throw new Exception("There are no specializations on "+subjects+" with the "+settingsHolder.getClass().getSimpleName()+" "+settingsHolder.getShortName()+".");
                 }
                 int result = JOptionPane.showConfirmDialog(getTopLevelAncestor(),
-                        "This will remove the specialized vision settings in:\n\n"+
+                        getStringOrDefault("Studio.Dialog.RemoveSpecific", "This will remove the specialized vision settings in:\n\n")+
                                 new AbstractVisionSettings.ListConverter(false).convertForward(list)+"\n\n"+
-                                "Are you sure?", null,
+                                getStringOrDefault("Studio.Dialog.Confirm", "Are you sure?"), null,
                                 JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE);
                 if (result == JOptionPane.YES_OPTION) {
                     UiUtils.messageBoxOnException(settingsHolder::generalizeFiducialVisionSettings);
@@ -194,7 +194,7 @@ public class FiducialVisionSettingsConfigurationWizard extends AbstractConfigura
         resetButton.addActionListener(e -> {
             UiUtils.messageBoxOnException(() -> {
                 int result = JOptionPane.showConfirmDialog(getTopLevelAncestor(),
-                        "This will reset the fiducial vision settings with to the default settings. Are you sure??", null,
+                        getStringOrDefault("Studio.Dialog.ResetFiducial", "This will reset the fiducial vision settings with to the default settings. Are you sure??"), null,
                         JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE);
                 if (result == JOptionPane.YES_OPTION) {
                     ReferenceFiducialLocator fiducialVision = ReferenceFiducialLocator.getDefault();
@@ -236,7 +236,7 @@ public class FiducialVisionSettingsConfigurationWizard extends AbstractConfigura
             @Override
             public void resetPipeline() throws Exception {
                 int result = JOptionPane.showConfirmDialog(getTopLevelAncestor(),
-                        "This will replace the Pipeline with the default. Are you sure??", null,
+                        getStringOrDefault("Studio.Dialog.DefaultPipeline", "This will replace the Pipeline with the default. Are you sure??"), null,
                         JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE);
                 if (result == JOptionPane.YES_OPTION) {
                     UiUtils.messageBoxOnException(() -> {

@@ -19,6 +19,8 @@
 
 package org.openpnp.gui.processes;
 
+import static org.openpnp.Translations.getStringOrDefault;
+
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.event.MouseAdapter;
@@ -52,35 +54,35 @@ public class EstimateObjectZCoordinateProcess {
 
     private int step = -1;
     private String[] moveableCameraInstructions = new String[] {
-            "<html><body>Jog the camera so that an easily identifiable feature of the object " +
+            getStringOrDefault("Studio.Dialog.CameraFirst", "<html><body>Jog the camera so that an easily identifiable feature of the object " +
                     "(such as a sharp corner) is in the camera's field-of-view (FOV). It is " +
                     "better for the feature to be towards the edge of the FOV rather than " +
                     "centered. When ready, click the mouse on the feature to capture its " +
                     "apparent position." +
-                    "</body></html>",
-            "<html><body>Now jog the camera in X and/or Y so that the same feature is visible in " +
+                    "</body></html>"),
+            getStringOrDefault("Studio.Dialog.CameraSecond", "<html><body>Now jog the camera in X and/or Y so that the same feature is visible in " +
                     "another part of the camera's FOV. The farther away from the original " +
                     "position, the better.  When ready, click the mouse on the feature to " +
                     "capture its new apparent position and estimate its Z coordinate." +
-                    "</body></html>",
-            "<html><body>The estimated Z coordinate of the feature is <b>%s</b>. Click Cancel if " +
+                    "</body></html>"),
+            getStringOrDefault("Studio.Dialog.EstimatedZ", "<html><body>The estimated Z coordinate of the feature is <b>%s</b>. Click Cancel if " +
                     "finished or Again to perform another measurment." +
-                    "</body></html>",};
+                    "</body></html>"),};
     private String[] fixedCameraInstructions = new String[] {
-            "<html><body>Jog the nozzle so that an easily identifiable feature of the object " +
+            getStringOrDefault("Studio.Dialog.NozzleFirst", "<html><body>Jog the nozzle so that an easily identifiable feature of the object " +
                     "(such as a sharp corner) is in the camera's field-of-view (FOV). It is " +
                     "better for the feature to be towards the edge of the FOV rather than " +
                     "centered. When ready, click the mouse on the feature to capture its " +
                     "apparent position." +
-                    "</body></html>",
-            "<html><body>Now jog the nozzle in X and/or Y so that the same feature is visible in " +
+                    "</body></html>"),
+            getStringOrDefault("Studio.Dialog.NozzleSecond", "<html><body>Now jog the nozzle in X and/or Y so that the same feature is visible in " +
                     "another part of the camera's FOV. The farther away from the original " +
                     "position, the better.  When ready, click the mouse on the feature to " +
                     "capture its new apparent position and estimate its Z coordinate." +
-                    "</body></html>",
-            "<html><body>The estimated Z coordinate of the feature is <b>%s</b>. Click Cancel if " +
+                    "</body></html>"),
+            getStringOrDefault("Studio.Dialog.EstimatedZ", "<html><body>The estimated Z coordinate of the feature is <b>%s</b>. Click Cancel if " +
                     "finished or Again to perform another measurment." +
-                    "</body></html>",};
+                    "</body></html>"),};
 
     public EstimateObjectZCoordinateProcess(MainFrame mainFrame, CameraView cameraView)
             throws Exception {
@@ -118,10 +120,10 @@ public class EstimateObjectZCoordinateProcess {
             cancel();
         }
         else {
-            mainFrame.showInstructions("Instructions to Estimate an Object's Z Coordinate",
+            mainFrame.showInstructions(getStringOrDefault("Studio.Dialog.EstimateTitle", "Instructions to Estimate an Object's Z Coordinate"),
                     String.format(fixedCamera ? fixedCameraInstructions[step]
                             : moveableCameraInstructions[step], estimatedZStr),
-                    true, step == 2, "Again", cancelActionListener, proceedActionListener);
+                    true, step == 2, getStringOrDefault("Studio.Dialog.Again", "Again"), cancelActionListener, proceedActionListener);
         }
     }
 

@@ -98,7 +98,7 @@ public class GlobalConfigConfigurationWizard extends AbstractConfigurationWizard
         btnStartFeedSlotsWizard.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent arg0) {
                 if(! Configuration.get().getMachine().isEnabled()) {
-                    UiUtils.showError(new Exception("Please connect to the machine before running this wizard."));
+                    UiUtils.showError(new Exception(getStringOrDefault("Studio.Dialog.ConnectFirst", "Please connect to the machine before running this wizard.")));
                     return;
                 }
 

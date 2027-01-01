@@ -19,6 +19,8 @@
 
 package org.openpnp.gui.components;
 
+import static org.openpnp.Translations.getStringOrDefault;
+
 import java.awt.FlowLayout;
 import java.awt.event.ActionEvent;
 import java.util.HashMap;
@@ -452,11 +454,11 @@ public class LocationButtonsPanel extends JPanel {
             if (isContactProbeReference()) {
                 /// Warn the user.
                 result = JOptionPane.showConfirmDialog(getTopLevelAncestor(),
-                        "<html>This will overwrite the Z reference and therefore<br/>"
-                                +"change the meaning of previously captured Z coordinates.<br/>"
-                                +"<span color=\"red\">You will need to recapture these locations!</span>"
+                        getStringOrDefault("Studio.Dialog.OverwriteZ", "<html>This will overwrite the Z reference and therefore<br/>")
+                                +getStringOrDefault("Studio.Dialog.ZImpact", "change the meaning of previously captured Z coordinates.<br/>")
+                                +getStringOrDefault("Studio.Dialog.Recapture", "<span color=\"red\">You will need to recapture these locations!</span>")
                                 +"<br/><br/>"
-                                +"Are you sure?</html>",
+                                +getStringOrDefault("Studio.Dialog.ConfirmHtml", "Are you sure?</html>"),
                                 null, JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE);
             }
             if (result == JOptionPane.YES_OPTION) {

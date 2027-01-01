@@ -945,29 +945,29 @@ public class ReferenceCameraCalibrationWizard extends AbstractConfigurationWizar
         public void actionPerformed(ActionEvent e) {
             //Pre-calibration checks
             if (!Configuration.get().getMachine().isHomed()) {
-                MessageBoxes.errorBox(MainFrame.get(), "Error", "Machine must be enabled and homed before starting calibration.");
+                MessageBoxes.errorBox(MainFrame.get(), "Error", getStringOrDefault("Studio.Dialog.HomeFirst", "Machine must be enabled and homed before starting calibration."));
                 return;
             }
             if (advCal.getPrimaryLocation() == null || advCal.getSecondaryLocation() == null) {
                 if (isMovable) {
-                    MessageBoxes.errorBox(MainFrame.get(), "Error", "Must define Primary and Secondary Calibration Fiducial locations before starting calibration.");
+                    MessageBoxes.errorBox(MainFrame.get(), "Error", getStringOrDefault("Studio.Dialog.SetFiducials", "Must define Primary and Secondary Calibration Fiducial locations before starting calibration."));
                     return;
                 }
                 else {
-                    MessageBoxes.errorBox(MainFrame.get(), "Error", "Must define camera location before starting calibration.");
+                    MessageBoxes.errorBox(MainFrame.get(), "Error", getStringOrDefault("Studio.Dialog.SetCamera", "Must define camera location before starting calibration."));
                     return;
                 }
             }
             if (!Double.isFinite(advCal.getPrimaryLocation().getZ()) || !Double.isFinite(advCal.getSecondaryLocation().getZ())) {
-                MessageBoxes.errorBox(MainFrame.get(), "Error", "Must define finite Primary and Secondary Calibration Z values before starting calibration.");
+                MessageBoxes.errorBox(MainFrame.get(), "Error", getStringOrDefault("Studio.Dialog.SetHeights", "Must define finite Primary and Secondary Calibration Z values before starting calibration."));
                 return;
             }
             if (advCal.getPrimaryLocation().getZ() == advCal.getSecondaryLocation().getZ()) {
-                MessageBoxes.errorBox(MainFrame.get(), "Error", "Primary and Secondary Calibration Z values must be different.");
+                MessageBoxes.errorBox(MainFrame.get(), "Error", getStringOrDefault("Studio.Dialog.DifferentHeights", "Primary and Secondary Calibration Z values must be different."));
                 return;
             }
             if (referenceCamera.getDefaultZ() == null || !Double.isFinite(referenceCamera.getDefaultZ().getValue())) {
-                MessageBoxes.errorBox(MainFrame.get(), "Error", "Must define finite Default Working Plane Z value before starting calibration.");
+                MessageBoxes.errorBox(MainFrame.get(), "Error", getStringOrDefault("Studio.Dialog.SetPlane", "Must define finite Default Working Plane Z value before starting calibration."));
                 return;
             }
             
@@ -1117,9 +1117,9 @@ public class ReferenceCameraCalibrationWizard extends AbstractConfigurationWizar
         
         if (isMovable && referenceCamera.getHead().getDefaultCamera() == referenceCamera) {
             int ans = JOptionPane.showConfirmDialog(MainFrame.get(), 
-                    "Calibration of the head's default camera is complete and the machine should "
-                    + "be re-homed before any new locations are captured/examined. Home the machine now?", 
-                    "Calibration Complete", JOptionPane.YES_NO_OPTION);
+                    getStringOrDefault("Studio.Dialog.Completed", "Calibration of the head's default camera is complete and the machine should ")
+                    + getStringOrDefault("Studio.Dialog.HomeAgain", "be re-homed before any new locations are captured/examined. Home the machine now?"),
+                    getStringOrDefault("Studio.Dialog.Done", "Calibration Complete"), JOptionPane.YES_NO_OPTION);
             if (ans == JOptionPane.YES_OPTION) {
                 UiUtils.submitUiMachineTask(() -> {
                     Machine machine = Configuration.get().getMachine();

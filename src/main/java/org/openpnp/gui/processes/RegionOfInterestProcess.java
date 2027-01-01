@@ -21,6 +21,8 @@
 
 package org.openpnp.gui.processes;
 
+import static org.openpnp.Translations.getStringOrDefault;
+
 import java.awt.BasicStroke;
 import java.awt.Color;
 import java.awt.Graphics2D;
@@ -56,12 +58,12 @@ public class RegionOfInterestProcess {
     private final CameraView cameraView; 
 
     private String[] instructions = new String[] {
-            "<html><body>Camera position can be offset with jog or by selecting position in the camera view. Click Next to continue.</body></html>",
-            "<html><body>Click on what will become the upper left corner of your region of interest. Click again to reset and retry. Click Next to continue.</body></html>",
-            "<html><body>Now, click on what will become the upper right corner of your region of interest. Click again to reset and retry. Click Next to continue.</body></html>",
-            "<html><body>Next, click on what will become the lower left corner of your region of interest. Click again to reset and retry. Click Next to continue.</body></html>",
-            "<html><body>Finally, click to toggle beween a rectangular and parallelogrammatic region. Click Next to continue.</body></html>",
-            "<html><body>The region of interest has been defined. Click Finish to accept it, or Cancel to quit.</body></html>"};
+            getStringOrDefault("Studio.Dialog.RegionOffset", "<html><body>Camera position can be offset with jog or by selecting position in the camera view. Click Next to continue.</body></html>"),
+            getStringOrDefault("Studio.Dialog.UpperLeft", "<html><body>Click on what will become the upper left corner of your region of interest. Click again to reset and retry. Click Next to continue.</body></html>"),
+            getStringOrDefault("Studio.Dialog.UpperRight", "<html><body>Now, click on what will become the upper right corner of your region of interest. Click again to reset and retry. Click Next to continue.</body></html>"),
+            getStringOrDefault("Studio.Dialog.LowerLeft", "<html><body>Next, click on what will become the lower left corner of your region of interest. Click again to reset and retry. Click Next to continue.</body></html>"),
+            getStringOrDefault("Studio.Dialog.Shape", "<html><body>Finally, click to toggle beween a rectangular and parallelogrammatic region. Click Next to continue.</body></html>"),
+            getStringOrDefault("Studio.Dialog.RegionDone", "<html><body>The region of interest has been defined. Click Finish to accept it, or Cancel to quit.</body></html>")};
     
     private enum ROIStep {
         Init,
@@ -276,7 +278,7 @@ public class RegionOfInterestProcess {
             String title = String.format("%s (%d / %d)", processTitle, stepIndex, stepSequence.size()-1);
             
             mainFrame.showInstructions(title, instructions[stepIndex - 1], true, true,
-                    step == ROIStep.Complete ? "Finish" : "Next", cancelActionListener, proceedActionListener);
+                    step == ROIStep.Complete ? getStringOrDefault("Studio.Dialog.Finish", "Finish") : getStringOrDefault("Studio.Dialog.Next", "Next"), cancelActionListener, proceedActionListener);
             
         }
     }

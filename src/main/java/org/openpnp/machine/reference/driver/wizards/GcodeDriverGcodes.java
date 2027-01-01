@@ -1,5 +1,7 @@
 package org.openpnp.machine.reference.driver.wizards;
 
+import static org.openpnp.Translations.getStringOrDefault;
+
 import java.awt.FileDialog;
 import java.awt.Toolkit;
 import java.awt.datatransfer.Clipboard;
@@ -308,8 +310,8 @@ public class GcodeDriverGcodes extends AbstractConfigurationWizard {
                 File file = new File(new File(fileDialog.getDirectory()), filename);
                 if (file.exists()) {
                     int ret = JOptionPane.showConfirmDialog(getTopLevelAncestor(),
-                            file.getName() + " already exists. Do you want to replace it?",
-                            "Replace file?", JOptionPane.YES_NO_OPTION,
+                            file.getName() + getStringOrDefault("Studio.Dialog.ReplaceConfirmation", " already exists. Do you want to replace it?"),
+                            getStringOrDefault("Studio.Dialog.ReplaceFile", "Replace file?"), JOptionPane.YES_NO_OPTION,
                             JOptionPane.WARNING_MESSAGE);
                     if (ret != JOptionPane.YES_OPTION) {
                         return;
@@ -418,9 +420,9 @@ public class GcodeDriverGcodes extends AbstractConfigurationWizard {
         public void actionPerformed(ActionEvent arg0) {
             try {
                 int ret = JOptionPane.showConfirmDialog(getTopLevelAncestor(),
-                        "This will delete all your Gcode and reset it to minimal defaults.\n"
-                        + "Are you absolutely sure?", 
-                        "Reset to defaults",
+                        getStringOrDefault("Studio.Dialog.ClearGcode", "This will delete all your Gcode and reset it to minimal defaults.\n")
+                        + getStringOrDefault("Studio.Dialog.ReallySure", "Are you absolutely sure?"),
+                        getStringOrDefault("Studio.Dialog.Reset", "Reset to defaults"),
                         JOptionPane.YES_NO_OPTION,
                         JOptionPane.WARNING_MESSAGE);
                 if (ret == JOptionPane.YES_OPTION) {

@@ -1,5 +1,7 @@
 package org.openpnp.machine.reference.driver.wizards;
 
+import static org.openpnp.Translations.getStringOrDefault;
+
 import java.awt.Font;
 import java.awt.event.ActionEvent;
 import java.awt.event.KeyAdapter;
@@ -149,7 +151,7 @@ public class GcodeDriverConsole extends AbstractConfigurationWizard {
 
         // Check that machine is started before sending commands
         if(!Configuration.get().getMachine().isEnabled()){
-            JOptionPane.showMessageDialog(null, "Please start machine before sending commands.");
+            JOptionPane.showMessageDialog(null, getStringOrDefault("Studio.Dialog.EnableBeforeSend", "Please start machine before sending commands."));
             return;
         }
 

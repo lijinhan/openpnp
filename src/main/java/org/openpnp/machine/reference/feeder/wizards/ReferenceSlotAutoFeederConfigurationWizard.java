@@ -517,7 +517,7 @@ public class ReferenceSlotAutoFeederConfigurationWizard
         public void actionPerformed(ActionEvent e) {
             Bank bank = (Bank) bankCb.getSelectedItem();
             if (ReferenceSlotAutoFeeder.getBanks().size() < 2) {
-                MessageBoxes.errorBox(getTopLevelAncestor(), "Error", "Can't delete the only bank. There must always be one bank defined.");
+                MessageBoxes.errorBox(getTopLevelAncestor(), "Error", getStringOrDefault("Studio.Dialog.LastBank", "Can't delete the only bank. There must always be one bank defined."));
                 return;
             }
             ReferenceSlotAutoFeeder.getBanks().remove(bank);

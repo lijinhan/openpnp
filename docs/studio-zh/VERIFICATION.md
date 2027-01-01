@@ -117,3 +117,9 @@ java -cp "target/bench;target/classes;target/lib/*" org.openpnp.gui.twin.SceneBe
 Linux Java 17 开发时专项 41 项及简体中文重跑 11 项通过。StartupAssetsTest 逐像素比较 7002 × 4000 内置图，检查自定义资源和回退。CadAssemblyTest 检查部件和坏数据，MachineSceneTest 复核隐藏策略。StudioTranslationTest 检查中文键及英文回退。使用隔离模拟器打开欢迎页和相机菜单。发布时另外核对最终提交的全回归、Windows 截图和原始探针数据。
 
 Windows 比较顺序轮换，1 为上游 5bd404cf，2 为当前版，3 为上一版 f9f9aa56。使用独立空目录，每版三次。仅可在同一轮、同一计时口径比较。不得据此推断真实驱动、用户脚本及电脑冷启动表现。
+
+### 第二批向导与启动器检查
+
+- 9d730a4a 在 Windows 首批 40 项通过后，第二次 Maven 校验扫描到 target 内自动生成的 CRLF 文件。改用独立资源复制任务，仅打包根目录说明与版本文件，保留源文件检查。离线从总装重建的网格 SHA-256 与随包文件一致。
+- 针对复位前提、相机与吸嘴移动方向、安全 Z 警告和径向采样参数补充断言。测试只验证文字和参数，不执行校准动作。
+- Windows 流程实际调用 Start-Simulator.cmd。仅测试时加载的检查程序确认临时目录、示例文件与停用的 NullDriver，打开主窗口后结束。它不包含在试用包中。生产配置和物理设备均不参与。

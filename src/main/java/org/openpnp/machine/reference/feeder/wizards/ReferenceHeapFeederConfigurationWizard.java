@@ -691,7 +691,7 @@ public class ReferenceHeapFeederConfigurationWizard
         public void actionPerformed(ActionEvent e) {
             DropBox box = (DropBox) dropBoxCb.getSelectedItem();
             if (ReferenceHeapFeeder.getDropBoxes().size() < 2) {
-                MessageBoxes.errorBox(getTopLevelAncestor(), "Error", "Can't delete the only DropBox. There must always be one DropBox defined.");
+                MessageBoxes.errorBox(getTopLevelAncestor(), "Error", getStringOrDefault("Studio.Dialog.LastDropBox", "Can't delete the only DropBox. There must always be one DropBox defined."));
             }
             boolean isUsed = false;
             for (Feeder tFeeder: Configuration.get().getMachine().getFeeders()) {
@@ -700,7 +700,7 @@ public class ReferenceHeapFeederConfigurationWizard
                 }
             }
             if (isUsed) {
-                MessageBoxes.errorBox(getTopLevelAncestor(), "Error", "Can't delete a DropBox that is in use by other feeder.");
+                MessageBoxes.errorBox(getTopLevelAncestor(), "Error", getStringOrDefault("Studio.Dialog.BoxInUse", "Can't delete a DropBox that is in use by other feeder."));
             }
             ReferenceHeapFeeder.getDropBoxes().remove(box);
             dropBoxCb.removeItem(box);

@@ -19,6 +19,8 @@
 
 package org.openpnp.gui;
 
+import static org.openpnp.Translations.getStringOrDefault;
+
 import java.awt.BorderLayout;
 import java.awt.Component;
 import java.awt.Rectangle;
@@ -389,8 +391,8 @@ public class FeedersPanel extends JPanel implements WizardContainer {
             applyChangesDialogPending = true;
             try {
                 selection = JOptionPane.showConfirmDialog(null,
-                        priorFeeder.getName() + " changed.  Apply changes?",
-                        "Warning!",
+                        priorFeeder.getName() + getStringOrDefault("Studio.Dialog.FeederChanged", " changed.  Apply changes?"),
+                        getStringOrDefault("Studio.Dialog.WarningTitle", "Warning!"),
                         JOptionPane.YES_NO_CANCEL_OPTION,
                         JOptionPane.QUESTION_MESSAGE,
                         null
@@ -522,7 +524,7 @@ public class FeedersPanel extends JPanel implements WizardContainer {
         
         if (Configuration.get().getParts().size() == 0) {
             MessageBoxes.errorBox(getTopLevelAncestor(), "Error",
-                    "There are currently no parts defined in the system. Please create at least one part before creating a feeder.");
+                    getStringOrDefault("Studio.Dialog.NoParts", "There are currently no parts defined in the system. Please create at least one part before creating a feeder."));
             return;
         }
 

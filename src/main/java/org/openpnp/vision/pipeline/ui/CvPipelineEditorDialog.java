@@ -1,5 +1,7 @@
 package org.openpnp.vision.pipeline.ui;
 
+import static org.openpnp.Translations.getStringOrDefault;
+
 import java.awt.BorderLayout;
 import java.awt.Frame;
 import java.awt.Rectangle;
@@ -20,8 +22,8 @@ public class CvPipelineEditorDialog extends JDialog {
             public void windowClosing(WindowEvent e) {
                 if (editor.isDirty()) {
                     int selection = JOptionPane.showConfirmDialog(owner,
-                            "Save pipeline changes?",
-                            "Closing Pipeline Editor!",
+                            getStringOrDefault("Studio.Dialog.SavePipeline", "Save pipeline changes?"),
+                            getStringOrDefault("Studio.Dialog.ClosePipeline", "Closing Pipeline Editor!"),
                             JOptionPane.YES_NO_CANCEL_OPTION,
                             JOptionPane.QUESTION_MESSAGE,
                             null

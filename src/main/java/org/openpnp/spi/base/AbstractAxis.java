@@ -174,7 +174,7 @@ public abstract class AbstractAxis extends AbstractModelObject implements Axis {
             }
             int ret = JOptionPane.showConfirmDialog(MainFrame.get(),
                     message,
-                    "Delete " + getName() + "?", JOptionPane.YES_NO_OPTION);
+                    getStringOrDefault("Studio.Dialog.Delete", "Delete ") + getName() + "?", JOptionPane.YES_NO_OPTION);
             if (ret == JOptionPane.YES_OPTION) {
                 Configuration.get().getMachine().removeAxis(AbstractAxis.this);
             }

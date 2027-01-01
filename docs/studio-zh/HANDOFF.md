@@ -113,3 +113,7 @@ Studio 单独保存任务、单板、拼板和调试页的分栏位置。窄屏�
 - 启动时 StartupAssets 只预取本地 OpenCV、网格及内置模拟图像。原相机按原调用流程打开。可用 `-Dopenpnp.studio.preload=false` 单独停用预取。
 - StudioWelcomePanel 提供简体中文入门。Studio.UI 系列新增 612 项本地化文案，英文回退放在调用点。配置错误与设备名等动态数据仍保留原始信息。不要翻译序列化枚举、脚本、指令与用户标识。
 - 检查测试记录时区分 CI 的窗口打开事件和 Java 阶段计时的首帧。两者起点不同。
+
+### 便携包的入口
+
+将 tools 下的 Studio.cmd、Start-Simulator.cmd 和 examples 复制到主 JAR 同目录，并保留 lib 及可选的 runtime。Start-Simulator.cmd 调用 Studio.cmd --demo，每次创建新目录，复制一个不含设备参数的布局。Studio.cmd --simulator 仍为空白模拟配置。请勿将 test.jar、测试类或任何 machine.xml 放入便携包。Studio.Dialog 新增 141 项校准指引、视觉与操作确认文案。

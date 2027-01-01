@@ -442,7 +442,7 @@ public class BlindsFeederArrayConfigurationWizard extends AbstractConfigurationW
                         }
                     }
                     if (! opended) {
-                        JOptionPane.showMessageDialog(getTopLevelAncestor(), "<html><p>Files extracted to:</p><p>"+directory.getAbsolutePath()+"</p><p>Cannot open with OpenSCAD automatically (Desktop command failed)</p>");
+                        JOptionPane.showMessageDialog(getTopLevelAncestor(), getStringOrDefault("Studio.Dialog.Extracted", "<html><p>Files extracted to:</p><p>")+directory.getAbsolutePath()+getStringOrDefault("Studio.Dialog.OpenSCAD", "</p><p>Cannot open with OpenSCAD automatically (Desktop command failed)</p>"));
                     }
                 }
             });
@@ -504,7 +504,7 @@ public class BlindsFeederArrayConfigurationWizard extends AbstractConfigurationW
         public void actionPerformed(ActionEvent e) {
             UiUtils.messageBoxOnException(() -> {
                 int result = JOptionPane.showConfirmDialog(getTopLevelAncestor(),
-                        "This will replace the OCR settings of all the other BlindsFeeders on the machine with those of this BlindsFeeder. Are you sure?",
+                        getStringOrDefault("Studio.Dialog.ReplaceOcr", "This will replace the OCR settings of all the other BlindsFeeders on the machine with those of this BlindsFeeder. Are you sure?"),
                         null, JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE);
                 if (result == JOptionPane.YES_OPTION) {
                     UiUtils.messageBoxOnException(() -> {
@@ -526,7 +526,7 @@ public class BlindsFeederArrayConfigurationWizard extends AbstractConfigurationW
         public void actionPerformed(ActionEvent e) {
             UiUtils.messageBoxOnException(() -> {
                 int result = JOptionPane.showConfirmDialog(getTopLevelAncestor(),
-                        "This will replace the pipeline of all the other BlindsFeeders on the machine with the pipeline of this BlindsFeeder. Are you sure?",
+                        getStringOrDefault("Studio.Dialog.ReplacePipeline", "This will replace the pipeline of all the other BlindsFeeders on the machine with the pipeline of this BlindsFeeder. Are you sure?"),
                         null, JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE);
                 if (result == JOptionPane.YES_OPTION) {
                     UiUtils.messageBoxOnException(() -> {

@@ -37,6 +37,27 @@ class StudioTranslationTest {
         assertNotEquals(text.getProperty("Studio.UI.DeleteNozzle"), text.getProperty("Studio.UI.DeleteNozzleTip"));
     }
 
+    @Test void calibrationsKeepDirectionsWarningsAndNumericFields() throws Exception {
+        Properties text = new Properties();
+        try (InputStreamReader reader = new InputStreamReader(getClass().getResourceAsStream(
+                "/org/openpnp/translations_zh_CN.properties"), StandardCharsets.UTF_8)) {
+            text.load(reader);
+        }
+        assertTrue(text.stringPropertyNames().stream().filter(k -> k.startsWith("Studio.Dialog.")).count() >= 141);
+        assertTrue(String.format(text.getProperty("Studio.Dialog.MoveNozzle"), "N1", "CAM")
+                .contains("吸嘴单元 N1 移至相机 CAM 正上方"));
+        assertTrue(String.format(text.getProperty("Studio.Dialog.MoveCamera"), "CAM", "N2")
+                .contains("相机 CAM 移到吸嘴单元 N2"));
+        assertTrue(text.getProperty("Studio.Dialog.UnsafeZ").contains("不会先移至安全 Z 高度"));
+        assertTrue(text.getProperty("Studio.Dialog.HomeFirst").contains("完成回零"));
+        assertTrue(text.getProperty("Studio.Dialog.HomeAgain").contains("现在让设备回零吗"));
+        assertTrue(text.getProperty("Studio.Dialog.CenterTip").contains("升降至校准高度"));
+        assertEquals("正在沿径向线 1 / 2 采集校准点，第 3 步，校准高度 4 / 5",
+                String.format(Locale.ROOT, text.getProperty("Studio.Dialog.CollectRadial"), 1, 2, 3, 4, 5));
+        assertTrue(String.format(text.getProperty("Studio.Dialog.EstimatedZ"), "1.23 mm")
+                .contains("<b>1.23 mm</b>"));
+    }
+
     @Test void localeAndEnglishFallbackKeepOriginalCaptionsAvailable() {
         String original = "Edit Pipeline";
         String display = Translations.getStringOrDefault("Studio.UI.EditPipeline", original);

@@ -763,10 +763,12 @@ public class CameraConfigurationWizard extends AbstractConfigurationWizard {
             }
             if (!nozzleLocation.equals(desiredNozzleLocation)) {
                 int result = JOptionPane.showConfirmDialog(getTopLevelAncestor(),
-                        "<html>This will position the nozzle "+nozzle.getName()+" over the camera "+camera.getName()+". <br/><br/>"
-                                + "<span style=\"color:red;\">CAUTION:</span> Nozzle head offset, nozzle Safe Z, camera <br/>"
-                                + "location, basic motion etc. must already be set up.<br/><br/>"
-                                + "Are you sure?</html>",
+                        String.format(getStringOrDefault("Studio.Dialog.MoveNozzle",
+                                "<html>This will position the nozzle %s over the camera %s. <br/><br/>"),
+                                nozzle.getName(), camera.getName())
+                                + getStringOrDefault("Studio.Dialog.NozzleCaution", "<span style=\"color:red;\">CAUTION:</span> Nozzle head offset, nozzle Safe Z, camera <br/>")
+                                + getStringOrDefault("Studio.Dialog.CameraSetup", "location, basic motion etc. must already be set up.<br/><br/>")
+                                + getStringOrDefault("Studio.Dialog.ConfirmHtml", "Are you sure?</html>"),
                                 null, JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE);
                 if (result == JOptionPane.NO_OPTION) {
                     throw new Exception("Measurement aborted.");
@@ -781,10 +783,12 @@ public class CameraConfigurationWizard extends AbstractConfigurationWizard {
             measurementLocation = nozzle.getLocation()
                     .convertToUnits(units);
             int result = JOptionPane.showConfirmDialog(getTopLevelAncestor(),
-                    "<html>This will move camera "+camera.getName()+" over to the position of the nozzle "+nozzle.getName()+". <br/><br/>"
-                            + "<span style=\"color:red;\">CAUTION:</span> Nozzle head offset, nozzle Safe Z, basic <br/>"
-                            + "motion etc. must already be set up.<br/><br/>"
-                            + "Are you sure?</html>",
+                    String.format(getStringOrDefault("Studio.Dialog.MoveCamera",
+                                "<html>This will move camera %s over to the position of the nozzle %s. <br/><br/>"),
+                                camera.getName(), nozzle.getName())
+                            + getStringOrDefault("Studio.Dialog.CameraCaution", "<span style=\"color:red;\">CAUTION:</span> Nozzle head offset, nozzle Safe Z, basic <br/>")
+                            + getStringOrDefault("Studio.Dialog.MotionSetup", "motion etc. must already be set up.<br/><br/>")
+                            + getStringOrDefault("Studio.Dialog.ConfirmHtml", "Are you sure?</html>"),
                             null, JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE);
             if (result == JOptionPane.NO_OPTION) {
                 throw new Exception("Measurement aborted.");
