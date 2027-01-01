@@ -175,4 +175,45 @@ class IssueTextTest {
         String speed = bundle.getString("Issues.Calibration.Backlash.SpeedError");
         assertTrue(String.format(Locale.ROOT, speed, 30, 40).contains("30%"));
     }
+
+    @Test
+    void everyBaseResourceHasAnExplicitChineseTranslation() throws Exception {
+        java.util.Properties en = new java.util.Properties();
+        java.util.Properties zh = new java.util.Properties();
+        try (java.io.InputStream english = getClass().getResourceAsStream("/org/openpnp/translations.properties");
+                java.io.InputStream chinese = getClass().getResourceAsStream("/org/openpnp/translations_zh_CN.properties")) {
+            en.load(new java.io.InputStreamReader(english, java.nio.charset.StandardCharsets.UTF_8));
+            zh.load(new java.io.InputStreamReader(chinese, java.nio.charset.StandardCharsets.UTF_8));
+        }
+        java.util.Set<String> missing = new java.util.TreeSet<>(en.stringPropertyNames());
+        missing.removeAll(zh.stringPropertyNames());
+        assertTrue(missing.isEmpty(), missing::toString);
+        assertEquals("回零", zh.getProperty("MachineControls.Action.Home"));
+    }
+
+    @Test
+    void oldTranslatedMilestoneAndCameraStatesSurviveLanguageSwitch() {
+        ResourceBundle chinese = IssueText.bundle(Locale.SIMPLIFIED_CHINESE);
+        for (Solutions.Milestone stage : Solutions.Milestone.values()) {
+            Solutions model = new Solutions();
+            Issue issue = new Issue(stage, "stage", "description", Severity.Fundamental, null) {};
+            model.migrateDismissedSolutions(new java.util.HashSet<>(java.util.List.of(
+                    Issue.milestoneFingerprint(stage, chinese))));
+            assertTrue(model.isSolutionsIssueDismissed(issue));
+            model.setSolutionsIssueSolved(issue, true);
+            assertTrue(model.isSolutionsIssueSolved(issue));
+            assertFalse(model.isSolutionsIssueDismissed(issue));
+            model.setSolutionsIssueSolved(issue, false);
+            assertFalse(model.isSolutionsIssueSolved(issue));
+        }
+        Issue legacy = new PlainIssue(SUBJECT, chinese.getString("CameraSolutions.Connect.Issue"),
+                chinese.getString("CameraSolutions.Connect.Solution"), Severity.Fundamental, null);
+        Issue current = new PlainIssue(SUBJECT, IssueText.resource("CameraSolutions.Connect.Issue"),
+                IssueText.resource("CameraSolutions.Connect.Solution"), Severity.Fundamental, null);
+        Solutions model = new Solutions();
+        model.setSolutionsIssueSolved(legacy, true);
+        assertTrue(model.isSolutionsIssueSolved(current));
+        model.setSolutionsIssueSolved(current, false);
+        assertFalse(model.isSolutionsIssueSolved(legacy));
+    }
 }

@@ -40,4 +40,14 @@ public class NozzleItem extends HeadMountableItem {
                 nozzle.getPart() != null ? String.format(" - %s", nozzle.getPart().getId()) : "", 
                 nozzle.getHead() != null ? String.format("(Head: %s)", nozzle.getHead().getName()) : "");
     }
+
+    @Override
+    public String displayName() {
+        Nozzle nozzle = (Nozzle)hm;
+
+        return String.format(org.openpnp.Translations.getString("Selector.Nozzle"), nozzle.getName(),
+                nozzle.getNozzleTip() != null ? nozzle.getNozzleTip().getName() : org.openpnp.Translations.getString("Selector.NoTip"),
+                nozzle.getPart() != null ? String.format(" - %s", nozzle.getPart().getId()) : "",
+                nozzle.getHead() != null ? String.format(org.openpnp.Translations.getString("Selector.Head"), nozzle.getHead().getName()) : "");
+    }
 }

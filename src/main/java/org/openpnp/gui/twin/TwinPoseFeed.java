@@ -28,7 +28,14 @@ public final class TwinPoseFeed implements AutoCloseable {
         public final double x, y, z, a, b;
         public final long ageMillis;
 
+        final long sequence;
+
         Snapshot(Status status, long ageMillis, double[] axes) {
+            this(status, ageMillis, axes, 0);
+        }
+
+        Snapshot(Status status, long ageMillis, double[] axes, long sequence) {
+            this.sequence = sequence;
             this.status = status;
             this.ageMillis = ageMillis;
             x = axes == null ? Double.NaN : axes[0];
@@ -72,7 +79,7 @@ public final class TwinPoseFeed implements AutoCloseable {
         }
     }
 
-    private boolean supported() {
+    static boolean supported(Machine machine, GcodeDriver driver) {
         if (machine.getDrivers().size() != 1 || machine.getDrivers().get(0) != driver
                 || driver.getClass() != GcodeDriver.class || driver.isInSimulationMode()
                 || driver.getCommunicationsType() != CommunicationsType.serial
@@ -117,6 +124,16 @@ public final class TwinPoseFeed implements AutoCloseable {
         return letters.size() == 5;
     }
 
+    void configurationChanged() {
+        if (source != null) {
+            source.invalidate();
+        }
+    }
+
+    long session() {
+        return source == null ? -1 : source.session();
+    }
+
     public Snapshot latest() {
         if (closed) {
             return Snapshot.unknown(Status.CLOSED);
@@ -125,7 +142,7 @@ public final class TwinPoseFeed implements AutoCloseable {
             return Snapshot.unknown(Status.UNSUPPORTED);
         }
         try {
-            if (!supported()) {
+            if (!supported(machine, driver)) {
                 source.invalidate();
                 return Snapshot.unknown(Status.UNSUPPORTED);
             }

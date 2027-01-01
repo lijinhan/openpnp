@@ -36,4 +36,10 @@ public class CameraItem extends HeadMountableItem {
         return String.format("Camera: %s %s", hm.getName(), hm.getHead() != null
                 ? String.format("(Head: %s)", hm.getHead().getName()) : "");
     }
+
+    @Override
+    public String displayName() {
+        return String.format(org.openpnp.Translations.getString("Selector.Camera"), hm.getName(), hm.getHead() != null
+                ? String.format(org.openpnp.Translations.getString("Selector.Head"), hm.getHead().getName()) : "");
+    }
 }

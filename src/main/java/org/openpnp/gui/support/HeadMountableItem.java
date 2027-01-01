@@ -38,4 +38,10 @@ public class HeadMountableItem {
         return String.format("HeadMountable: %s - %s", hm.getName(),
         		hm.getHead() != null ? String.format("(Head: %s)", hm.getHead().getName()) : "");
     }
+
+    /** Display only. CameraPanel persists the legacy toString value. */
+    public String displayName() {
+        return String.format(org.openpnp.Translations.getString("Selector.Mountable"), hm.getName(),
+                hm.getHead() != null ? String.format(org.openpnp.Translations.getString("Selector.Head"), hm.getHead().getName()) : "");
+    }
 }

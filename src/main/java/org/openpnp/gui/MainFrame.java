@@ -371,8 +371,11 @@ public class MainFrame extends JFrame {
         jobPanel = new JobPanel(configuration, this);
         StartupTiming.mark("frame.jobPanel");
         panelsPanel = new PanelsPanel(configuration, this);
+        StartupTiming.mark("frame.panelLibrary");
         boardsPanel = new BoardsPanel(configuration, this);
+        StartupTiming.mark("frame.boardLibrary");
         partsPanel = new PartsPanel(configuration, this);
+        StartupTiming.mark("frame.partLibrary");
         packagesPanel = new PackagesPanel(configuration, this);
         StartupTiming.mark("frame.libraries");
         feedersPanel = new FeedersPanel(configuration, this);
@@ -841,7 +844,14 @@ public class MainFrame extends JFrame {
         droLbl.setForeground(new Color(0,0,0));
         droLbl.setFont(new Font("Monospaced", Font.PLAIN, 13)); //$NON-NLS-1$
         droLbl.setBorder(new BevelBorder(BevelBorder.LOWERED, null, null, null, null));
-        panelStatusAndDros.add(droLbl, "8, 1"); //$NON-NLS-1$
+        JPanel coordinates = new JPanel(new java.awt.CardLayout());
+        coordinates.add(droLbl, "tool");
+        JLabel feedback = new JLabel("  三维只读 · 控制器回报见上方五轴栏  ");
+        feedback.setToolTipText("其他页面保留原工具坐标与相对读数，它们不能证明实际位置。");
+        coordinates.add(feedback, "feedback");
+        panelStatusAndDros.add(coordinates, "8, 1");
+        tabs.addChangeListener(event -> ((java.awt.CardLayout) coordinates.getLayout()).show(coordinates,
+                studio != null && studio.isView(tabs.getSelectedComponent()) ? "feedback" : "tool")); //$NON-NLS-1$
 
         cameraPanel.setBorder(new TitledBorder(null,
                 Translations.getString("MainFrame.CameraPanel.Border.title"), //$NON-NLS-1$

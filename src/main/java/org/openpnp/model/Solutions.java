@@ -29,6 +29,8 @@ import java.util.Collections;
 import java.util.Comparator;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Locale;
+import java.util.ResourceBundle;
 import java.util.Set;
 
 import javax.swing.Action;
@@ -285,6 +287,7 @@ public class Solutions extends AbstractTableModel {
         final Subject subject;
         final String issue;
         final String solution;
+        private final String legacyIssueKey, legacySolutionKey;
         private final String displayIssue;
         private final String displaySolution;
         final Severity severity;
@@ -302,6 +305,8 @@ public class Solutions extends AbstractTableModel {
             // Original text is used for the existing solved/dismissed IDs, never UI translations.
             this.issue = issue.original();
             this.solution = solution.original();
+            this.legacyIssueKey = issue.legacyKey;
+            this.legacySolutionKey = solution.legacyKey;
             this.displayIssue = issue.text();
             this.displaySolution = solution.text();
             this.severity = severity;
@@ -326,7 +331,39 @@ public class Solutions extends AbstractTableModel {
             return severity;
         }
         public String getFingerprint() {
-            return DigestUtils.shaHex(subject.getSubjectText()+"\n"+issue+"\n"+solution);
+            if (subject instanceof Milestone) {
+                return milestoneFingerprint((Milestone) subject, IssueText.bundle(Locale.ROOT));
+            }
+            return fingerprint(subject.getSubjectText(), issue, solution);
+        }
+
+        static String fingerprint(String subject, String title, String action) {
+            return DigestUtils.shaHex(subject+"\n"+title+"\n"+action);
+        }
+
+        static String milestoneFingerprint(Milestone stage, ResourceBundle strings) {
+            String prefix = "Solutions.Milestone." + stage.name();
+            String name = strings.getString(prefix + ".name");
+            return fingerprint("Milestone " + name,
+                    strings.getString("Solutions.Issue.CompleteMilestone") + " " + name,
+                    strings.getString(prefix + ".description"));
+        }
+
+        // Only the original localised 2.6 issue families need alias lookups. Do not
+        // translate user names or rewrite a configuration on read.
+        private Set<String> stateKeys() {
+            if (!(subject instanceof Milestone) && (legacyIssueKey == null || legacySolutionKey == null)) {
+                return Collections.singleton(getFingerprint());
+            }
+            Set<String> keys = new HashSet<>();
+            keys.add(getFingerprint());
+            for (String tag : List.of("zh-CN", "de", "fr", "es", "it", "ru")) {
+                ResourceBundle bundle = IssueText.bundle(Locale.forLanguageTag(tag));
+                keys.add(subject instanceof Milestone ? milestoneFingerprint((Milestone) subject, bundle)
+                        : fingerprint(subject.getSubjectText(), bundle.getString(legacyIssueKey),
+                                bundle.getString(legacySolutionKey)));
+            }
+            return keys;
         }
 
         public State getState() {
@@ -546,29 +583,29 @@ public class Solutions extends AbstractTableModel {
     private List<Issue> issues = new ArrayList<>();
 
     public boolean isSolutionsIssueDismissed(Issue issue) {
-        return dismissedSolutions.contains(issue.getFingerprint());
+        return !dismissedSolutions.isEmpty() && !Collections.disjoint(dismissedSolutions, issue.stateKeys());
     }
     public void setSolutionsIssueDismissed(Issue issue, boolean dismissed) {
         if (dismissed) {
-            solvedSolutions.remove(issue.getFingerprint());
-            dismissedSolutions.add(issue.getFingerprint()); 
+            solvedSolutions.removeAll(issue.stateKeys());
+            dismissedSolutions.add(issue.getFingerprint());
         }
         else {
-            dismissedSolutions.remove(issue.getFingerprint());
+            dismissedSolutions.removeAll(issue.stateKeys());
         }
     }
 
     public boolean isSolutionsIssueSolved(Issue issue) {
-        return solvedSolutions.contains(issue.getFingerprint());
+        return !solvedSolutions.isEmpty() && !Collections.disjoint(solvedSolutions, issue.stateKeys());
     }
 
     public void setSolutionsIssueSolved(Issue issue, boolean solved) {
         if (solved) {
-            dismissedSolutions.remove(issue.getFingerprint());
-            solvedSolutions.add(issue.getFingerprint()); 
+            dismissedSolutions.removeAll(issue.stateKeys());
+            solvedSolutions.add(issue.getFingerprint());
         }
         else {
-            solvedSolutions.remove(issue.getFingerprint());
+            solvedSolutions.removeAll(issue.stateKeys());
         }
     }
 

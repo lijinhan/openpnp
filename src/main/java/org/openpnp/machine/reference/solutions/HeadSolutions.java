@@ -88,8 +88,8 @@ public class HeadSolutions implements Solutions.Subject {
             if (isDefaultHead && solutions.isTargeting(Milestone.Welcome)) { 
                 solutions.add(new Solutions.Issue(
                         head,
-                        Translations.getString("HeadSolutions.Issue.CreateNozzles"), //$NON-NLS-1$
-                        Translations.getString("HeadSolutions.Solution.CreateNozzles"), //$NON-NLS-1$
+                        IssueText.resource("HeadSolutions.Issue.CreateNozzles"), //$NON-NLS-1$
+                        IssueText.resource("HeadSolutions.Solution.CreateNozzles"), //$NON-NLS-1$
                         Solutions.Severity.Fundamental,
                         "https://github.com/openpnp/openpnp/wiki/Setup-and-Calibration%3A-Nozzle-Setup") {
 

@@ -32,7 +32,7 @@ public final class TwinPoseSource {
 
     private final LongSupplier clock;
     private volatile int observers;
-    private long generation;
+    private long generation, session, sampleSequence;
     private String pending;
     private boolean homing, homeAcknowledged, driverHomed, machineHomed, moving, fault, ackSeen;
     private double[] candidate, sample;
@@ -66,9 +66,15 @@ public final class TwinPoseSource {
         }
     }
 
+    synchronized long session() {
+        return session;
+    }
+
     public synchronized void invalidate() {
+        session++;
         generation++;
         pending = null;
+        ackSeen = false;
         candidate = sample = null;
         homing = homeAcknowledged = driverHomed = machineHomed = moving = fault = false;
     }
@@ -178,7 +184,7 @@ public final class TwinPoseSource {
             failed();
         }
         else if (line.equals("ok") || line.startsWith("ok ")) {
-            if (pending != null && ackSeen) {
+            if (pending == null ? homeAcknowledged : ackSeen) {
                 failed();
             }
             else {
@@ -255,6 +261,7 @@ public final class TwinPoseSource {
         if (candidate != null) {
             sample = candidate;
             sampleTime = candidateTime;
+            sampleSequence = token;
         }
         candidate = null;
         pending = null;
@@ -281,6 +288,6 @@ public final class TwinPoseSource {
         if (elapsed < 0 || age >= MAX_AGE_MS) {
             return new Snapshot(Status.STALE, age, null);
         }
-        return new Snapshot(Status.CONFIRMED, age, sample);
+        return new Snapshot(Status.CONFIRMED, age, sample, sampleSequence);
     }
 }

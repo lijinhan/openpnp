@@ -3,6 +3,7 @@ package org.openpnp.model;
 
 import java.util.IllegalFormatException;
 import java.util.Locale;
+import java.util.ResourceBundle;
 
 import org.openpnp.Translations;
 
@@ -15,9 +16,27 @@ public final class IssueText {
     private final String original;
     private final String display;
 
+    final String legacyKey;
+
     private IssueText(String original, String display) {
+        this(original, display, null);
+    }
+
+    private IssueText(String original, String display, String legacyKey) {
+        this.legacyKey = legacyKey;
         this.original = original;
         this.display = display;
+    }
+
+    static ResourceBundle bundle(Locale locale) {
+        return ResourceBundle.getBundle("org.openpnp.translations", locale, new Translations.UTF8Control());
+    }
+
+    /** OpenPnP 2.6 stored the translated resource value as part of the issue ID. */
+    public static IssueText resource(String key) {
+        String display = Translations.getString(key);
+        ResourceBundle root = bundle(Locale.ROOT);
+        return new IssueText(root.containsKey(key) ? root.getString(key) : display, display, key);
     }
 
     public static IssueText literal(String value) {

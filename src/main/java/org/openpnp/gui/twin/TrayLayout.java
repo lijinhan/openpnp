@@ -61,6 +61,9 @@ public final class TrayLayout {
             Bin b = bins.get(i);
             p.setProperty(i+".name",b.name);
             p.setProperty(i+".shape",b.shape);
+            if ("tray".equals(b.shape)) {
+                p.setProperty(i+".grid", b.columns+","+b.rows);
+            }
             p.setProperty(i+".geometry",b.cx+","+b.cy+","+b.width+","+b.depth+","+b.height+","+b.rotation);
         }
         Path temp = Files.createTempFile(destination.toAbsolutePath().getParent(), ".layout-", ".tmp");
@@ -90,15 +93,29 @@ public final class TrayLayout {
         if (count < 0 || count > LIMIT) {
             throw new IOException("物件数量无效。");
         }
+        for (String key : p.stringPropertyNames()) {
+            if (key.matches("[0-9]+[.].*") && Integer.parseInt(key.substring(0,key.indexOf('.'))) >= count) {
+                throw new IOException("布局数量与条目不一致。");
+            }
+        }
         List<Bin> list = new ArrayList<>();
         for (int i = 0; i < count; i++) {
             String[] d = p.getProperty(i+".geometry","").split(",",-1);
             if (d.length != 6) {
                 throw new IOException("布局坐标不完整。");
             }
-            list.add(bin(p.getProperty(i+".name",""),p.getProperty(i+".shape",""),Double.parseDouble(d[0]),
+            Bin item = bin(p.getProperty(i+".name",""),p.getProperty(i+".shape",""),Double.parseDouble(d[0]),
                 Double.parseDouble(d[1]),Double.parseDouble(d[2]),Double.parseDouble(d[3]),
-                Double.parseDouble(d[4]),Double.parseDouble(d[5])));
+                Double.parseDouble(d[4]),Double.parseDouble(d[5]));
+            String grid = p.getProperty(i+".grid");
+            if (grid != null) {
+                String[] sides = grid.split(",", -1);
+                if (sides.length != 2) {
+                    throw new IOException("分格参数不完整。");
+                }
+                item = item.withGrid(Integer.parseInt(sides[0]), Integer.parseInt(sides[1]));
+            }
+            list.add(item);
         }
         return list;
     }

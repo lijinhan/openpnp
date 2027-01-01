@@ -91,3 +91,16 @@ cargo build --release --offline --manifest-path tools/startup-summary/Cargo.toml
 | QA-01 | 对照原版验证作业导入、配置读写、回零与校准、识别、取放、暂停恢复、异常中止、作业完成和回退。记录原配置及插件版本差异 | 实机待测 |
 
 每轮附上提交、系统与 JDK、设备及固件版本、配置来源、输入样本、预期与实测、复现步骤、截图或日志索引、遗留风险和复测结论。对外提交前先移除私有路径、设备标识、客户板图和配置内容。
+
+## 5. 新增回归场景
+
+本轮在 Linux、JDK 17、隔离模拟器中执行。新增自动检查覆盖中文资源对照、跨语言历史任务、重复确认、重新回零后拒绝旧点、相机忙与回报更换、双吸嘴联动、分格盘兼容和截断布局。完整构建状态请按具体提交查询 Actions。对应旧版的时间不能作为本版的实测。
+
+用独立目录分别载入原厂 v4.1.0 和硬件 fork 的 `64cf68d` 配置副本。原厂模板底部相机 XY 为 (218.151, 151.439) mm，主片为 (217.287, 196.534) mm，次片未设置。fork 的相机为 (38.376, 154.632) mm，两片 Y 为 110.042 和 109.892 mm，均在相机的同一侧。后者应提示布局不符并隐藏动态部件。两套模板都不能代替现场标定。
+
+离屏性能复测使用 `tools/gui-smoke/SceneBenchmark.java`，用相同 JDK 在两个版本分别编译。先预热 35 帧，采样 100 帧，每五帧隐藏机头，输出中位数、P95 和 RGB 校验值。校验只在字体、渲染环境相同的情况下可比。该工具不会加载硬件配置。
+
+```powershell
+javac -encoding UTF-8 -cp "target/classes;target/lib/*" -d target/bench tools/gui-smoke/SceneBenchmark.java
+java -cp "target/bench;target/classes;target/lib/*" org.openpnp.gui.twin.SceneBenchmark
+```

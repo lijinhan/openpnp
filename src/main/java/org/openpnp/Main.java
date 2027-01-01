@@ -194,8 +194,12 @@ public class Main {
         StartupTiming.mark("app.locale");
 
         ThemeInfo theme = configuration.getThemeInfo();
-        new ThemeSettingsPanel().setTheme(theme, configuration.getFontSize(), configuration.isAlternateRows());
-        ThemeDialog.getInstance().setOldTheme(theme);
+        // With no saved theme setTheme() returns immediately. Avoid constructing two
+        // unused settings panels and a hidden dialog on the Studio first-run path.
+        if (theme != null || !Boolean.getBoolean("openpnp.studio")) {
+            new ThemeSettingsPanel().setTheme(theme, configuration.getFontSize(), configuration.isAlternateRows());
+            ThemeDialog.getInstance().setOldTheme(theme);
+        }
         ToolTipManager.sharedInstance().setDismissDelay(60000);
         StartupTiming.mark("app.theme");
 

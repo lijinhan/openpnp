@@ -25,3 +25,5 @@
 - mvn test 执行全套 Maven 测试。Windows 工作流单独验证模拟器、中文任务、窗口切换、未知坐标、启动计时和 Rust 工具。没有自动执行实机操作。
 - gui-results 中 baseline 与 studio 计时文件使用相同的分支代码，记录从 Java 入口到首帧绘制结束的分段用时。startup-1-*.txt 和 startup-2-*.txt 分别来自原始 2.6 与 Studio 的打包程序，统一从 Java 探针计至主窗体打开事件。这两组计时的起止点不同。
 - 首个 Rust 组件为[启动报告汇总工具](tools/startup-summary/README.md)，读取日志并在本地排序。界面、脚本、校准、设备驱动与运动仍由 OpenPnP 处理。新增移植应逐块核对输入、结果、耗时与故障恢复，保留回退路径。
+
+新试用版可用 `Studio.cmd --simulator` 从空白模拟配置开始。在三维页点击「设备核对」，先核对双吸嘴和相机布局。分格盘支持行列数，其他物件仍只作标注。详见[试用与回退](docs/studio-zh/HANDOFF.md#6-本轮试用入口与排查)。

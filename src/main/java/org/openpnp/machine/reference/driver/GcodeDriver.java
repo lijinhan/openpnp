@@ -289,9 +289,9 @@ public class GcodeDriver extends AbstractReferenceDriver implements Named {
     @ElementList(required = false)
     protected List<Axis> axes = null;
 
-    private ReaderThread readerThread;
+    private volatile ReaderThread readerThread;
     volatile boolean disconnectRequested;
-    protected boolean connected;
+    protected volatile boolean connected;
     
     static public class Line {
         final String line;
@@ -324,8 +324,8 @@ public class GcodeDriver extends AbstractReferenceDriver implements Named {
     protected LinkedBlockingQueue<AxesLocation> reportedLocationsQueue = new LinkedBlockingQueue<>();
     protected LinkedBlockingQueue<Line> receivedConfirmationsQueue = new LinkedBlockingQueue<>();
 
-    protected Line errorResponse;
-    private boolean motionPending;
+    protected volatile Line errorResponse;
+    private volatile boolean motionPending;
 
     // Transient, passive telemetry. No command, queue or controller state is changed.
     private transient volatile TwinPoseSource twin;

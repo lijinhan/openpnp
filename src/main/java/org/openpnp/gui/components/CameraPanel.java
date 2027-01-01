@@ -150,6 +150,7 @@ public class CameraPanel extends JPanel {
         camerasPanel = new JPanel();
 
         camerasCombo = new JComboBox();
+        camerasCombo.setRenderer(new org.openpnp.gui.support.MountableRenderer());
         camerasCombo.addActionListener(cameraSelectedAction);
 
         setLayout(new BorderLayout());

@@ -38,15 +38,33 @@ public final class MachineScene extends JPanel {
     private List<Bin> bins = Collections.emptyList();
     private transient MachineSceneRenderer renderer;
     private boolean dirty = true;
+    private boolean baseDirty = true;
     private double factorX, factorY;
 
     /** Centre, dimensions and orientation in the machine XY plane. The base sits on the staging plate. */
     public static final class Bin {
         public final double cx, cy, width, depth, height, rotation;
         public final String shape, name;
+        public final int columns, rows;
 
         public Bin(double cx, double cy, double width, double depth, double height, double rotation,
                 String shape, String name) {
+            this(cx, cy, width, depth, height, rotation, shape, name,
+                    Math.min(12, Math.max(2, (int)(width / 18))),
+                    Math.min(12, Math.max(2, (int)(depth / 18))));
+        }
+
+        Bin withGrid(int columns, int rows) {
+            if (!"tray".equals(shape) || columns < 1 || columns > 12 || rows < 1 || rows > 12) {
+                throw new IllegalArgumentException("分格行列数应在 1 至 12 之间。");
+            }
+            return new Bin(cx, cy, width, depth, height, rotation, shape, name, columns, rows);
+        }
+
+        private Bin(double cx, double cy, double width, double depth, double height, double rotation,
+                String shape, String name, int columns, int rows) {
+            this.columns = columns;
+            this.rows = rows;
             if (!finite(cx, cy, width, depth, height, rotation) || width <= 0 || height <= 0 || depth <= 0) {
                 throw new IllegalArgumentException("Invalid scene geometry");
             }
@@ -125,6 +143,11 @@ public final class MachineScene extends JPanel {
     }
 
     private void refresh() {
+        baseDirty = true;
+        refreshPose();
+    }
+
+    private void refreshPose() {
         dirty = true;
         repaint();
     }
@@ -137,14 +160,14 @@ public final class MachineScene extends JPanel {
         }
         else if (!Arrays.equals(pose, next)) {
             pose = next;
-            refresh();
+            refreshPose();
         }
     }
 
     public void clearPose() {
         if (pose != null) {
             pose = null;
-            refresh();
+            refreshPose();
         }
     }
 
@@ -202,13 +225,27 @@ public final class MachineScene extends JPanel {
         int rw = Math.max(1, (int) (w * aa)), rh = Math.max(1, (int) (h * aa));
         if (renderer == null || rw != renderer.image.getWidth() || rh != renderer.image.getHeight()) {
             renderer = new MachineSceneRenderer(rw, rh);
+            baseDirty = true;
             dirty = true;
         }
         factorX = w / (double) rw;
         factorY = h / (double) rh;
         if (dirty) {
-            renderer.begin(az, el, zoom, panX / factorX, panY / factorY);
-            new MachineSceneModel(renderer).draw(pose, bottom, primary, secondary, n1, n2, bins);
+            MachineSceneModel model = new MachineSceneModel(renderer);
+            if (baseDirty || !renderer.hasBase()) {
+                renderer.begin(az, el, zoom, panX / factorX, panY / factorY);
+                model.draw(null, bottom, primary, secondary, n1, n2, bins);
+                if (pose != null) {
+                    renderer.rememberBase();
+                    baseDirty = false;
+                }
+            }
+            else {
+                renderer.restoreBase();
+            }
+            if (pose != null) {
+                model.gantry(pose, n1, n2);
+            }
             dirty = false;
         }
         Graphics2D g = (Graphics2D) graphics.create();

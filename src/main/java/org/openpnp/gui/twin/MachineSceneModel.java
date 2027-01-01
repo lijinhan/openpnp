@@ -183,7 +183,7 @@ final class MachineSceneModel {
         }
     }
 
-    private void gantry(double[] p, double[] n1, double[] n2) {
+    void gantry(double[] p, double[] n1, double[] n2) {
         double x = p[0], y = p[1], gy = y + 32;
         for (int d : new int[] { -1, 1 }) {
             double sx = CX + 290 * d;
@@ -262,8 +262,8 @@ final class MachineSceneModel {
         }
         else {
             r.box(0, 0, BED, w, d, h * 0.16, 0xa4dcd1);
-            int nx = b.shape.equals("tray") ? Math.min(12, Math.max(2, (int)(w / 18))) : 1;
-            int ny = b.shape.equals("tray") ? Math.min(12, Math.max(2, (int)(d / 18))) : 1;
+            int nx = b.shape.equals("tray") ? b.columns : 1;
+            int ny = b.shape.equals("tray") ? b.rows : 1;
             for (int i = 0; i <= nx; i++) {
                 r.box((w - t) * (i / (double) nx - 0.5), 0, BED, t, d, h, TEAL);
             }

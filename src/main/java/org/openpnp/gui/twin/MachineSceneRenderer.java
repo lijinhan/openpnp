@@ -11,6 +11,32 @@ final class MachineSceneRenderer {
     private final float[] depth;
     private final int[] pixels;
     final BufferedImage image;
+    // Only the static scene may be cached. Never retain a past head in this buffer.
+    private int[] staticPixels;
+    private float[] staticDepth;
+
+    void rememberBase() {
+        if (pixels.length > 2_000_000) {
+            return;
+        }
+        if (staticPixels == null) {
+            staticPixels = new int[pixels.length];
+            staticDepth = new float[depth.length];
+        }
+        System.arraycopy(pixels, 0, staticPixels, 0, pixels.length);
+        System.arraycopy(depth, 0, staticDepth, 0, depth.length);
+    }
+
+    void restoreBase() {
+        System.arraycopy(staticPixels, 0, pixels, 0, pixels.length);
+        System.arraycopy(staticDepth, 0, depth, 0, depth.length);
+        local(0, 0, 0);
+    }
+
+    boolean hasBase() {
+        return staticPixels != null;
+    }
+
     private double c, s, up, forward, scale, ox, oy;
     private double tx, ty, cos = 1, sin;
 

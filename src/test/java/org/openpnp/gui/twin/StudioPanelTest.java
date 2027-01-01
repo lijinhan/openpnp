@@ -41,6 +41,10 @@ class StudioPanelTest {
         Reading reading = new Reading("等待回报", "未知");
         double[] point;
         int calls;
+        long session;
+        @Override public long session() {
+            return session;
+        }
         boolean fail;
 
         @Override public Reading latest() {
@@ -371,5 +375,42 @@ class StudioPanelTest {
             Files.writeString(file, malformed);
             assertThrows(IOException.class, () -> TrayLayout.read(file));
         }
+    }
+
+    @Test
+    void newHomingOrAnEditedCentreCannotCompleteAnOldMeasurement() throws Exception {
+        SwingUtilities.invokeAndWait(() -> {
+            Feed feed = new Feed();
+            feed.reading = new Reading("已确认", "", 175, 215, 30, 0, 0);
+            StudioPanel panel = panel(feed);
+            panel.add.doClick(0);
+            feed.point = new double[] {100, 200};
+            panel.center.doClick(0);
+            String old = panel.fields[3].getText();
+            feed.session++;
+            feed.point = new double[] {112, 200};
+            panel.edge.doClick(0);
+            assertEquals(old, panel.fields[3].getText());
+            panel.center.doClick(0);
+            panel.fields[1].setText("90");
+            panel.edge.doClick(0);
+            assertEquals(old, panel.fields[3].getText());
+        });
+    }
+
+    @Test
+    void customTrayGridRoundTripsAndTruncatedCountsAreRejected() throws Exception {
+        Path file = directory.resolve("grid.properties");
+        Bin b = TrayLayout.bin("螺钉", "tray", 234, 150, 60, 42, 5, -27).withGrid(8, 4);
+        TrayLayout.write(file, List.of(b));
+        Bin result = TrayLayout.read(file).get(0);
+        assertEquals(8, result.columns);
+        assertEquals(4, result.rows);
+        assertThrows(IllegalArgumentException.class, () -> b.withGrid(0, 5));
+        String text = Files.readString(file);
+        Files.writeString(file, text.replace("count=1","count=0"));
+        assertThrows(java.io.IOException.class, () -> TrayLayout.read(file));
+        Files.writeString(file, text.replace("0.grid=8,4", ""));
+        assertEquals(3, TrayLayout.read(file).get(0).columns);
     }
 }

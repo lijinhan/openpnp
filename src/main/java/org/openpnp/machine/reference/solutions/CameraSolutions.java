@@ -77,8 +77,8 @@ public class CameraSolutions implements Solutions.Subject  {
                 && ((OpenPnpCaptureCamera) camera).getDevice() == null) {
                 solutions.add(new Solutions.PlainIssue(
                         camera, 
-                        Translations.getString("CameraSolutions.Connect.Issue"),  //$NON-NLS-1$
-                        Translations.getString("CameraSolutions.Connect.Solution"),  //$NON-NLS-1$
+                        IssueText.resource("CameraSolutions.Connect.Issue"),  //$NON-NLS-1$
+                        IssueText.resource("CameraSolutions.Connect.Solution"),  //$NON-NLS-1$
                         Severity.Fundamental,
                         "https://github.com/openpnp/openpnp/wiki/OpenPnpCaptureCamera")); //$NON-NLS-1$
             }

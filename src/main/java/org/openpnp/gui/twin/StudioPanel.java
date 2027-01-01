@@ -20,6 +20,9 @@ public final class StudioPanel extends JPanel {
     public interface Observer {
         Reading latest();
         double[] crosshair();
+        default long session() {
+            return 0;
+        }
     }
 
     public static final class Reading {
@@ -51,6 +54,12 @@ public final class StudioPanel extends JPanel {
     private final Path layoutFile;
     private final Timer poll;
     private double[] previous;
+    private long centerSession;
+    private String taughtX, taughtY;
+    private StudioProfile profile = new StudioProfile();
+    final JLabel calibration = label("校准信息待核对", 12, false, MUTED);
+    private final JSpinner columns = new JSpinner(new SpinnerNumberModel(3, 1, 12, 1));
+    private final JSpinner rows = new JSpinner(new SpinnerNumberModel(2, 1, 12, 1));
     private int editing = -1;
     private boolean dirty;
     private boolean showObjects;
@@ -99,12 +108,18 @@ public final class StudioPanel extends JPanel {
         JPanel heading = panel(new BorderLayout());
         heading.add(label("整机视图",17,true,INK),BorderLayout.WEST);
         JPanel views=row(4);
+        views.add(button("设备核对","只读检查驱动、相机、双吸嘴与校准片",false,() ->
+                JOptionPane.showMessageDialog(this,new ProfileCheckPanel(profile),
+                        "设备核对 · 只读",JOptionPane.PLAIN_MESSAGE)));
         views.add(button("俯视","查看料盒在台面上的分布",false,() -> scene.setView(0,89,1)));
         views.add(button("斜视","恢复立体视角",false,scene::resetView));
         heading.add(views,BorderLayout.EAST);
         view.add(heading,BorderLayout.NORTH);
         view.add(scene,BorderLayout.CENTER);
-        view.add(label("拖动旋转  ·  滚轮缩放  ·  标注不参与运动控制",12,false,MUTED),BorderLayout.SOUTH);
+        JPanel hint=panel(new GridLayout(2,1,0,3));
+        hint.add(calibration);
+        hint.add(label("拖动旋转 · Shift 拖动平移 · 滚轮缩放 · 标注不控制设备",12,false,MUTED));
+        view.add(hint,BorderLayout.SOUTH);
         main.add(view,BorderLayout.CENTER);
 
         JPanel axes = card(false);
@@ -192,7 +207,19 @@ public final class StudioPanel extends JPanel {
             fields[i].getAccessibleContext().setAccessibleName(names[i]);
             input.add(field(names[i],fields[i]));
         }
-        shape.addActionListener(e -> fields[4].setEnabled(shape.getSelectedIndex()!=1));
+        JPanel grid=panel(new GridLayout(1,2,6,0));
+        columns.getAccessibleContext().setAccessibleName("分格列数");
+        rows.getAccessibleContext().setAccessibleName("分格行数");
+        grid.add(columns);
+        grid.add(rows);
+        JPanel gridField=field("列数 / 行数",grid);
+        gridField.setVisible(false);
+        input.add(gridField);
+        shape.addActionListener(e -> {
+            fields[4].setEnabled(shape.getSelectedIndex()!=1);
+            gridField.setVisible(shape.getSelectedIndex()==2);
+            input.revalidate();
+        });
         center=button("取中心","将机头相机十字线对准中心后读取已确认坐标",false,() -> teach(false));
         edge=button("取右边中点","用第二点计算长度和转角，宽度与高度手填",false,() -> teach(true));
         JPanel teachActions=panel(new GridLayout(1,2,5,0));
@@ -252,6 +279,12 @@ public final class StudioPanel extends JPanel {
         super.doLayout();
     }
 
+    void setProfile(StudioProfile next) {
+        profile=next;
+        calibration.setText(next.calibration());
+        calibration.setToolTipText(next.calibration());
+    }
+
     public void setCalibration(double[] bottom,double[] primary,double[] secondary) {
         scene.setCalibration(bottom,primary,secondary);
     }
@@ -307,9 +340,13 @@ public final class StudioPanel extends JPanel {
 
     void begin(int index) {
         editing=index;
+        taughtX=null;
+        taughtY=null;
         Bin b=index<0?TrayLayout.bin("料盒 "+(items.size()+1),"rect",215,210,60,35,6,0):items.get(index);
         editTitle.setText(index<0?"添加台面物件":"编辑台面物件");
         shape.setSelectedIndex(Arrays.asList(SHAPES).indexOf(b.shape));
+        columns.setValue(index < 0 ? 3 : b.columns);
+        rows.setValue(index < 0 ? 2 : b.rows);
         fields[0].setText(b.name);
         double[] v={b.cx,b.cy,b.width,b.depth,b.height,b.rotation};
         for (int i=0;i<v.length;i++) {
@@ -329,12 +366,19 @@ public final class StudioPanel extends JPanel {
 
     void teach(boolean second) {
         try {
+            long session=observer.session();
             double[] p=observer.crosshair();
-            if (p==null || p.length<2 || !Double.isFinite(p[0]) || !Double.isFinite(p[1])) {
+            if (p==null || p.length<2 || !Double.isFinite(p[0]) || !Double.isFinite(p[1])
+                    || p[0]<0 || p[0]>433 || p[1]<0 || p[1]>487 || session!=observer.session()) {
                 notice("相机位置未确认，无法取点。请核对回零和坐标回报。",true);
                 return;
             }
             if (second) {
+                if (session!=centerSession || !fields[1].getText().equals(taughtX)
+                        || !fields[2].getText().equals(taughtY)) {
+                    notice("中心已改变或设备会话已切换，请重新取中心。",true);
+                    return;
+                }
                 double[] size=TrayLayout.edge(value(1),value(2),p[0],p[1]);
                 fields[3].setText(number(size[0]));
                 fields[6].setText(number(size[1]));
@@ -342,6 +386,9 @@ public final class StudioPanel extends JPanel {
             else {
                 fields[1].setText(number(p[0]));
                 fields[2].setText(number(p[1]));
+                taughtX=fields[1].getText();
+                taughtY=fields[2].getText();
+                centerSession=session;
             }
             notice(second?"已计算长度和转角。":"已记录中心，请核对相机十字线位置。",false);
         }
@@ -357,6 +404,11 @@ public final class StudioPanel extends JPanel {
         try {
             Bin result=TrayLayout.bin(fields[0].getText(),SHAPES[shape.getSelectedIndex()],value(1),value(2),
                     value(3),shape.getSelectedIndex()==1 ? value(3):value(4),value(5),value(6));
+            if (shape.getSelectedIndex()==2) {
+                columns.commitEdit();
+                rows.commitEdit();
+                result=result.withGrid((Integer)columns.getValue(), (Integer)rows.getValue());
+            }
             if (editing<0) {
                 items.add(result);
                 editing=items.size()-1;
@@ -366,7 +418,7 @@ public final class StudioPanel extends JPanel {
             }
             refresh(editing,true);
         }
-        catch (NumberFormatException ex) {
+        catch (NumberFormatException | java.text.ParseException ex) {
             notice("请填写完整的数字坐标、尺寸和角度。",true);
         }
         catch (IllegalArgumentException ex) {
@@ -421,7 +473,7 @@ public final class StudioPanel extends JPanel {
     void updateReading() {
         Reading reading;
         try {
-            reading=observer.latest();
+            reading=java.util.Objects.requireNonNull(observer.latest());
         }
         catch (RuntimeException exception) {
             reading=new Reading("状态未知","无法读取设备，已隐藏机头");

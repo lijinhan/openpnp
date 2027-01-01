@@ -345,6 +345,7 @@ public class MachineControlsPanel extends JPanel {
                 new RowSpec[] {FormSpecs.RELATED_GAP_ROWSPEC, FormSpecs.DEFAULT_ROWSPEC,}));
 
         comboBoxHeadMountable = new JComboBox();
+        comboBoxHeadMountable.setRenderer(new org.openpnp.gui.support.MountableRenderer());
         comboBoxHeadMountable.setMaximumRowCount(20);
         comboBoxHeadMountable.addActionListener(new ActionListener() {
             @Override

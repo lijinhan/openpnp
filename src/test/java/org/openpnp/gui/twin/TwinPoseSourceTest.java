@@ -182,4 +182,55 @@ class TwinPoseSourceTest {
         assertEquals(Status.CLOSED, feed.latest().status);
         assertFalse(feed.latest().isKnown());
     }
+
+    @Test
+    void unexpectedAckCannotKeepOrReanimateConfirmedPose() {
+        source.open();
+        home(REPORT);
+        long session = source.session();
+        source.received("ok");
+        unknown(Status.FAULT);
+        assertTrue(source.session() != session);
+        command("M114", REPORT);
+        unknown(Status.FAULT);
+    }
+
+    @Test
+    void crosshairUsesFeedbackAndRejectsBusyOrReplacedSamples() {
+        source.open();
+        home(REPORT);
+        Snapshot before = source.snapshot();
+        org.openpnp.model.Location offset = new org.openpnp.model.Location(
+                org.openpnp.model.LengthUnit.Millimeters, 0, 0, 0, 0);
+        org.openpnp.model.Location close = offset.derive(217.20, 146.30, null, null);
+        assertEquals(217.18, StudioBridge.confirmedPoint(before, before, false, close, offset)[0]);
+        assertTrue(StudioBridge.confirmedPoint(before, before, true, close, offset) == null);
+        assertTrue(StudioBridge.confirmedPoint(before, before, false, offset, offset) == null);
+        command("M114", REPORT);
+        assertTrue(StudioBridge.confirmedPoint(before, source.snapshot(), false, close, offset) == null);
+        clock.set(TimeUnit.SECONDS.toNanos(2));
+        assertTrue(StudioBridge.confirmedPoint(before, source.snapshot(), false, close, offset) == null);
+    }
+
+    @Test
+    void calibrationRejectsMissingAndSwappedGeometry() {
+        assertTrue(StudioProfile.reversed(0, 63, 63, 0));
+        assertTrue(StudioProfile.reversed(63, 0, 0, 63));
+        assertFalse(StudioProfile.reversed(0, 0, 63, 63));
+        assertFalse(StudioProfile.reversed(0, 63, 0, 63));
+        assertFalse(StudioProfile.reversed(0, 63, Double.NaN, 63));
+        StudioProfile p = new StudioProfile();
+        p.primary = MachineSceneModel.PRIMARY;
+        p.bottom = MachineSceneModel.BOTTOM;
+        assertTrue(p.calibration().contains("次片未设置"));
+        p.secondary = new double[]{218, 105, 5.7};
+        assertTrue(p.calibration().contains("投影在两片之间"));
+        p.secondary = new double[]{218, 220, 5.7};
+        assertTrue(p.calibration().contains("不在两片之间"));
+        // Hardware fork main, 64cf68d. Projection onto the segment by itself passes.
+        p.primary = new double[]{37.366, 110.042, 31.5};
+        p.secondary = new double[]{63.736, 109.892, 31.5};
+        p.bottom = new double[]{38.376, 154.632, 4};
+        assertTrue(p.incompatibleLayout());
+    }
 }
