@@ -39,3 +39,7 @@
 ## 生产向导与本地物料库
 
 打开「3D · LumenPnP → 生产向导 → 载入练习」，体验从立创 EDA 的 BOM 和坐标 CSV 核对用料、预览两面并生成单板导入文件。首页保留原操作入口，增加设备、当前任务和低库存摘要。物料库支持扫码枪输入与手动立创查询。请先阅读[生产向导与文件格式](docs/studio-zh/PRODUCTION.md)，用独立模拟器练习。向导不连接运动控制、不自动下单或扣料。
+
+## 智能取料 · 只读试验
+
+从「3D · LumenPnP → 智能取料」载入练习或上相机图像，分析中心、顶面高度和试吸记录。此版不下发动作。请先看[现场测试手册](docs/studio-zh/PICK-FIELD.md)和[开发交接与原理](docs/studio-zh/PICK-ENGINEERING.md)。空白表、签字单及合成测试工具见 [tools/pick-assist](tools/pick-assist)。

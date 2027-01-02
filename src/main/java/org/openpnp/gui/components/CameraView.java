@@ -136,6 +136,12 @@ public class CameraView extends JComponent implements CameraListener {
      * The last frame received, reported by the Camera.
      */
     private BufferedImage lastFrame;
+    private final org.openpnp.studio.pick.PassiveFrames evidence = new org.openpnp.studio.pick.PassiveFrames();
+
+    /** Copy only a subsequent unfiltered view callback. Does not call camera.capture(). */
+    public java.util.concurrent.CompletableFuture<BufferedImage> nextEvidenceImage() {
+        return evidence.next();
+    }
 
     private LinkedHashMap<Object, Reticle> reticles = new LinkedHashMap<>();
 
@@ -295,6 +301,7 @@ public class CameraView extends JComponent implements CameraListener {
     }
 
     public void setCamera(Camera camera) {
+        evidence.accept(null);
         // turn off capture for the camera we are replacing, if any
         if (this.camera != null) {
             this.camera.stopContinuousCapture(this);
@@ -556,6 +563,10 @@ public class CameraView extends JComponent implements CameraListener {
 
     @Override
     public void frameReceived(BufferedImage img) {
+        if (evidence.requested()) {
+            evidence.accept(cameraViewFilter == null && img != null
+                    && img != AbstractBroadcastingCamera.getCaptureErrorImage() ? img : null);
+        }
         if (cameraViewFilter != null) {
             img = cameraViewFilter.filterCameraImage(camera, img);
         }

@@ -28,7 +28,7 @@ jobs:
       - name: Run Windows tests and package
         shell: pwsh
         run: |
-          mvn -B -ntp "-Dfile.encoding=UTF-8" "-Dtest=IssueTextTest,MachineSceneTest,StudioPanelTest,TwinPoseSourceTest,StartupTimingTest,StudioTabsTest,CadAssemblyTest,StartupAssetsTest,StudioTranslationTest,LanServerTest,LanDesktopTest,ProductionPlanTest" package
+          mvn -B -ntp "-Dfile.encoding=UTF-8" "-Dtest=IssueTextTest,MachineSceneTest,StudioPanelTest,TwinPoseSourceTest,StartupTimingTest,StudioTabsTest,CadAssemblyTest,StartupAssetsTest,StudioTranslationTest,LanServerTest,LanDesktopTest,ProductionPlanTest,PickAssistTest" package
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
           mvn -B -ntp "-Dfile.encoding=UTF-8" "-Duser.language=zh" "-Duser.country=CN" "-Dtest=IssueTextTest,StudioTranslationTest" test
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
@@ -36,7 +36,7 @@ jobs:
         shell: pwsh
         run: |
           Copy-Item tools/examples target/examples -Recurse
-          foreach ($cmd in "Start-Simulator.cmd", "Studio.cmd", "Studio-Startup.cmd") {
+          foreach ($cmd in "Pick-Bench.cmd", "Start-Simulator.cmd", "Studio.cmd", "Studio-Startup.cmd") {
             $body = (Get-Content -Raw "tools/$cmd") -replace "\r?\n", "`r`n"
             [IO.File]::WriteAllText((Join-Path $pwd "target/$cmd"), $body, [Text.Encoding]::ASCII)
           }
@@ -75,6 +75,16 @@ jobs:
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
           java "--add-opens=java.base/java.lang=ALL-UNNAMED" "--add-opens=java.desktop/java.awt=ALL-UNNAMED" "--add-opens=java.desktop/java.awt.color=ALL-UNNAMED" "-Dfile.encoding=UTF-8" "-Dopenpnp.studio=true" "-Dopenpnp.studio.zh=true" "-Dopenpnp.startupTiming=true" -cp "target/gui-smoke;target/classes;target/lib/*" org.openpnp.gui.twin.ProductionSmoke gui-results
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
+      - name: Verify offline pick analysis with the packaged jar
+        shell: pwsh
+        run: |
+          & ./target/Pick-Bench.cmd examples "$env:RUNNER_TEMP/pick-examples"
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          $dir = (Get-ChildItem "$env:RUNNER_TEMP/pick-examples/COMPLETE" -Directory)[0].FullName
+          & ./target/Pick-Bench.cmd inspect "$dir"
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          $note = (Get-ChildItem "$dir/pick-inspect-*.txt")[0].FullName
+          if (-not (Select-String -LiteralPath $note -SimpleMatch '10.8000 mm')) { throw 'Expected synthetic height' }
       - name: Check out the exact stock 2.6 source in a separate directory
         uses: actions/checkout@v4
         with:
@@ -84,7 +94,7 @@ jobs:
       - name: Check out the previous Studio trial for a same-runner comparison
         uses: actions/checkout@v4
         with:
-          ref: 801590278aa2ddefa15b4de7cfb5e6c6df0eaea0
+          ref: 95d49a95db9d53d4363ae3a00aca416fe1dec0bc
           path: previous-studio
           persist-credentials: false
       - name: Compare stock, current and previous Studio with the same startup probe
@@ -126,6 +136,7 @@ jobs:
           path: |
             target/openpnp-gui-*.jar
             target/lib/
+            target/Pick-Bench.cmd
             target/Studio.cmd
             target/Studio-Startup.cmd
             target/Start-Simulator.cmd

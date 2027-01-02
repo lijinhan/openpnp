@@ -67,6 +67,61 @@ public final class ProductionSmoke {
         throw new AssertionError("Timeout");
     }
 
+    static PickDesk assistant;
+
+    static void pick() throws Exception {
+        SwingUtilities.invokeAndWait(() -> {
+            button(frame,"智能取料").doClick(0);
+            for (Window w : Window.getWindows()) {
+                if (w instanceof PickDesk && w.isShowing()) assistant = (PickDesk)w;
+            }
+            check(assistant!=null,"Pick desk missing");
+            assistant.validate();
+            capture(assistant.getContentPane(),"pick-start");
+        });
+        String[] expected={"记录满足试点条件","测高检查未通过","识别检查未通过","试吸检查未通过","偏差不稳定，停止学习","试放超限，请停止"};
+        for(int i=0; i<expected.length; i++) {
+            int index=i;
+            SwingUtilities.invokeAndWait(() -> {
+                all(assistant,JComboBox.class).get(0).setSelectedIndex(index);
+                button(assistant,"载入练习").doClick(0);
+            });
+            waitFor(() -> button(assistant,"重新分析").isEnabled());
+            SwingUtilities.invokeAndWait(() -> {
+                check(all(assistant,JLabel.class).stream().anyMatch(t -> expected[index].equals(t.getText())),"Pick result "+index);
+                capture(assistant.getContentPane(),"pick-"+index);
+                if(index==0) {
+                    var tabs=all(assistant,JTabbedPane.class).get(0);
+                    check(all(assistant,JTextArea.class).stream().anyMatch(t -> t.getText().contains("10.8000 mm")),"Wrong top Z");
+                    for(int j=1;j<=3;j++) {
+                        tabs.setSelectedIndex(j);
+                        capture(assistant.getContentPane(),"pick-page-"+j);
+                    }
+                    tabs.setSelectedIndex(1);
+                    all(assistant,JTextArea.class).stream().filter(t->t.isEditable()).findFirst().orElseThrow().append("\n");
+                    check(all(assistant,JLabel.class).stream().anyMatch(t -> "参数已变化".equals(t.getText())),"Stale result");
+                    tabs.setSelectedIndex(0);
+                }
+            });
+        }
+        if (Boolean.getBoolean("studio.testCameraCallbacks")) {
+            SwingUtilities.invokeAndWait(() -> button(assistant,"读取上相机").doClick(0));
+            waitFor(() -> button(assistant,"重新分析").isEnabled());
+            SwingUtilities.invokeAndWait(() -> {
+                capture(assistant.getContentPane(),"pick-camera");
+                check(all(assistant,JTextArea.class).stream().anyMatch(t -> t.getText().contains("模拟相机    3 帧")),"No simulator callbacks");
+                System.out.println("PICK CAMERA PASS fresh callbacks=3");
+            });
+        }
+        SwingUtilities.invokeAndWait(() -> {
+            button(assistant,"清空").doClick(0);
+            check(all(assistant,JLabel.class).stream().anyMatch(t -> "等待图像".equals(t.getText())),"Could not reset");
+            assistant.setVisible(false);
+            check(!Configuration.get().getMachine().isEnabled(),"Pick assistant enabled machine");
+            System.out.println("PICK PASS cases=6 stale-reset=true motion=false");
+        });
+    }
+
     static void run(Path bom, Path cpl) throws Exception {
         ProductionPlan plan = ProductionPlan.read(bom,cpl);
         long expectedBottom = plan.points().stream().filter(p -> "Bottom".equals(p.side)).count();
@@ -94,6 +149,9 @@ public final class ProductionSmoke {
             frame.setSize(1040,740);
             frame.validate();
             capture(frame.getContentPane(),"compact");
+        });
+        pick();
+        SwingUtilities.invokeAndWait(() -> {
             button(frame,"生产向导").doClick(0);
             for (Window w : Window.getWindows()) {
                 if (w instanceof ProductionDesk && w.isShowing()) desk = (ProductionDesk)w;

@@ -20,6 +20,7 @@ final class ProductionHome extends JPanel {
     private final Path directory;
     private StockBook book;
     private ProductionDesk desk;
+    private PickDesk assistant;
     private String failure;
     private final JButton inventory = button("物料库","查看本地库存与商城资料",false,() -> open(true));
     private final JButton wizard = button("生产向导","导入 BOM 和坐标，检查用料与贴装方向",true,() -> open(false));
@@ -34,9 +35,16 @@ final class ProductionHome extends JPanel {
         summary.add(metric("当前任务",task,false));
         summary.add(metric("库存预警",stock,false));
         add(summary);
-        JPanel actions = panel(new GridLayout(2,1,0,4));
+        JPanel actions = panel(new GridLayout(3,1,0,3));
         actions.add(wizard);
         actions.add(inventory);
+        actions.add(button("智能取料","分析相机新帧或回放记录，不移动机器",false,() -> {
+            if (assistant == null) {
+                assistant = new PickDesk(frame);
+            }
+            assistant.setVisible(true);
+            assistant.toFront();
+        }));
         add(actions,BorderLayout.EAST);
         Timer timer = new Timer(1000,e -> refresh());
         addHierarchyListener(e -> {
