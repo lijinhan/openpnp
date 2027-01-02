@@ -85,6 +85,12 @@ jobs:
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
           $note = (Get-ChildItem "$dir/pick-inspect-*.txt")[0].FullName
           if (-not (Select-String -LiteralPath $note -SimpleMatch '10.8000 mm')) { throw 'Expected synthetic height' }
+          javac --release 11 -encoding UTF-8 -cp "target/openpnp-gui-0.0.1-alpha-SNAPSHOT.jar" -d target/gui-smoke tools/pick-assist/MicroBench.java
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          java -Xmx384m "-Djava.awt.headless=true" -cp "target/gui-smoke;target/openpnp-gui-0.0.1-alpha-SNAPSHOT.jar" org.openpnp.studio.pick.MicroBench "$env:RUNNER_TEMP/micro"
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          Copy-Item "$env:RUNNER_TEMP/micro/error.csv" gui-results/micro-error.csv
+          Copy-Item "$env:RUNNER_TEMP/micro/result.txt" gui-results/micro-result.txt
       - name: Check out the exact stock 2.6 source in a separate directory
         uses: actions/checkout@v4
         with:
@@ -94,7 +100,7 @@ jobs:
       - name: Check out the previous Studio trial for a same-runner comparison
         uses: actions/checkout@v4
         with:
-          ref: 95d49a95db9d53d4363ae3a00aca416fe1dec0bc
+          ref: 53b8e3a215b756c524adaf1f5072dcbc9851fb6a
           path: previous-studio
           persist-credentials: false
       - name: Compare stock, current and previous Studio with the same startup probe

@@ -22,7 +22,8 @@ class PickAssistTest {
     }
 
     @Test void replayScenariosAreMeasuredNotPreapproved() {
-        String[] titles={"记录满足试点条件","测高检查未通过","识别检查未通过","试吸检查未通过","偏差不稳定，停止学习","试放超限，请停止"};
+        String[] titles={"记录满足试点条件","测高检查未通过","识别检查未通过","试吸检查未通过","偏差不稳定，停止学习","试放超限，请停止",
+                "0402 首次合格 100/100","0402 首次合格 99/100"};
         for (var c : PickPractice.Case.values()) {
             var r=PickPractice.sample(c).evaluate();
             assertEquals(titles[c.ordinal()],r.title);
@@ -203,5 +204,76 @@ class PickAssistTest {
         assertTrue(result.contains("正常命中 1/1"));
         assertTrue(result.contains("错误检出 1/1"));
         assertTrue(result.contains("未达到"));
+    }
+
+    @Test void microOpticalAxesAndTwoMillimetrePitch() {
+        var data=PickPractice.sample(MICRO);
+        var p=new PickProfile(data.profile);
+        assertEquals(1,p.length);
+        assertEquals(.5,p.width);
+        assertTrue(data.evaluate().report.contains("三帧中位"));
+        for (double angle : new double[]{-9.5,-2.25,0,3.75,9}) {
+            var r=PickVision.locate(PickPractice.image(-5,false,angle,1,.5),p);
+            assertEquals(.0924,r.dx,.004);
+            assertEquals(-.0924,r.dy,.004);
+            assertEquals(angle,r.target.angle,.3);
+            assertEquals(1,r.target.length,.025);
+            assertEquals(.5,r.target.width,.025);
+            assertEquals(2,r.pitch,.025);
+            assertEquals(2,r.holes.size());
+        }
+    }
+
+    @Test void microRejectsEmptyWrongScaleAndBlurredEvidence() {
+        var s=PickPractice.sample(MICRO);
+        var p=new PickProfile(s.profile);
+        assertThrows(IllegalArgumentException.class,() -> PickVision.locate(PickPractice.image(0,true,0,1,.5),p));
+        assertThrows(IllegalArgumentException.class,() -> PickVision.locate(PickPractice.image(0,false,0,1.6,.8),p));
+        assertThrows(IllegalArgumentException.class,() -> PickVision.locate(s.frames.get(0),
+                new PickProfile(s.profile.replace("0.0132","0.037"))));
+        var faint=PickPractice.image(0,false,0,1,.5);
+        for (int y=360;y<414;y++) {
+            for (int x=433;x<457;x++) {
+                faint.setRGB(x,y,0x788080);
+            }
+        }
+        assertThrows(IllegalArgumentException.class,() -> PickVision.locate(faint,p));
+        assertThrows(IllegalArgumentException.class,() -> new PickProfile(s.profile.replace("maxXY=0.05","maxXY=0.10")));
+        assertThrows(IllegalArgumentException.class,() -> new PickProfile(s.profile.replace("maxAngle=2","maxAngle=3")));
+    }
+
+    @Test void microChecksAllThreePairsForDrift() {
+        var s=PickPractice.sample(MICRO);
+        var frames=List.of(s.frames.get(0),s.frames.get(1),PickPractice.image(-1,false,6,1,.5));
+        var r=new PickSession(s.profile,s.height,s.trials,"test",frames,true).evaluate();
+        assertNull(r.reading);
+        assertTrue(r.report.contains("漂移"));
+        assertFalse(r.report.contains("顶面 Z"));
+    }
+
+    @Test void microInsistsOnOneHundredConsecutiveFirstPasses() {
+        var s=PickPractice.sample(MICRO);
+        var p=new PickProfile(s.profile);
+        var r=TrialReview.analyze(p,s.trials);
+        assertTrue(r.qualified);
+        assertTrue(r.title.contains("100/100"));
+        assertFalse(s.evaluate().criteriaMet);
+        var fewer=TrialReview.analyze(p,s.trials.substring(0,s.trials.lastIndexOf(p.key)));
+        assertFalse(fewer.qualified);
+        assertTrue(fewer.report.contains("还缺 1 颗"));
+        assertThrows(IllegalArgumentException.class,() -> TrialReview.analyze(p,s.trials.replace("P041","P101")));
+        assertThrows(IllegalArgumentException.class,() -> TrialReview.analyze(p,s.trials.replace("FIRST","OK")));
+        assertThrows(IllegalArgumentException.class,() -> TrialReview.analyze(p,s.trials.replace("FIRST,0.0118","FIRST,NaN")));
+        String row=s.trials.lines().filter(v -> v.contains("P001")).findFirst().orElseThrow();
+        for (String bad : List.of("75,FIRST,0.04,0.04,0,0","75,FIRST,0,0,-2.01,0","12,FIRST,0,0,0,0",
+                ",DROP,,,,",",MISS,,,,",",FAIL,,,,","75,RETRY,0,0,0,0")) {
+            r=TrialReview.analyze(p,s.trials.replace(row,p.key+",P001,PLACE,"+bad));
+            assertFalse(r.qualified);
+            assertTrue(r.title.contains("99/100"));
+            assertTrue(r.report.contains("P001"));
+        }
+        r=TrialReview.analyze(p,s.trials+p.key+",P101,PLACE,,MISS,,,,\n");
+        assertFalse(r.qualified);
+        assertTrue(r.title.contains("100/101"));
     }
 }

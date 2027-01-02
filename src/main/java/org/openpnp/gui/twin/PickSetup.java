@@ -45,7 +45,7 @@ final class PickSetup {
             switch (key) {
                 case "mode": options=new String[]{"TAPE8","TRAY","LOOSE"};
                     break;
-                case "body": options=new String[]{"0603","0805"};
+                case "body": options=new String[]{"0402","0603","0805"};
                     break;
                 case "contrast": options=new String[]{"DARK","LIGHT"};
                     break;

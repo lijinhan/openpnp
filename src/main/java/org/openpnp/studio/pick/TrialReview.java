@@ -65,6 +65,7 @@ public final class TrialReview {
         List<String> phases=List.of("PICK","VERIFY","PLACE");
         Samples pick=new Samples(), verify=new Samples(), place=new Samples();
         List<Samples> groups=List.of(pick,verify,place);
+        FirstPass run=new FirstPass();
         int group=0;
         for (String[] r : records) {
             int next=phases.indexOf(r[2]);
@@ -72,6 +73,10 @@ public final class TrialReview {
                 throw new IllegalArgumentException("记录须按 PICK、VERIFY、PLACE 排列，前两组各至少三颗。");
             }
             group=next;
+            if (group==2 && p.micro) {
+                run.record(r,p,place);
+                continue;
+            }
             if (!r[4].equals("OK")) {
                 throw new IllegalArgumentException("样本 "+r[1]+" 视觉、吸取或落料异常。停止分析，请保留原始记录。");
             }
@@ -91,7 +96,8 @@ public final class TrialReview {
             groups.get(group).add(dx*Math.cos(a)-dy*Math.sin(a),dx*Math.sin(a)+dy*Math.cos(a),angle);
         }
 
-        String report="共 "+records.size()+" 颗，记录内真空和视觉标记均合格。\n"+pick.describe("试吸");
+        String report=(p.micro ? "试吸和复测的真空及视觉记录合格。\n" :
+                "共 "+records.size()+" 颗，记录内真空和视觉标记均合格。\n")+pick.describe("试吸");
         if (pick.x.size()<3) {
             return new TrialReview(false,"试吸样本不足",report+"至少三颗独立样本，不能复制同一行。");
         }
@@ -115,6 +121,9 @@ public final class TrialReview {
                 >=Math.max(pick.quantile(pick.radius,.95)/p.tolerance,pick.quantile(pick.angle,.95)/p.rotation))) {
             return new TrialReview(false,"复测未通过，撤销候选",report+"不应用建议，请核查夹具和标定。");
         }
+        if (p.micro) {
+            return run.review(place,report);
+        }
         if (!place.x.isEmpty()) {
             report+=place.describe("独立试放");
             if (!place.inBounds(p)) {
@@ -125,5 +134,74 @@ public final class TrialReview {
             return new TrialReview(false,"等待独立试放",report+"还缺 "+(30-place.x.size())+" 颗独立试放记录。");
         }
         return new TrialReview(true,"记录满足试点条件",report+"仅供工艺复核。不能替代机台验收或批量生产授权。");
+    }
+
+    /** One row per planned position, never per retry. Do not omit an unmeasurable failure. */
+    private static final class FirstPass {
+        private int total,passed;
+        private String failure;
+
+        void record(String[] row,PickProfile p,Samples measured) {
+            String expected=String.format(Locale.ROOT,"P%03d",++total);
+            if (!row[1].equals(expected)) {
+                throw new IllegalArgumentException("0402 试放必须连续编号，缺少 "+expected+"。失败也要保留。");
+            }
+            String reason;
+            switch (row[4]) {
+                case "MISS": reason="漏吸";
+                    break;
+                case "DROP": reason="掉料";
+                    break;
+                case "RETRY": reason="重试";
+                    break;
+                case "FAIL": reason="失败或无法确认";
+                    break;
+                case "FIRST":
+                    double vacuum=bound(row[3],-1e6,1e6,"vacuum");
+                    double x=bound(row[5],-5,5,"dxMm"), y=bound(row[6],-5,5,"dyMm");
+                    double angle=bound(row[7],-90,90,"angleDeg");
+                    if (bound(row[8],-360,360,"nozzleDeg")!=0) {
+                        throw new IllegalArgumentException("0402 试放必须使用板坐标，nozzleDeg 填 0。");
+                    }
+                    measured.add(x,y,angle);
+                    if (vacuum<p.low || vacuum>p.high) {
+                        reason="真空越界";
+                    }
+                    else if (Math.hypot(x,y)>p.tolerance || Math.abs(angle)>p.rotation) {
+                        reason="落点或角度超差";
+                    }
+                    else {
+                        passed++;
+                        return;
+                    }
+                    break;
+                default:
+                    throw new IllegalArgumentException("0402 试放需明确首次结果，填 FIRST、RETRY、MISS、DROP 或 FAIL。");
+            }
+            if (failure==null) {
+                failure=expected+" · "+reason;
+            }
+        }
+
+        TrialReview review(Samples measured,String report) {
+            boolean met=total>=100 && failure==null;
+            String title="0402 首次合格 "+passed+"/"+total;
+            String summary="连续试放目标 · 至少 100 颗，首次全部合格\n";
+            if (failure!=null) {
+                summary+="首个异常 "+failure+"。本批未达标，停止并保留失败记录。\n";
+            }
+            else if (!met) {
+                summary+="样本不足，还缺 "+(100-total)+" 颗独立试放记录。\n";
+            }
+            else {
+                summary+="仅本批记录达标，不代表长期良率。\n";
+            }
+            if (!measured.x.isEmpty()) {
+                summary+=measured.describe("标记 FIRST 的落点")
+                        +"板坐标中位偏差 X "+format(HeightFit.median(measured.x))
+                        +"  Y "+format(HeightFit.median(measured.y))+" mm\n";
+            }
+            return new TrialReview(met,title,summary+"\n"+report);
+        }
     }
 }

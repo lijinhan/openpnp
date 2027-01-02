@@ -79,7 +79,8 @@ public final class ProductionSmoke {
             assistant.validate();
             capture(assistant.getContentPane(),"pick-start");
         });
-        String[] expected={"记录满足试点条件","测高检查未通过","识别检查未通过","试吸检查未通过","偏差不稳定，停止学习","试放超限，请停止"};
+        String[] expected={"记录满足试点条件","测高检查未通过","识别检查未通过","试吸检查未通过","偏差不稳定，停止学习","试放超限，请停止",
+                "0402 首次合格 100/100","0402 首次合格 99/100"};
         for(int i=0; i<expected.length; i++) {
             int index=i;
             SwingUtilities.invokeAndWait(() -> {
@@ -90,6 +91,11 @@ public final class ProductionSmoke {
             SwingUtilities.invokeAndWait(() -> {
                 check(all(assistant,JLabel.class).stream().anyMatch(t -> expected[index].equals(t.getText())),"Pick result "+index);
                 capture(assistant.getContentPane(),"pick-"+index);
+                if (index>=6) {
+                    check(all(assistant,JTextArea.class).stream().anyMatch(t -> t.getText().contains("三帧中位")
+                            && t.getText().contains("检测到一对定位孔") && (index!=7 || t.getText().contains("P041"))),
+                            "Missing 0402 details");
+                }
                 if(index==0) {
                     var tabs=all(assistant,JTabbedPane.class).get(0);
                     check(all(assistant,JTextArea.class).stream().anyMatch(t -> t.getText().contains("10.8000 mm")),"Wrong top Z");
@@ -118,7 +124,7 @@ public final class ProductionSmoke {
             check(all(assistant,JLabel.class).stream().anyMatch(t -> "等待图像".equals(t.getText())),"Could not reset");
             assistant.setVisible(false);
             check(!Configuration.get().getMachine().isEnabled(),"Pick assistant enabled machine");
-            System.out.println("PICK PASS cases=6 stale-reset=true motion=false");
+            System.out.println("PICK PASS cases=8 stale-reset=true motion=false");
         });
     }
 

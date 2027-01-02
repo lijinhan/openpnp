@@ -34,7 +34,7 @@ final class PickDesk extends JDialog {
     private final JLabel metrics=label("橙色十字为画面中心，绿色框为候选元件。",13,false,MUTED);
     private final Preview preview=new Preview();
     private final JComboBox<String> cases=new JComboBox<>(new String[]{
-            "完整流程","高度未知","中心空穴","真空异常","偏差漂移","试放超限"});
+            "完整流程","高度未知","中心空穴","真空异常","偏差漂移","试放超限","0402 百颗试放","0402 重试一次"});
     private final List<JButton> buttons=new ArrayList<>();
     private PickSession current=PickSession.empty();
     private boolean busy;
@@ -65,7 +65,7 @@ final class PickDesk extends JDialog {
         StudioTabs.apply(tabs);
         tabs.addTab("01   取料识别",imagePage());
         tabs.addTab("02   料位参数",dataPage(setup,"按批次填写 · 每行一个参数",
-                "英制 0603 / 0805。用 TAPE8、TRAY 或 LOOSE 选择场景。\n"
+                "英制 0402 / 0603 / 0805。用 TAPE8、TRAY 或 LOOSE 选择场景。\n"
                 +"深色元件用 DARK，浅色用 LIGHT。mmPerPixelX / Y 必须实测。\n"
                 +"verified=YES 仅表示现场人员已核实参数。未知项保留默认值。"));
         tabs.addTab("03   顶面测高",dataPage(height,"两高度标定 · 同一顶面特征",
@@ -74,7 +74,7 @@ final class PickDesk extends JDialog {
                 +"只读取实测横移和像素记录。不可将料带孔高度作为元件顶面。"));
         tabs.addTab("04   试吸试放",dataPage(trials,"独立样本 · 同一吸嘴和批次",
                 "使用英文逗号，保留表头。按 PICK、VERIFY、PLACE 顺序填写。\n"
-                +"请用实测真空、底视或试放偏差，不能复制同一次试验充数。\n"
+                +"0402 试放用 P001 起连续编号。首次成功填 FIRST，重试填 RETRY。\n"
                 +"仅分析记录。试吸、试放须在现场授权后按原有设备规程执行。"));
         body.add(tabs);
         JPanel details=card(false);

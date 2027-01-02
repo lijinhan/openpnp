@@ -43,3 +43,5 @@
 ## 智能取料 · 只读试验
 
 从「3D · LumenPnP → 智能取料」载入练习或上相机图像，分析中心、顶面高度和试吸记录。此版不下发动作。请先看[现场测试手册](docs/studio-zh/PICK-FIELD.md)和[开发交接与原理](docs/studio-zh/PICK-ENGINEERING.md)。空白表、签字单及合成测试工具见 [tools/pick-assist](tools/pick-assist)。
+
+英制 0402 新增四边定位与百颗首贴记录复核。请先看 [0402 专项手册](docs/studio-zh/PICK-0402.md)。合成练习与实物验收分开。

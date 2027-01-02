@@ -13,7 +13,7 @@ public final class PickProfile {
             "verified=NO", "topZ=UNKNOWN", "zUncertainty=0", "zMargin=0", "mechanical=0", "material=0",
             "vacLow=0", "vacHigh=0", "maxXY=0.05", "maxAngle=2", "");
     public final double sx, sy, length, width, margin, mechanical, material, low, high, tolerance, rotation;
-    public final boolean tape, dark, verified;
+    public final boolean tape, dark, verified, micro;
     public final String session, key, top, body, mode, tip;
     public final double uncertainty;
 
@@ -36,9 +36,10 @@ public final class PickProfile {
         key = String.join("/", session,part,slot,tip,rev);
         mode = one(m,"mode","TAPE8","TRAY","LOOSE");
         tape = mode.equals("TAPE8");
-        body = one(m,"body","0603","0805");
-        length = body.equals("0603") ? 1.60 : 2.00;
-        width = body.equals("0603") ? .80 : 1.25;
+        body = one(m,"body","0402","0603","0805");
+        micro = body.equals("0402");
+        length = micro ? 1.0 : body.equals("0603") ? 1.60 : 2.00;
+        width = micro ? .5 : body.equals("0603") ? .80 : 1.25;
         dark = one(m,"contrast","DARK","LIGHT").equals("DARK");
         sx = bound(m.remove("mmPerPixelX"),.003,.05,"mmPerPixelX");
         sy = bound(m.remove("mmPerPixelY"),.003,.05,"mmPerPixelY");
@@ -58,6 +59,9 @@ public final class PickProfile {
         high = bound(m.remove("vacHigh"),-1e6,1e6,"vacHigh");
         tolerance = bound(m.remove("maxXY"),.001,.25,"maxXY");
         rotation = bound(m.remove("maxAngle"),.05,10,"maxAngle");
+        if (micro && (tolerance>.05 || rotation>2)) {
+            throw new IllegalArgumentException("0402 试点上限为径向 0.05 mm、角度 2°，请按焊盘收紧。");
+        }
         if (!m.isEmpty()) {
             throw new IllegalArgumentException("存在未知配置项，请对照原始模板。");
         }

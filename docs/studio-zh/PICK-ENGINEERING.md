@@ -1,5 +1,7 @@
 # 智能取料 · 开发交接与测试规约
 
+> 英制 0402 有独立的尺寸、采样和首贴判据。请优先阅读[0402 专项手册](PICK-0402.md)。
+
 平台为 OpenPnP 2.6，开发分支 studio/lumenpnp-v41-zh，基线 95d49a95。配套阅读 [现场手册](PICK-FIELD.md) 和 [位置反馈约束](../../TWIN-TELEMETRY.md)。Windows 便携包内的 SOURCES.txt 指向本轮准确提交。以下阈值属于试点筛选，不是设备厂商给出的保证精度。
 
 ## 05　程序结构与信任边界
@@ -42,7 +44,7 @@ Java 源码根为 src/main/java/org/openpnp。分析包 studio/pick 可脱离 Op
 ### setup.txt 字段
 
 - session / part / slot / tip / revision 依次代表批次、料号、料位、嘴尖与标定版本，使用文字、数字、点、下划线或横线。用斜杠顺序拼成 CSV 的 key。示例 RUN01/R0603/S03/N1-A/REV1。模板 UNSET 不允许声明核实。DEMO- 保留给示例。
-- mode 为 TAPE8、TRAY、LOOSE。body 为英制 0603 或 0805，contrast 为 DARK 或 LIGHT。mmPerPixelX / mmPerPixelY 的单位是 mm/px，允许 0.003–0.05。初始值仅供找图，必须现场测量。
+- mode 为 TAPE8、TRAY、LOOSE。body 为英制 0402、0603 或 0805，contrast 为 DARK 或 LIGHT。mmPerPixelX / mmPerPixelY 的单位是 mm/px，允许 0.003–0.05。初始值仅供找图，必须现场测量。
 - verified 为 YES 或 NO，只记录人工核实声明。topZ 为 UNKNOWN、PARALLAX 或实测顶面数值。zUncertainty、mechanical、material、zMargin 均为正的 mm 数，分别代表独立测高不确定度、机械重复误差上界、料批和治具变化上界、可用垂直余量。
 - vacLow / vacHigh 是本嘴尖的实测正常真空区间上下限，使用同一仪表、单位、极性和取样时刻，现场日志须写明。maxXY 为最大径向偏差，maxAngle 为最大绝对角度偏差。0.05 mm 和 2° 是初始筛选值，最终按焊盘与工艺能力核定。
 

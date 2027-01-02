@@ -51,6 +51,7 @@ public final class PickSession {
                 throw new IllegalArgumentException("请选择一张预览照片或三帧静止图像。");
             }
             stage="识别";
+            var seen=new java.util.ArrayList<Reading>();
             int i=0;
             for (BufferedImage frame : frames) {
                 i++;
@@ -64,9 +65,22 @@ public final class PickSession {
                 notes.append("\n第 ").append(i).append(" 帧   ΔX ").append(format(current.dx))
                         .append("   ΔY ").append(format(current.dy)).append(" mm   θ ").append(format(current.target.angle))
                         .append("°\n");
-                if (Math.hypot(current.dx-first.dx,current.dy-first.dy)>.04
-                        || Math.abs(PickVision.axis(current.target.angle-first.target.angle))>2) {
-                    throw new IllegalArgumentException("多帧中心或角度漂移，请等待稳定后重新采图。");
+                for (Reading prev : seen) {
+                    if (Math.hypot(current.dx-prev.dx,current.dy-prev.dy)>(p.micro ? .02 : .04)
+                            || Math.abs(PickVision.axis(current.target.angle-prev.target.angle))>(p.micro ? 1 : 2)) {
+                        throw new IllegalArgumentException("多帧中心或角度漂移，请等待稳定后重新采图。");
+                    }
+                }
+                if (p.micro || seen.isEmpty()) {
+                    seen.add(current);
+                }
+            }
+            if (p.micro) {
+                notes.append("\n0402 · 四边亚像素定位");
+                if (seen.size()==3) {
+                    double x=HeightFit.median(List.of(first.dx,seen.get(1).dx,seen.get(2).dx));
+                    double y=HeightFit.median(List.of(first.dy,seen.get(1).dy,seen.get(2).dy));
+                    notes.append("  三帧中位\nΔX ").append(format(x)).append("   ΔY ").append(format(y)).append(" mm\n");
                 }
             }
             notes.append("\n相对画面中心，右为 +X，上为 +Y，逆时针为正。\n")

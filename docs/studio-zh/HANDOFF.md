@@ -133,3 +133,7 @@ Studio 单独保存任务、单板、拼板和调试页的分栏位置。窄屏�
 ## 取料辅助 · 从 95d49a95 继续
 
 [完整开发交接](PICK-ENGINEERING.md)包含模块边界、符号、算法、数据契约及复测命令。[现场操作](PICK-FIELD.md)与 [空白模板](../../tools/pick-assist/templates)请一并交给操作员。CameraView 只响应单次新图请求。生产工作流与三维反馈策略保持原有实现。当前禁止把离线输出当作机台控制命令。
+
+## 英制 0402 · 从 53b8e3a2 继续
+
+先读 [PICK-0402](PICK-0402.md)。MicroEdges 仅精修 0402，TrialReview.FirstPass 统计首贴，MicroBench 生成独立几何测试集。保留旧版三阶段输入格式，0402 试放须额外明确首次结果和连续编号。禁止用合成数据放行生产。

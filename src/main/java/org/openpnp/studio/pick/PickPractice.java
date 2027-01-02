@@ -13,10 +13,11 @@ public final class PickPractice {
     }
 
     public enum Case {
-        COMPLETE, NO_HEIGHT, EMPTY, VACUUM, DRIFT, MISPLACED
+        COMPLETE, NO_HEIGHT, EMPTY, VACUUM, DRIFT, MISPLACED, MICRO, RETRY
     }
 
     public static PickSession sample(Case scenario) {
+        boolean micro=scenario==Case.MICRO || scenario==Case.RETRY;
         String setup=PickProfile.TEMPLATE.replace("session=UNSET","session=DEMO-01")
                 .replace("part=UNSET","part=R0603").replace("slot=UNSET","slot=S03")
                 .replace("tip=UNSET","tip=N1-A").replace("revision=UNSET","revision=R1")
@@ -27,12 +28,15 @@ public final class PickPractice {
         if (scenario!=Case.NO_HEIGHT) {
             setup=setup.replace("UNKNOWN","PARALLAX");
         }
+        if (micro) {
+            setup=setup.replace("0603","0402").replace("DEMO-01","DEMO-0402");
+        }
         String key=new PickProfile(setup).key;
         StringBuilder heights=new StringBuilder(HeightFit.HEADER+"\n");
         StringBuilder trials=new StringBuilder(TrialReview.HEADER+"\n");
         var frames=new ArrayList<BufferedImage>();
         for (int i=-1; i<=1; i++) {
-            frames.add(image(i,scenario==Case.EMPTY,6,1.6,.8));
+            frames.add(micro ? image(i==0 ? 1 : 0,false,6,1,.5) : image(i,scenario==Case.EMPTY,6,1.6,.8));
         }
         if (scenario!=Case.NO_HEIGHT) {
             String[] names={"A","B","CHECK","TARGET"}, z={"10","12","11",""};
@@ -43,7 +47,7 @@ public final class PickPractice {
                             key,names[i],n,names[i],z[i],650-3.9/scales[i]+(n-1)*.1));
                 }
             }
-            for (int i=1; i<=36; i++) {
+            for (int i=1; i<=(micro ? 106 : 36); i++) {
                 String phase=i<=3 ? "PICK" : i<=6 ? "VERIFY" : "PLACE";
                 int pressure=scenario==Case.VACUUM && i==2 ? 20 : 75;
                 double x=i<=3 ? .10+.005*i : .01+i%3*.005;
@@ -53,7 +57,14 @@ public final class PickPractice {
                 if (scenario==Case.MISPLACED && i==30) {
                     x=.09;
                 }
-                trials.append(String.format(Locale.ROOT,"%s,T%02d,%s,%d,OK,%.4f,0.01,0.4,0%n",key,i,phase,pressure,x));
+                if (micro && i>6) {
+                    String outcome=scenario==Case.RETRY && i==47 ? "RETRY" : "FIRST";
+                    trials.append(String.format(Locale.ROOT,"%s,P%03d,PLACE,75,%s,%.4f,%.4f,%.2f,0%n",
+                            key,i-6,outcome,.018*Math.sin(i),.013*Math.cos(2*i),.65*Math.sin(3*i)));
+                }
+                else {
+                    trials.append(String.format(Locale.ROOT,"%s,T%02d,%s,%d,OK,%.4f,0.01,0.4,0%n",key,i,phase,pressure,x));
+                }
                 if (pressure==20 || scenario==Case.DRIFT && i==3 || x==.09) {
                     break;
                 }
@@ -79,15 +90,19 @@ public final class PickPractice {
         for (int i=-2; i<=2; i++) {
             g.setColor(new Color(0x303943));
             g.fill(new java.awt.geom.Ellipse2D.Double(i*4+1.25,-4.25,1.5,1.5));
-            double x=i*4-length/2;
+        }
+        double pitch=length==1 ? 2 : 4;
+        for (int i=-3; i<=3; i++) {
+            double x=i*pitch-length/2;
             g.setColor(new Color(0xA9AFAE));
             g.fill(new java.awt.geom.RoundRectangle2D.Double(x-.16,-width/2-.15,length+.32,width+.30,.25,.25));
             if (!empty || i!=0) {
                 g.setColor(new Color(0x252D37));
                 g.fill(new java.awt.geom.RoundRectangle2D.Double(x,-width/2,length,width,.09,.09));
                 g.setColor(new Color(0x647475));
-                for (double t : new double[]{x,x+length-.18}) {
-                    g.fill(new java.awt.geom.Rectangle2D.Double(t,-width/2,.18,width));
+                double end=length==1 ? .13 : .18;
+                for (double t : new double[]{x,x+length-end}) {
+                    g.fill(new java.awt.geom.Rectangle2D.Double(t,-width/2,end,width));
                 }
             }
         }

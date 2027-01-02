@@ -71,10 +71,12 @@ public final class PickBench {
         }
         errors.sort(Double::compare);
         double p95=errors.isEmpty() ? Double.POSITIVE_INFINITY : errors.get((int)Math.ceil(.95*errors.size())-1);
-        boolean passed=positive>=80 && unsafe>=20 && correct>=positive*.95 && falsePick==0 && p95<=.05;
+        boolean passed=unsafe>=20 && falsePick==0 && p95<=.05 && (p.micro
+                ? positive>=100 && correct==positive : positive>=80 && correct>=positive*.95);
         return "单帧离线评估 · "+p.key+"\n正常命中 "+correct+"/"+positive+"    漏检 "+missed
                 +"    危险样本错误检出 "+falsePick+"/"+unsafe+"\n已检出正常样本的中心误差 P95 "
                 +(errors.isEmpty() ? "无数据" : format(p95)+" mm")+"\n"
+                +(p.micro ? "0402 要求至少 100 张正常图全部命中，至少 20 张拒绝图零误检。\n" : "")
                 +(passed ? "达到离线筛选门槛" : "未达到离线筛选门槛或样本不够")
                 +"，不能代替机台验收。\n\n"+details;
     }

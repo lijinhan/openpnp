@@ -124,6 +124,9 @@ public final class PickVision {
         int w=image.getWidth(), h=image.getHeight();
         checkSize(w,h);
         double sx=p.sx, sy=p.sy;
+        if (p.micro && p.width/Math.max(sx,sy)<24) {
+            throw new IllegalArgumentException("0402 短边不足 24 像素，请复核上相机标尺与光学分辨率。");
+        }
         int[] pixels = image.getRGB(0,0,w,h,null,0,w);
         int[] hist = new int[256];
         long sum = 0;
@@ -138,7 +141,12 @@ public final class PickVision {
             sum += gray;
         }
         int cut = threshold(hist,sum,pixels.length);
+        // The second pass uses unthresholded intensities on the target edges only.
+        byte[] gray = p.micro ? new byte[pixels.length] : null;
         for (int i=0; i<pixels.length; i++) {
+            if (gray!=null) {
+                gray[i]=(byte)pixels[i];
+            }
             pixels[i] = (pixels[i] <= cut) == p.dark ? 1 : 0;
         }
         List<Feature> parts = new ArrayList<>(), holes = new ArrayList<>();
@@ -195,7 +203,7 @@ public final class PickVision {
         }
         Feature target = null;
         for (Feature f : parts) {
-            if (Math.hypot((f.x-w*.5)*sx,(f.y-h*.5)*sy) <= .75) {
+            if (Math.hypot((f.x-w*.5)*sx,(f.y-h*.5)*sy) <= (p.micro ? .40 : .75)) {
                 if (target != null) {
                     throw new IllegalArgumentException("中心附近有多个候选，请分开元件并重新对准。");
                 }
@@ -226,6 +234,9 @@ public final class PickVision {
             if (pair.isEmpty()) {
                 throw new IllegalArgumentException("未确认 8 mm 料带的成对定位孔，请保留孔列和目标入镜。");
             }
+        }
+        if (p.micro) {
+            target=MicroEdges.refine(gray,w,h,p,target);
         }
         return new Reading(target,pair,(target.x-w*.5)*sx,(h*.5-target.y)*sy,pitch,cut,sx,sy);
     }
