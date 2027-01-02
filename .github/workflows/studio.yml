@@ -28,7 +28,7 @@ jobs:
       - name: Run Windows tests and package
         shell: pwsh
         run: |
-          mvn -B -ntp "-Dfile.encoding=UTF-8" "-Dtest=IssueTextTest,MachineSceneTest,StudioPanelTest,TwinPoseSourceTest,StartupTimingTest,StudioTabsTest,CadAssemblyTest,StartupAssetsTest,StudioTranslationTest,LanServerTest,LanDesktopTest" package
+          mvn -B -ntp "-Dfile.encoding=UTF-8" "-Dtest=IssueTextTest,MachineSceneTest,StudioPanelTest,TwinPoseSourceTest,StartupTimingTest,StudioTabsTest,CadAssemblyTest,StartupAssetsTest,StudioTranslationTest,LanServerTest,LanDesktopTest,ProductionPlanTest" package
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
           mvn -B -ntp "-Dfile.encoding=UTF-8" "-Duser.language=zh" "-Duser.country=CN" "-Dtest=IssueTextTest,StudioTranslationTest" test
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
@@ -68,6 +68,13 @@ jobs:
               if ($LASTEXITCODE) { exit $LASTEXITCODE }
             }
           }
+      - name: Verify production planner and import a generated Reference CSV on the simulator
+        shell: pwsh
+        run: |
+          javac --release 11 -encoding UTF-8 -cp "target/classes;target/lib/*" -d target/gui-smoke tools/gui-smoke/ProductionSmoke.java
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          java "--add-opens=java.base/java.lang=ALL-UNNAMED" "--add-opens=java.desktop/java.awt=ALL-UNNAMED" "--add-opens=java.desktop/java.awt.color=ALL-UNNAMED" "-Dfile.encoding=UTF-8" "-Dopenpnp.studio=true" "-Dopenpnp.studio.zh=true" "-Dopenpnp.startupTiming=true" -cp "target/gui-smoke;target/classes;target/lib/*" org.openpnp.gui.twin.ProductionSmoke gui-results
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
       - name: Check out the exact stock 2.6 source in a separate directory
         uses: actions/checkout@v4
         with:
@@ -77,7 +84,7 @@ jobs:
       - name: Check out the previous Studio trial for a same-runner comparison
         uses: actions/checkout@v4
         with:
-          ref: b234e50dba0745c83b30a70bc6b3624c63ea13c9
+          ref: 801590278aa2ddefa15b4de7cfb5e6c6df0eaea0
           path: previous-studio
           persist-credentials: false
       - name: Compare stock, current and previous Studio with the same startup probe

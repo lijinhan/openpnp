@@ -1,0 +1,9 @@
+Designator,Footprint,Mid X,Mid Y,Layer,Rotation,SMD
+R1,R0603,12.5mm,14mm,T,90,Yes
+R2,R0603,16.5mm,14mm,T,90,Yes
+R3,R0603,21.5mm,14mm,T,90,Yes
+R4,R0603,25.5mm,14mm,T,90,Yes
+C1,C0603,9.5mm,22mm,T,180,Yes
+C2,C0603,28.5mm,22mm,B,180,Yes
+J1,TYPE_C_6P_073,19mm,5.5mm,T,0,No
+J2,HDR2_254,19mm,29mm,T,90,No

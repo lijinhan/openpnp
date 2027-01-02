@@ -30,13 +30,18 @@ public final class StudioBridge implements StudioPanel.Observer {
         machine=config.getMachine();
         feed=TwinPoseFeed.observe(machine);
         panel=new StudioPanel(this,config.getConfigurationDirectory().toPath().resolve("studio-v41-layout.properties"),null);
+        boolean production = Boolean.getBoolean("openpnp.studio");
+        if (production) {
+            panel.main.add(new ProductionHome(frame,config.getConfigurationDirectory().toPath()),
+                    java.awt.BorderLayout.NORTH);
+        }
         scroll=new JScrollPane(panel);
         scroll.setBorder(null);
         scroll.setMinimumSize(new Dimension(200,200));
         scroll.getVerticalScrollBar().setUnitIncrement(18);
         scroll.getHorizontalScrollBar().setUnitIncrement(18);
         // The viewport expands a non-scrollable view to fill the available space.
-        panel.setPreferredSize(new Dimension(476,555));
+        panel.setPreferredSize(new Dimension(476,production ? 610 : 555));
         frame.getTabs().addTab("3D · LumenPnP",scroll);
         frame.addWindowListener(new WindowAdapter() {
             @Override public void windowClosed(WindowEvent e) {

@@ -121,3 +121,11 @@ Studio 单独保存任务、单板、拼板和调试页的分栏位置。窄屏�
 ## 局域网模块
 
 网络边界在 gui/lan 下的 LanControl、LanIdentity、LanServer 和 LanSessions。gui/twin/LanDesktop 仅在事件线程调用批准的界面操作，预览在后台渲染静态副本。网页资源在 src/main/resources/org/openpnp/gui/lan。便携包保留 Java keytool 和 tools/Studio-Startup.cmd。详见 [LAN.md](LAN.md)。
+
+## 2027-01-02 · 生产准备模块
+
+- [使用和回退](PRODUCTION.md)。入口在 `gui/twin/StudioBridge`。仅 Studio 模式创建 `ProductionHome`，首次点击才构建非模态 `ProductionDesk`，内含 `StockPanel` 与 `PlacementMap`。局域网页面没有库存和文件访问接口。
+- `org.openpnp.studio.production` 不依赖运动接口。Sheet 负责表格边界，ProductionPlan 负责核对、备料与两类导出。修改坐标列、分组或编码时必须跑真实 Reference CSV 回读。原导入器只识别 FF FE 字节序标记。
+- StockBook 读写当前配置内的 `studio-stock-v1.tsv`，通过锁、原始字节比对和同目录原子移动防止覆盖其他会话。保留损坏文件，退出后从对应库存备份恢复。不要替换 machine.xml 或校准文件。
+- Catalog 只在手动操作后查询指定 C 编号。接口失效时保留离线流程，浏览器核对型号和价格。CI 用固定回复测试，避免依赖外部商城。
+- 本轮源码基于 `80159027`。Windows 工作流使用该版本与上游作启动对照，结果以对应提交的工作流和随包报告为准。

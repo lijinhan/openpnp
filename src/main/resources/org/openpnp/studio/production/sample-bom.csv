@@ -1,0 +1,5 @@
+Designator,Comment,Footprint,Quantity,Supplier Part
+"R1,R2,R3,R4",5.1k 1%,R0603,4,C23186
+"C1,C2",4.7uF 16V,C0603,2,C380325
+J1,USB-C 6P,TYPE_C_6P_073,1,C668623
+J2,排针 2P,HDR2_254,1,C124375
