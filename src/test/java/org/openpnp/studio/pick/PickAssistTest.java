@@ -276,4 +276,34 @@ class PickAssistTest {
         assertFalse(r.qualified);
         assertTrue(r.title.contains("100/101"));
     }
+
+    @Test void reflective0402RequiresBothEndsAndAnOuterBoundary() {
+        var p=new PickProfile(PickPractice.sample(MICRO).profile.replace("TAPE8","TRAY")
+                .replace("0.0132","0.0125"));
+        for (int ends=0;ends<=4;ends++) {
+            var im=new BufferedImage(200,200,BufferedImage.TYPE_INT_RGB);
+            var g=im.createGraphics();
+            g.setColor(new java.awt.Color(224,224,224));
+            g.fillRect(0,0,200,200);
+            g.setColor(java.awt.Color.DARK_GRAY);
+            g.fillRect(70,80,60,40);
+            g.setColor(ends==4 ? new java.awt.Color(218,218,218) : new java.awt.Color(180,180,180));
+            if (ends==1 || ends>=3) {
+                g.fillRect(60,80,10,40);
+            }
+            if (ends>=2) {
+                g.fillRect(130,80,10,40);
+            }
+            g.dispose();
+            if (ends==3) {
+                var target=PickVision.locate(im,p).target;
+                assertEquals(100,target.x,.1);
+                assertEquals(100,target.y,.1);
+                assertEquals(1,target.length,.01);
+            }
+            else {
+                assertThrows(IllegalArgumentException.class,() -> PickVision.locate(im,p));
+            }
+        }
+    }
 }

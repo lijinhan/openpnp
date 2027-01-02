@@ -191,6 +191,12 @@ public final class PickVision {
                     && f.fill >= .82 && f.length/f.width >= 1.3) {
                 parts.add(f);
             }
+            // A dark resistor with two reflective terminations may only segment its core.
+            // This is a seed only. MicroEdges must see both terminals and both outer edges.
+            else if (p.micro && p.dark && f.length>=.62 && f.length<.81
+                    && near(f.width,.5,.08) && f.length/f.width>=1.2 && f.fill>=.82) {
+                parts.add(f);
+            }
             else if (near(f.length,1.5,.17) && near(f.width,1.5,.17) && near(f.fill,.785,.085)) {
                 holes.add(f);
             }

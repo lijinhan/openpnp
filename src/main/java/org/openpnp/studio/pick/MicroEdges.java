@@ -11,12 +11,14 @@ final class MicroEdges {
     private final int w,h;
     private final PickProfile p;
     private final double x,y;
+    private final boolean shortCore;
 
     private MicroEdges(byte[] gray,int w,int h,PickProfile p,Feature f) {
         this.gray=gray;
         this.w=w;
         this.h=h;
         this.p=p;
+        shortCore=f.length<.81;
         x=f.x*p.sx;
         y=-f.y*p.sy;
     }
@@ -32,15 +34,32 @@ final class MicroEdges {
                 +dy*((gray[i+w]&255)*(1-dx)+(gray[i+w+1]&255)*dx);
     }
 
+    // Average along the tangent and apply a symmetric binomial filter along the normal.
+    // Only short cores need this extra support for weak metal-to-tape contrast.
+    private double profile(double cx,double cy,double nx,double ny,double d) {
+        double u=cx+nx*d, v=cy+ny*d;
+        if (!shortCore) {
+            return sample(u,v);
+        }
+        double sum=0;
+        for (int k=-2;k<=2;k++) {
+            double a=u-ny*k*.012, b=v+nx*k*.012;
+            double dx=nx*.012, dy=ny*.012;
+            sum+=6*sample(a,b)+4*(sample(a+dx,b+dy)+sample(a-dx,b-dy))
+                    +sample(a+2*dx,b+2*dy)+sample(a-2*dx,b-2*dy);
+        }
+        return sum/80;
+    }
+
     // First moment of a contrast transition along the outward normal, sampled at <= half a pixel.
     private double edge(double cx,double cy,double nx,double ny,double radius) {
         double span=.08;
         int count=(int)Math.ceil(4*span/Math.min(p.sx,p.sy));
-        double initial=sample(cx+nx*(radius-span),cy+ny*(radius-span));
+        double initial=profile(cx,cy,nx,ny,radius-span);
         double prev=initial, sum=0, moment=0;
         for (int i=1;i<=count;i++) {
             double d=radius-span+2*span*i/count;
-            double next=sample(cx+nx*d,cy+ny*d);
+            double next=profile(cx,cy,nx,ny,d);
             double change=Math.max(0,p.dark ? next-prev : prev-next);
             sum+=change;
             moment+=change*(d-span/count);
@@ -51,6 +70,27 @@ final class MicroEdges {
             return Double.NaN;
         }
         return moment/sum;
+    }
+
+    // A short binary core cannot establish the length. Check each end independently
+    // on the original intensities, including the boundary between metal and tape.
+    private void checkTerminals(double c,double s) {
+        for (int sign : new int[]{-1,1}) {
+            int support=0;
+            for (int i=-6;i<=6;i++) {
+                double cx=x-s*i*.021, cy=y+c*i*.021;
+                double a=c*sign,b=s*sign;
+                double core=sample(cx+a*.22,cy+b*.22);
+                double cap=sample(cx+a*.423,cy+b*.423);
+                double outside=sample(cx+a*.57,cy+b*.57);
+                if (cap-core>=45 && outside-cap>=30) {
+                    support++;
+                }
+            }
+            if (support<10) {
+                throw new IllegalArgumentException("0402 短轮廓缺少清晰的双端边缘，无法确认元件长度。");
+            }
+        }
     }
 
     private static final class Axis {
@@ -107,6 +147,9 @@ final class MicroEdges {
         MicroEdges image=new MicroEdges(gray,w,h,p,seed);
         double a=Math.toRadians(seed.angle);
         double c=Math.cos(a), s=Math.sin(a);
+        if (image.shortCore) {
+            image.checkTerminals(c,s);
+        }
         Axis across=image.scan(-s,c,p.width,p.length);
         Axis along=image.scan(c,s,p.length,p.width);
         if (Math.abs(across.slope-along.slope)>.04) {

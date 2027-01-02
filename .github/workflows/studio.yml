@@ -89,6 +89,10 @@ jobs:
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
           java -Xmx384m "-Djava.awt.headless=true" -cp "target/gui-smoke;target/openpnp-gui-0.0.1-alpha-SNAPSHOT.jar" org.openpnp.studio.pick.MicroBench "$env:RUNNER_TEMP/micro"
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          java -Xmx384m "-Djava.awt.headless=true" -cp "target/gui-smoke;target/openpnp-gui-0.0.1-alpha-SNAPSHOT.jar" org.openpnp.studio.pick.MicroBench "$env:RUNNER_TEMP/reflective" reflective
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          Copy-Item "$env:RUNNER_TEMP/reflective/error.csv" gui-results/reflective-error.csv
+          Copy-Item "$env:RUNNER_TEMP/reflective/result.txt" gui-results/reflective-result.txt
           Copy-Item "$env:RUNNER_TEMP/micro/error.csv" gui-results/micro-error.csv
           Copy-Item "$env:RUNNER_TEMP/micro/result.txt" gui-results/micro-result.txt
       - name: Check out the exact stock 2.6 source in a separate directory
